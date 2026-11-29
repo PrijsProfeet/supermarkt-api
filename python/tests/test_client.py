@@ -82,3 +82,14 @@ def test_503_is_geen_lege_uitslag():
 
     with pytest.raises(Unavailable):
         client(handler).search("x")
+
+
+def test_standaard_user_agent_noemt_het_pakket():
+    seen = {}
+
+    def handler(request):
+        seen["ua"] = request.headers["user-agent"]
+        return httpx.Response(200, json={})
+
+    PrijsProfeet(transport=httpx.MockTransport(handler)).categories()
+    assert seen["ua"].startswith("prijsprofeet-python/")

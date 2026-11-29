@@ -1,6 +1,6 @@
 [project]
 name = "prijsprofeet"
-version = "0.1.0"
+version = "0.1.1"
 description = "Dunne Python-client voor de PrijsProfeet supermarkt-API (aanbiedingen en schapprijzen NL, BE, DE)"
 readme = "README.md"
 license = "MIT"

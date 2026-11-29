@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
 import httpx
@@ -17,15 +18,26 @@ HOSTS = {
 # Zonder key geeft een User-Agent met een van deze woorden een 403.
 _VERBODEN_IN_UA = ("bot", "crawler", "spider", "slurp")
 
+try:
+    _VERSIE = version("prijsprofeet")
+except PackageNotFoundError:  # niet geïnstalleerd, bv. direct uit de bronmap
+    _VERSIE = "onbekend"
+
+DEFAULT_USER_AGENT = (
+    f"prijsprofeet-python/{_VERSIE} (+https://github.com/PrijsProfeet/supermarkt-api)"
+)
+
 
 class PrijsProfeet:
     """Dunne client: elke methode is één verzoek en geeft het JSON-antwoord terug.
 
-    >>> pp = PrijsProfeet(user_agent="MijnApp/1.0 (jij@voorbeeld.nl)")
+    >>> pp = PrijsProfeet()
     >>> pp.search("koffie", promotion_status="active")["results"][0]["name"]
 
-    `user_agent` is verplicht: zonder key is het de enige manier waarop we je kunnen bereiken
-    bij een breaking change. De key komt uit `api_key` of `PRIJSPROFEET_API_KEY`.
+    Zonder `user_agent` stuurt de client `prijsprofeet-python/<versie>`. Geef er zelf een mee
+    met een contactadres (`MijnApp/1.0 (jij@voorbeeld.nl)`): zonder key is dat de enige manier
+    waarop we je kunnen bereiken bij een breaking change. De key komt uit `api_key` of
+    `PRIJSPROFEET_API_KEY`.
 
     Antwoorden zijn gewone dicts, zodat een nieuw veld in de API je code niet breekt.
     Let op `promotion_status`: alleen `active` (en `shelf`, de gewone prijs) is vandaag
@@ -34,7 +46,7 @@ class PrijsProfeet:
 
     def __init__(
         self,
-        user_agent: str,
+        user_agent: str = DEFAULT_USER_AGENT,
         *,
         api_key: str | None = None,
         country: str = "nl",
