@@ -226,6 +226,8 @@ npx @openapitools/openapi-generator-cli generate \
   -g python -o ./client
 ```
 
+Python? Er is een dunne client: `pip install prijsprofeet`, zie [`python/`](python/).
+
 Postman en Bruno importeren dezelfde spec rechtstreeks (Import, dan de URL van
 `openapi.json` hierboven); een aparte collectie is er niet, die zou kunnen verouderen.
 

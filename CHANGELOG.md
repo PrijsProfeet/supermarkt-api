@@ -22,6 +22,12 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-11-29 · Uitbreiding
+
+**Python-pakket `prijsprofeet` op PyPI.** Een dunne client rond de REST-API (`search`, `product`,
+`products`, `categories`, `top_deals`, `match_ean`, `shelf_prices`) met herkenbare fouten voor een
+429, 401/403 en 503, en een verplichte `user_agent`. De API zelf verandert niet. Zie [`python/`](python/).
+
 ## 2026-11-28 · Uitbreiding
 
 **`POST /api/v1/partner/signup` accepteert `lang: "fr"` en `lang: "de"`.** De bevestigingsmail met de

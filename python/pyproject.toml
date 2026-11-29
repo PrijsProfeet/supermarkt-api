@@ -1,0 +1,26 @@
+[project]
+name = "prijsprofeet"
+version = "0.1.0"
+description = "Dunne Python-client voor de PrijsProfeet supermarkt-API (aanbiedingen en schapprijzen NL, BE, DE)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27,<1"]
+keywords = ["supermarkt", "aanbiedingen", "prijsvergelijking", "api", "nederland", "belgie"]
+
+[project.urls]
+Homepage = "https://www.prijsprofeet.nl/supermarkt-aanbiedingen-api/"
+Repository = "https://github.com/PrijsProfeet/supermarkt-api"
+
+[dependency-groups]
+dev = ["pytest>=8", "respx>=0.21", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prijsprofeet"]
+
+[tool.ruff]
+line-length = 100

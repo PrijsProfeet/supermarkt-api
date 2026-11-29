@@ -1,0 +1,39 @@
+name: Python-pakket
+
+on:
+  push:
+    paths: ["python/**"]
+  pull_request:
+    paths: ["python/**"]
+  release:
+    types: [published]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+
+  publiceer:
+    # Alleen bij een GitHub Release met tag `python-v*`. Trusted publishing: geen token.
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'python-v')
+    needs: test
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv build
+      - run: uv publish
