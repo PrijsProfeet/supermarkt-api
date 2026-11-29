@@ -226,6 +226,9 @@ npx @openapitools/openapi-generator-cli generate \
   -g python -o ./client
 ```
 
+Postman and Bruno import the same spec directly (Import, then the URL of `openapi.json`
+above); there is no separate collection, as it could go stale.
+
 There is also a browsable Swagger UI at
 [prijsprofeet.nl/docs/en](https://www.prijsprofeet.nl/docs/en), but it can only be opened
 in a browser — automated clients are blocked there. **This file is the only copy you can
@@ -251,6 +254,21 @@ in Claude or ChatGPT, see the steps (in Dutch) at
 [prijsprofeet.nl/chatgpt-en-claude](https://www.prijsprofeet.nl/chatgpt-en-claude/); it
 is listed in the directory of Claude (Netherlands, Belgium and Germany) and ChatGPT
 (Netherlands and Belgium).
+
+**How to add it** (Netherlands; swap the address for Belgium or Germany):
+
+```bash
+# Claude Code
+claude mcp add --transport http prijsprofeet https://www.prijsprofeet.nl/api/v1/mcp
+```
+
+```json
+// Cursor: .cursor/mcp.json (or ~/.cursor/mcp.json)
+{ "mcpServers": { "prijsprofeet": { "url": "https://www.prijsprofeet.nl/api/v1/mcp" } } }
+```
+
+In Claude and ChatGPT you add it as a user through the directory. ChatGPT is not a
+one-liner: the app is only used when you pick it in the conversation (@PrijsProfeet).
 
 **What it is for.** The connector answers a user's question: where a product is on
 offer this week, where it is cheapest right now, what it normally costs. The answer is

@@ -226,6 +226,9 @@ npx @openapitools/openapi-generator-cli generate \
   -g python -o ./client
 ```
 
+Postman en Bruno importeren dezelfde spec rechtstreeks (Import, dan de URL van
+`openapi.json` hierboven); een aparte collectie is er niet, die zou kunnen verouderen.
+
 Er is ook een browsbare Swagger-UI op
 [prijsprofeet.nl/docs](https://www.prijsprofeet.nl/docs) (Engels:
 [/docs/en](https://www.prijsprofeet.nl/docs/en)), maar die is alleen in een
@@ -252,6 +255,21 @@ Claude of ChatGPT wil toevoegen: de stappen staan op
 [prijsprofeet.nl/chatgpt-en-claude](https://www.prijsprofeet.nl/chatgpt-en-claude/), en
 hij staat in de directory van Claude (Nederland, België en Duitsland) en ChatGPT
 (Nederland en België).
+
+**Zo voeg je hem toe** (Nederland; vervang het adres voor België of Duitsland):
+
+```bash
+# Claude Code
+claude mcp add --transport http prijsprofeet https://www.prijsprofeet.nl/api/v1/mcp
+```
+
+```json
+// Cursor: .cursor/mcp.json (of ~/.cursor/mcp.json)
+{ "mcpServers": { "prijsprofeet": { "url": "https://www.prijsprofeet.nl/api/v1/mcp" } } }
+```
+
+In Claude en ChatGPT voeg je hem als gebruiker toe via de directory. Bij ChatGPT is dat
+geen one-liner: de app wordt alleen gebruikt als je hem in het gesprek kiest (@PrijsProfeet).
 
 **Waar hij voor is.** De connector beantwoordt de vraag van een gebruiker: waar een
 product deze week in de aanbieding is, waar het nu het goedkoopst is, wat het normaal
