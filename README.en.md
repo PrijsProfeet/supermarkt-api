@@ -373,6 +373,12 @@ curl -X POST https://www.prijsprofeet.nl/api/v1/match/ingredients \
 
 Shortened to one line and one chain; prices of 5 November 2026.
 
+**The Netherlands and Belgium.** It works on both storefronts: `www.prijsprofeet.nl` returns
+the Dutch chains, `www.prijsprofeet.be` the Belgian ones (`"country": "be"`, including
+Colruyt, Albert Heijn (BE), Delhaize and Aldi (BE)). The matching was measured on Dutch
+recipe lines; **its precision on Belgian lines has not been measured yet**, so read a Belgian
+total with the same care, next to `lines_found` and `lines_total`.
+
 **Lines are Dutch.** A line is text (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) or an
 object shaped like schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optional
 `note` (not searched) and `optional`. As `unitCode` use `GRM`, `KGM`, `MLT`, `LTR` or `H87`

@@ -375,6 +375,12 @@ curl -X POST https://www.prijsprofeet.nl/api/v1/match/ingredients \
 
 Ingekort tot één regel en één keten; prijzen van 5 november 2026.
 
+**Nederland en België.** Het werkt op beide winkels: `www.prijsprofeet.nl` geeft de
+Nederlandse ketens, `www.prijsprofeet.be` de Belgische (`"country": "be"`, met onder meer
+Colruyt, Albert Heijn (BE), Delhaize en Aldi (BE)). De matching is gemeten op Nederlandse
+receptregels; **de precisie op Belgische regels is nog niet gemeten**, dus lees een Belgisch
+totaal met dezelfde voorzichtigheid, naast `lines_found` en `lines_total`.
+
 **Een regel** is tekst (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) of een object in de
 vorm van schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optioneel `note`
 (wordt niet doorzocht) en `optional`. Als `unitCode` gebruik je `GRM`, `KGM`, `MLT`, `LTR`
