@@ -22,6 +22,10 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-01 · Uitbreiding
+
+- `POST /api/v1/match/ingredients` (bèta) werkt nu ook op `www.prijsprofeet.be`, met de Belgische ketens. De matcher is voor Nederlandse receptregels gemeten; de Belgische precisie is nog niet gemeten, en de bèta zegt dat.
+
 ## 2026-11-29 · Uitbreiding
 
 **Python-pakket `prijsprofeet` op PyPI.** Een dunne client rond de REST-API (`search`, `product`,

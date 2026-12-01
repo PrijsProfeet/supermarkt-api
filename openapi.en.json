@@ -2434,7 +2434,7 @@
           "matching"
         ],
         "summary": "Recipe lines to shelf products per chain (beta)",
-        "description": "For each recipe line, the matching product at its regular shelf price at every\nDutch chain, plus per chain a total next to the number of lines found.\nBeta: sign up in the API account. Only on www.prijsprofeet.nl.\nThe lines are not stored or logged anywhere.",
+        "description": "For each recipe line, the matching product at its regular shelf price at every\nchain of the storefront you ask on, plus per chain a total next to the number\nof lines found. Beta: sign up in the API account. On www.prijsprofeet.nl and\nwww.prijsprofeet.be, with the Dutch and the Belgian chains respectively. The\nlines are not stored or logged anywhere.",
         "operationId": "match_ingredients",
         "requestBody": {
           "content": {

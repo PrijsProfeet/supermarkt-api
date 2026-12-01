@@ -2434,7 +2434,7 @@
           "matching"
         ],
         "summary": "Receptregels naar schapproducten per keten (bèta)",
-        "description": "Per receptregel het passende product met de gewone schapprijs bij elke\nNederlandse keten, plus per keten een totaal naast het aantal gevonden\nregels. Bèta: aanmelden in het API-account. Alleen op www.prijsprofeet.nl.\nDe regels worden nergens opgeslagen of gelogd.",
+        "description": "Per receptregel het passende product met de gewone schapprijs bij elke\nketen van de winkel waar je het vraagt, plus per keten een totaal naast het\naantal gevonden regels. Bèta: aanmelden in het API-account. Op\nwww.prijsprofeet.nl en www.prijsprofeet.be, met de Nederlandse ketens\nrespectievelijk de Belgische. De regels worden nergens opgeslagen of gelogd.",
         "operationId": "match_ingredients",
         "requestBody": {
           "content": {
