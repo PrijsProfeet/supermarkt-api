@@ -22,6 +22,18 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-02 · Actie nodig
+
+**Aldi (BE): een actie "2de aan -X%" draagt geen bundelvelden meer.** Bij "2de aan -50 %"
+en vergelijkbare acties noemt Aldi de prijs van het pak van twee: een avocado van
+`2 x 1 st.` staat op € 1,93, en dat is wat je voor beide betaalt (€ 1,29 plus de helft).
+Wij zetten daar `multi_buy_quantity` 2 en `multi_buy_price` € 3,87 naast, alsof het om
+twee pakken ging, en `promotion_type` stond op `one_plus_one`. Op die rijen zijn de
+bundelvelden nu `null` en is `promotion_type` `percentage`; `price`, `original_price` en
+`quantity` veranderen niet. Gemeten raakt dit 27 lopende rijen bij Aldi (BE). Las je
+integratie `multi_buy_price` als de prijs van de actie, lees dan `price`. Dezelfde regel
+gold al voor "N+M gratis". De waarden komen mee met de nachtrun.
+
 ## 2026-12-01 · Uitbreiding
 
 - `POST /api/v1/match/ingredients` (bèta) werkt nu ook op `www.prijsprofeet.be`, met de Belgische ketens. De matcher is voor Nederlandse receptregels gemeten; de Belgische precisie is nog niet gemeten, en de bèta zegt dat.
