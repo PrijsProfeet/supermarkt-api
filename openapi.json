@@ -7172,7 +7172,7 @@
               }
             ],
             "title": "Loyalty Price",
-            "description": "The price that holds only for members of the retailer's loyalty programme (named in loyalty_program). `price` is always what a shopper without it pays. Filled where the chain states a member price: today Lidl Plus. Null means not assessed, not 'no member price'."
+            "description": "The price that holds only for members of the retailer's loyalty programme (named in loyalty_program). `price` is always what a shopper without it pays. What kind of benefit it is, is in loyalty_benefit: a price paid at the till, or (Intermarché) the effective price per item after a credit on the card, for the number of items promotional_text asks for. Filled where the chain states a member price; null means not assessed, not 'no member price'."
           },
           "loyalty_program": {
             "anyOf": [
@@ -7185,6 +7185,18 @@
             ],
             "title": "Loyalty Program",
             "description": "The loyalty programme loyalty_price requires, e.g. 'Lidl Plus'. Null whenever loyalty_price is null."
+          },
+          "loyalty_benefit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loyalty Benefit",
+            "description": "What kind of benefit loyalty_price is. `checkout_price`: members pay loyalty_price at the till (Lidl Plus and the German app programmes). `card_credit`: everyone pays `price` at the till and members get the difference as credit on their card, to spend on a later purchase (Intermarché). Do not count a card_credit as a saving on this purchase. Null whenever loyalty_price is null."
           },
           "max_per_customer": {
             "anyOf": [
@@ -7603,6 +7615,17 @@
               }
             ],
             "title": "Loyalty Program"
+          },
+          "loyalty_benefit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loyalty Benefit"
           },
           "max_per_customer": {
             "anyOf": [

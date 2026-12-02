@@ -22,6 +22,22 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-02 (2) · Uitbreiding
+
+**Nieuw veld `loyalty_benefit`: is een ledenprijs een kassaprijs of een tegoed op de
+kaart?** `loyalty_price` betekende niet bij elke keten hetzelfde. Bij Lidl Plus en de
+Duitse apps betaal je die prijs met het programma aan de kassa. Bij de Intermarché-kaart
+(BE) betaal je aan de kassa de gewone prijs en krijg je het verschil als tegoed op je
+kaart, voor een volgende aankoop. Elke rij met een `loyalty_price` draagt nu
+`loyalty_benefit`: `checkout_price` of `card_credit`, en `null` als er geen ledenprijs is.
+Tel een `card_credit` niet als korting op deze aankoop. Bij Intermarché is
+`loyalty_price` de prijs per stuk na het tegoed, bij het aantal dat `promotional_text`
+vraagt ("2de aan -50% NAAR KEUZE"). Het veld staat op `/products` en `/search`;
+`loyalty_price` en `loyalty_program` blijven ongewijzigd, en de beschrijving van
+`loyalty_price` in de spec noemt niet langer alleen Lidl Plus. Op `/products` komen de
+waarden mee met de nachtrun van elke keten, op `/search` na de volgende volledige
+reindex.
+
 ## 2026-12-02 · Actie nodig
 
 **Aldi (BE): een actie "2de aan -X%" draagt geen bundelvelden meer.** Bij "2de aan -50 %"
