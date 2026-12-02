@@ -9,7 +9,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 # API-voorwaarden
 
-Versie 1.15, 4 november 2026
+Versie 1.16, 2 december 2026
 
 > **Samenvatting.** Je mag onze data gebruiken om je eigen product te bouwen. Je mag er geen kopie van onze database mee opbouwen, de ruwe data niet doorverkopen, en na afloop van een proefperiode of abonnement verwijder je de opgeslagen data. Prijsdata is indicatief; controleer bij de retailer.
 
@@ -138,8 +138,9 @@ De API is in ontwikkeling: endpoints, velden en dekking veranderen. Bij een **br
 ## 11. Prijzen, betaling en opzegging
 
 - Prijzen zijn in euro's en **exclusief btw**.
-- Pro loopt per maand en wordt maandelijks vooraf gefactureerd. Business loopt per contractjaar en wordt jaarlijks vooraf gefactureerd. Betaaltermijn: 14 dagen.
-- Je kunt opzeggen tegen het einde van de lopende periode: bij Pro de maand, bij Business het contractjaar. Reeds betaalde bedragen worden niet terugbetaald.
+- Pro loopt per maand en wordt maandelijks vooraf gefactureerd. Je kunt Pro ook per jaar vooraf betalen, tegen het jaartarief dat op de [API-pagina](https://www.prijsprofeet.nl/api) staat. Business loopt per contractjaar en wordt jaarlijks vooraf gefactureerd. Betaaltermijn: 14 dagen.
+- Je kunt opzeggen tegen het einde van de lopende periode: bij Pro de maand (bij jaarbetaling het jaar), bij Business het contractjaar. Reeds betaalde bedragen worden niet terugbetaald, behalve zoals hieronder bij de overstap van Pro naar Business.
+- Overstappen van Pro naar Business kan op elk moment. Het Business-contractjaar begint dan op de overstapdatum, tegen het tarief dat op die dag geldt. Heb je Pro per jaar vooraf betaald, dan verrekenen we het ongebruikte deel als tegoed met de eerste Business-factuur: het aantal volledige maanden van je Pro-jaar dat nog niet is begonnen, tegen een twaalfde van het bedrag dat je voor dat jaar betaalde. Dat tegoed wordt niet contant uitbetaald. Overstappen van Business naar Pro kan aan het einde van het contractjaar.
 - Bij niet-betaling mogen we de key opschorten nadat we je een herinnering hebben gestuurd.
 - Prijswijzigingen kondigen we minimaal 30 dagen vooraf aan. Ben je het er niet mee eens, dan mag je opzeggen tegen de ingangsdatum.
 
