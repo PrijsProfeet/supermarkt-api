@@ -22,6 +22,19 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-02 (3) · Uitbreiding
+
+**`/shelf-prices?q=`: de rij die jouw zoekterm zelf is, staat nu bovenaan.** `q` is een
+kale tekstzoekopdracht op de naam, zonder relevantie: "AH Appels" vond ook "AH Appelsap"
+en "AH Appelstroop", en de exacte naam stond vaak niet bovenaan omdat de volgorde alleen
+`last_seen` kende. Rijen waarvan de naam gelijk is aan `q` (hoofdletters maken niet uit)
+staan nu eerst, daarna rijen die ermee beginnen als heel woord ("AH Appels 1 kg"), daarna
+de rest. Binnen die groepen blijft de volgorde zoals ze was. Er komen dezelfde rijen terug
+en `total` verandert niet, alleen de volgorde; doorbladeren geeft nog steeds elke rij
+precies één keer. Zoek je een exact product, gebruik dan `ean`: een barcode is de enige
+zekere sleutel. Zonder `q` verandert er niets. De beschrijving van `q` in de spec noemt
+deze volgorde.
+
 ## 2026-12-02 (2) · Uitbreiding
 
 **Nieuw veld `loyalty_benefit`: is een ledenprijs een kassaprijs of een tegoed op de

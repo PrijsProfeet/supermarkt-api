@@ -2554,10 +2554,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Search term, matched against the product name",
+              "description": "Search term, matched against the product name (a plain text match, not a relevance search). Rows whose name equals the term come first, then rows that start with it as a whole word, then the rest, each group by `last_seen`. For one exact product use `ean`.",
               "title": "Q"
             },
-            "description": "Search term, matched against the product name"
+            "description": "Search term, matched against the product name (a plain text match, not a relevance search). Rows whose name equals the term come first, then rows that start with it as a whole word, then the rest, each group by `last_seen`. For one exact product use `ean`."
           },
           {
             "name": "ean",
