@@ -12,7 +12,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > This translation is for information only. If the translation and the Dutch text differ, the Dutch text prevails. Read the [governing Dutch text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.16, 2 December 2026
+Version 1.17, 3 December 2026
 
 > **Summary.** You may use our data to build your own product. You may not use it to build a copy of our database, you may not resell the raw data, and after a trial period or subscription ends you delete the data you stored. Price data is indicative; check with the retailer.
 
@@ -25,6 +25,8 @@ We may transfer this agreement, with all rights and obligations, to a legal enti
 ## 2. What these terms apply to
 
 These terms apply to **all** access to the API at `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*` and `prijsprofeet.de/api/v1/*`, with or without an API key, paid or free. They do not apply to ordinary use of the website; our [disclaimer](https://www.prijsprofeet.nl/disclaimer) applies to that. Where these terms differ from the disclaimer, these terms prevail as far as the API is concerned.
+
+This also applies to the MCP connector at `/api/v1/mcp`, with which assistants and agents request our data as answer text. The connector has no key.
 
 Our [privacy policy](https://www.prijsprofeet.nl/privacy) **does apply to both**: article 8 of it describes exactly which data we process about API customers and how long we keep it. See also article 15 below.
 
@@ -89,6 +91,8 @@ Not allowed is:
 
 What you kept from normal use you may keep and show for as long as your plan runs; article 7 says what happens to it when your plan ends.
 
+**The connector.** Answers from the connector are meant to be shown to a user. The same rules as above apply to requesting and using them: you do not systematically rebuild the dataset with them and you do not offer the answers as your own data feed or API. Because the connector has no key, the attribution in this article applies to every use of it: name PrijsProfeet as the source, with a link to the page of the product or brand mentioned. The connector has a daily limit for callers other than the Claude and ChatGPT platforms; if you need more, use the API with a key. We may limit use per caller, and the level of the limits is not set out in these terms.
+
 **Attribution, for Free and Trial only.** If you use the API without a key or during a trial period, and your users see the data, you visibly credit **PrijsProfeet** as the source with a link to `prijsprofeet.nl`, to `prijsprofeet.be` if you use the Belgian data, or to `prijsprofeet.de` if you use the German data, on every screen or page where that data appears. Those who pay nothing pay in attribution.
 
 **Pro and Business are exempt from this**: you may use the data in your own product without attribution.
@@ -100,6 +104,8 @@ You may cache and store data for as long as your plan runs; that is part of norm
 **Those 24 hours concern the price you show as *current***, not what you measured yourself. You may keep and show your own observations (what you fetched from us and when) for as long as your plan runs, for example to recognise an inflated reference price. What is not allowed is passing that series on as a dataset or feed: publishing it as a downloadable file, in a public repository, or through an API of your own. See also article 6.
 
 If your plan, your trial period or this contract ends, you **delete the data obtained through the API within 14 days** from your systems, including caches and copies. Derived, aggregated data that cannot be traced back to our dataset (for example a statistic in a report) you may keep. At our request you confirm the deletion in writing.
+
+**Datasets.** A dataset from [prijsprofeet.nl/datasets](https://www.prijsprofeet.nl/datasets/) is a copy under its own licence and is not covered by the duty to delete in this article. That licence gives no access to the API. Data you obtain through the API stays under these terms, even if the same data is in your dataset.
 
 ## 8. Intellectual property
 
@@ -136,7 +142,7 @@ Outside those hours monitoring simply keeps running: an external probe checks ev
 
 The API is under development: endpoints, fields and coverage change. For a **breaking change** to a paid endpoint we inform paying customers at least **30 days** in advance by email. Non-breaking changes (new fields, new chains, better coverage) we make without notice.
 
-<a id="beta"></a>**Beta features.** We offer some features as a beta first, to test them with a few customers before they are available to everyone. You sign up per feature and per key in your API account; for some features we give permission first, and a beta feature may be limited to certain plans. If your plan ends, your access to a beta feature that belongs to that plan ends too. A beta feature is **not** covered by the availability target in this article and **not** by the 30-day notice period: we may change, interrupt or stop it at any time, and we will say so in your API account. You can unsubscribe at any time; whatever the feature changed for your key then stops. If we stop a beta feature, or make it available to everyone (it is then no longer a beta and the ordinary rules of this article apply), that remains visible with its date in the archive of your account. If this changes something about an endpoint you already use, the 30-day notice period does apply to that change. If you take part in a beta feature, we may email you about that feature, for example to ask for your feedback. In all other respects these terms apply in full, article 6 (what you may do with the data) in particular. With every sign-up you confirm that you know this article.
+<a id="beta"></a>**Beta features.** We offer some features as a beta first, to test them with a few customers before they are available to everyone. You sign up per feature and per key in your API account; for some features we give permission first, and a beta feature may be limited to certain plans. If your plan ends, your access to a beta feature that belongs to that plan ends too. A beta feature is **not** covered by the availability target in this article and **not** by the 30-day notice period: we may change, interrupt or stop it at any time, and we will say so in your API account. You can unsubscribe at any time; whatever the feature changed for your key then stops. If we stop a beta feature, or make it available to everyone (it is then no longer a beta and the ordinary rules of this article apply), that remains visible with its date in the archive of your account. If this changes something about an endpoint you already use, the 30-day notice period does apply to that change. If you take part in a beta feature, we may email you about that feature, for example to ask for your feedback. In all other respects these terms apply in full, article 6 (what you may do with the data) in particular. With every sign-up you confirm that you know this article. A tool in the connector that we designate as beta falls under the same exceptions as a beta feature. Signing up is not needed for this, because the connector has no key.
 
 ## 11. Prices, payment and cancellation
 

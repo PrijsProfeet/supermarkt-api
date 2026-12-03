@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Cette traduction est fournie à titre informatif. En cas de différence entre la traduction et le texte néerlandais, le texte néerlandais prévaut. Lisez le [texte néerlandais qui fait foi](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.16, 2 décembre 2026
+Version 1.17, 3 décembre 2026
 
 > **Résumé.** Vous pouvez utiliser nos données pour développer votre propre produit. Vous ne pouvez pas les utiliser pour constituer une copie de notre base de données, vous ne pouvez pas revendre les données brutes, et à la fin d’une période d’essai ou d’un abonnement vous supprimez les données stockées. Les prix sont indicatifs ; vérifiez auprès de l’enseigne.
 
@@ -26,6 +26,8 @@ Nous pouvons transférer le présent contrat, avec tous les droits et obligation
 ## 2. Champ d’application des présentes conditions
 
 Les présentes conditions s’appliquent à **tout** accès à l’API sur `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*` et `prijsprofeet.de/api/v1/*`, avec ou sans clé API, payant ou gratuit. Elles ne s’appliquent pas à l’usage ordinaire du site web ; notre [avis de non-responsabilité](https://www.prijsprofeet.nl/disclaimer) s’applique à celui-ci. Lorsque les présentes conditions diffèrent de cet avis, elles prévalent pour ce qui concerne l’API.
+
+Cela s’applique aussi au connecteur MCP sur `/api/v1/mcp`, avec lequel des assistants et des agents demandent nos données sous forme de texte de réponse. Le connecteur n’a pas de clé.
 
 Notre [politique de confidentialité](https://www.prijsprofeet.nl/privacy) s’applique **aux deux** : son article 8 décrit précisément quelles données nous traitons concernant les clients de l’API et combien de temps nous les conservons. Voir aussi l’article 15 ci-dessous.
 
@@ -90,6 +92,8 @@ Ne sont pas autorisés :
 
 Ce que vous avez conservé dans le cadre d’un usage normal, vous pouvez le garder et l’afficher tant que votre formule court ; l’article 7 dit ce qu’il en advient à la fin de votre formule.
 
+**Le connecteur.** Les réponses du connecteur sont destinées à être montrées à un utilisateur. Les mêmes règles que ci-dessus s’appliquent à leur demande et à leur utilisation : vous ne reconstruisez pas systématiquement le jeu de données avec elles et vous ne proposez pas les réponses comme flux de données ou API propre. Comme le connecteur n’a pas de clé, la mention de la source prévue par le présent article s’applique à tout usage de celui-ci : indiquez PrijsProfeet comme source, avec un lien vers la page du produit ou de la marque cité. Le connecteur a une limite journalière pour les appelants autres que les plateformes Claude et ChatGPT ; si vous avez besoin de plus, utilisez l’API avec une clé. Nous pouvons limiter l’usage par appelant, et le niveau des limites ne figure pas dans les présentes conditions.
+
 **Mention de la source, uniquement pour Gratuit et Essai.** Si vous utilisez l’API sans clé ou pendant une période d’essai, et que vos utilisateurs voient les données, vous mentionnez de façon visible **PrijsProfeet** comme source, avec un lien vers `prijsprofeet.nl`, vers `prijsprofeet.be` si vous utilisez les données belges ou vers `prijsprofeet.de` si vous utilisez les données allemandes, sur chaque écran ou page où ces données apparaissent. Qui ne paie rien paie en mention de la source.
 
 **Pro et Business en sont dispensés** : vous pouvez intégrer les données dans votre propre produit sans mention de la source.
@@ -101,6 +105,8 @@ Vous pouvez mettre en cache et stocker des données tant que votre formule court
 **Ces 24 heures concernent le prix que vous affichez comme *actuel***, pas ce que vous avez mesuré vous-même. Vous pouvez conserver et afficher vos propres observations (ce que vous avez récupéré chez nous et quand) tant que votre formule court, par exemple pour repérer un prix de référence gonflé. Ce qui n’est pas autorisé, c’est de transmettre cette série comme jeu de données ou flux : la publier sous forme de fichier téléchargeable, dans un dépôt public ou via une API propre. Voir aussi l’article 6.
 
 Si votre formule, votre période d’essai ou le présent contrat prend fin, vous **supprimez de vos systèmes les données obtenues via l’API dans les 14 jours**, y compris caches et copies. Vous pouvez conserver les données dérivées et agrégées qui ne sont pas rattachables à notre jeu de données (par exemple une statistique dans un rapport). À notre demande, vous confirmez la suppression par écrit.
+
+**Jeux de données.** Un jeu de données de [prijsprofeet.nl/datasets](https://www.prijsprofeet.nl/datasets/) est une copie sous licence propre et n’est pas soumis à l’obligation de suppression du présent article. Cette licence ne donne pas accès à l’API. Les données que vous obtenez par l’API restent soumises aux présentes conditions, même si les mêmes données figurent dans votre jeu de données.
 
 ## 8. Propriété intellectuelle
 
@@ -137,7 +143,7 @@ En dehors de ces heures, la surveillance continue de tourner : une sonde externe
 
 L’API est en développement : endpoints, champs et couverture évoluent. En cas de **modification rompant la compatibilité** d’un endpoint payant, nous en informons les clients payants au moins **30 jours** à l’avance par e-mail. Les modifications sans rupture (nouveaux champs, nouvelles enseignes, meilleure couverture) sont déployées sans annonce.
 
-<a id="beta"></a>**Fonctionnalités bêta.** Certaines fonctionnalités sont d’abord proposées en bêta, afin de les tester avec quelques clients avant qu’elles soient disponibles pour tous. Vous vous inscrivez par fonctionnalité et par clé dans votre compte API ; pour certaines fonctionnalités, nous donnons d’abord notre accord, et une fonctionnalité bêta peut être limitée à certaines formules. Si votre formule prend fin, votre accès à une fonctionnalité bêta liée à cette formule prend fin également. Une fonctionnalité bêta n’est **pas** couverte par l’objectif de disponibilité du présent article et **pas** non plus par le délai de préavis de 30 jours : nous pouvons la modifier, l’interrompre ou l’arrêter à tout moment, et nous l’indiquons dans votre compte API. Vous pouvez vous désinscrire à tout moment ; ce que la fonctionnalité avait modifié pour votre clé cesse alors. Si nous arrêtons une fonctionnalité bêta, ou la rendons disponible pour tous (ce n’est alors plus une bêta et les règles ordinaires du présent article s’appliquent), cela reste visible avec sa date dans l’archive de votre compte. Si cela modifie un endpoint que vous utilisez déjà, le délai de préavis de 30 jours s’applique bien à cette modification. Si vous participez à une fonctionnalité bêta, nous pouvons vous écrire à son sujet, par exemple pour vous demander votre avis. Pour le reste, les présentes conditions s’appliquent pleinement, l’article 6 (ce que vous pouvez faire avec les données) en particulier. À chaque inscription, vous confirmez connaître le présent article.
+<a id="beta"></a>**Fonctionnalités bêta.** Certaines fonctionnalités sont d’abord proposées en bêta, afin de les tester avec quelques clients avant qu’elles soient disponibles pour tous. Vous vous inscrivez par fonctionnalité et par clé dans votre compte API ; pour certaines fonctionnalités, nous donnons d’abord notre accord, et une fonctionnalité bêta peut être limitée à certaines formules. Si votre formule prend fin, votre accès à une fonctionnalité bêta liée à cette formule prend fin également. Une fonctionnalité bêta n’est **pas** couverte par l’objectif de disponibilité du présent article et **pas** non plus par le délai de préavis de 30 jours : nous pouvons la modifier, l’interrompre ou l’arrêter à tout moment, et nous l’indiquons dans votre compte API. Vous pouvez vous désinscrire à tout moment ; ce que la fonctionnalité avait modifié pour votre clé cesse alors. Si nous arrêtons une fonctionnalité bêta, ou la rendons disponible pour tous (ce n’est alors plus une bêta et les règles ordinaires du présent article s’appliquent), cela reste visible avec sa date dans l’archive de votre compte. Si cela modifie un endpoint que vous utilisez déjà, le délai de préavis de 30 jours s’applique bien à cette modification. Si vous participez à une fonctionnalité bêta, nous pouvons vous écrire à son sujet, par exemple pour vous demander votre avis. Pour le reste, les présentes conditions s’appliquent pleinement, l’article 6 (ce que vous pouvez faire avec les données) en particulier. À chaque inscription, vous confirmez connaître le présent article. Un outil du connecteur que nous désignons comme bêta relève des mêmes exceptions qu’une fonctionnalité bêta. Il n’est pas nécessaire de s’inscrire, puisque le connecteur n’a pas de clé.
 
 ## 11. Prix, paiement et résiliation
 

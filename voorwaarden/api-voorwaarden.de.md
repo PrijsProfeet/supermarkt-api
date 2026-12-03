@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Diese Übersetzung dient nur der Information. Weichen Übersetzung und niederländischer Text voneinander ab, gilt der niederländische Text. Lesen Sie den [maßgeblichen niederländischen Text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.16, 2. Dezember 2026
+Version 1.17, 3. Dezember 2026
 
 > **Zusammenfassung.** Sie dürfen unsere Daten nutzen, um Ihr eigenes Produkt zu bauen. Sie dürfen damit keine Kopie unserer Datenbank aufbauen und die Rohdaten nicht weiterverkaufen, und nach Ende einer Testphase oder eines Abonnements löschen Sie die gespeicherten Daten. Preisdaten sind indikativ; prüfen Sie beim Händler nach.
 
@@ -26,6 +26,8 @@ Wir dürfen diesen Vertrag mit allen Rechten und Pflichten auf eine juristische 
 ## 2. Anwendungsbereich dieser Bedingungen
 
 Diese Bedingungen gelten für **jeden** Zugriff auf die API unter `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*` und `prijsprofeet.de/api/v1/*`, mit oder ohne API-Key, kostenpflichtig oder kostenlos. Sie gelten nicht für die gewöhnliche Nutzung der Website; dafür gilt unser [Haftungsausschluss](https://www.prijsprofeet.nl/disclaimer). Weichen diese Bedingungen vom Haftungsausschluss ab, gehen diese Bedingungen vor, soweit es um die API geht.
+
+Das gilt auch für den MCP-Connector unter `/api/v1/mcp`, mit dem Assistenten und Agenten unsere Daten als Antworttext abfragen. Der Connector hat keinen Key.
 
 Unsere [Datenschutzerklärung](https://www.prijsprofeet.nl/privacy) gilt **für beide**: Artikel 8 darin beschreibt genau, welche Daten wir von API-Kunden verarbeiten und wie lange wir sie aufbewahren. Siehe auch Artikel 15 unten.
 
@@ -90,6 +92,8 @@ Nicht erlaubt ist:
 
 Was Sie aus normaler Nutzung aufbewahrt haben, dürfen Sie behalten und anzeigen, solange Ihr Tarif läuft; Artikel 7 regelt, was am Ende Ihres Tarifs damit geschieht.
 
+**Der Connector.** Antworten des Connectors sind dafür gedacht, einem Nutzer angezeigt zu werden. Für das Abfragen und Verwenden gelten dieselben Regeln wie oben: Sie bauen damit nicht systematisch den Datensatz nach und bieten die Antworten nicht als eigenen Datenfeed oder eigene API an. Da der Connector keinen Key hat, gilt die Quellenangabe aus diesem Artikel für jede Nutzung: Nennen Sie PrijsProfeet als Quelle, mit einem Link zur Seite des genannten Produkts oder der genannten Marke. Der Connector hat ein Tageslimit für Aufrufer außerhalb der Plattformen Claude und ChatGPT; brauchen Sie mehr, nutzen Sie die API mit einem Key. Wir dürfen die Nutzung pro Aufrufer begrenzen, und die Höhe der Limits steht nicht in diesen Bedingungen.
+
 **Quellenangabe, nur für Kostenlos und Test.** Nutzen Sie die API ohne Key oder während einer Testphase und sehen Ihre Nutzer die Daten, geben Sie **PrijsProfeet** sichtbar als Quelle an, mit einem Link auf `prijsprofeet.nl`, auf `prijsprofeet.be`, wenn Sie die belgischen Daten nutzen, oder auf `prijsprofeet.de`, wenn Sie die deutschen Daten nutzen, auf jedem Bildschirm und jeder Seite, auf der diese Daten erscheinen. Wer nichts bezahlt, zahlt mit der Quellenangabe.
 
 **Pro und Business sind davon befreit**: Sie dürfen die Daten ohne Quellenangabe in Ihr eigenes Produkt einbauen.
@@ -101,6 +105,8 @@ Sie dürfen Daten cachen und speichern, solange Ihr Tarif läuft; das gehört zu
 **Diese 24 Stunden beziehen sich auf den Preis, den Sie als *aktuell* anzeigen**, nicht auf das, was Sie selbst gemessen haben. Ihre eigenen Beobachtungen (was Sie wann bei uns abgerufen haben) dürfen Sie aufbewahren und anzeigen, solange Ihr Tarif läuft, zum Beispiel um einen aufgeblähten Referenzpreis zu erkennen. Nicht erlaubt ist es, diese Reihe als Datensatz oder Feed weiterzugeben: sie als herunterladbare Datei, in einem öffentlichen Repository oder über eine eigene API zu veröffentlichen. Siehe auch Artikel 6.
 
 Endet Ihr Tarif, Ihre Testphase oder dieser Vertrag, **löschen Sie die über die API erhaltenen Daten innerhalb von 14 Tagen** aus Ihren Systemen, einschließlich Caches und Kopien. Abgeleitete, aggregierte Daten, die sich nicht auf unseren Datensatz zurückführen lassen (zum Beispiel eine Statistik in einem Bericht), dürfen Sie behalten. Auf unsere Bitte bestätigen Sie die Löschung schriftlich.
+
+**Datensätze.** Ein Datensatz von [prijsprofeet.nl/datasets](https://www.prijsprofeet.nl/datasets/) ist eine Kopie unter eigener Lizenz und unterliegt nicht der Löschpflicht dieses Artikels. Diese Lizenz gibt keinen Zugang zur API. Daten, die Sie über die API erhalten, bleiben diesen Bedingungen unterworfen, auch wenn dieselben Angaben in Ihrem Datensatz stehen.
 
 ## 8. Geistiges Eigentum
 
@@ -137,7 +143,7 @@ Außerhalb dieser Zeiten läuft die Überwachung einfach weiter: Eine externe Pr
 
 Die API ist in Entwicklung: Endpoints, Felder und Abdeckung ändern sich. Bei einer **Breaking Change** an einem kostenpflichtigen Endpoint informieren wir zahlende Kunden mindestens **30 Tage** vorher per E-Mail. Nicht brechende Änderungen (neue Felder, neue Ketten, bessere Abdeckung) führen wir ohne Ankündigung durch.
 
-<a id="beta"></a>**Beta-Funktionen.** Manche Funktionen bieten wir zunächst als Beta an, um sie mit einigen Kunden zu testen, bevor sie allen zur Verfügung stehen. Sie melden sich pro Funktion und pro Key in Ihrem API-Konto an; bei manchen Funktionen erteilen wir zuerst eine Freigabe, und eine Beta-Funktion kann auf bestimmte Tarife beschränkt sein. Endet Ihr Tarif, endet auch Ihr Zugang zu einer Beta-Funktion, die zu diesem Tarif gehört. Eine Beta-Funktion unterliegt **nicht** dem Verfügbarkeitsziel dieses Artikels und **nicht** der Ankündigungsfrist von 30 Tagen: Wir können sie jederzeit ändern, unterbrechen oder einstellen und teilen das in Ihrem API-Konto mit. Sie können sich jederzeit wieder abmelden; was die Funktion für Ihren Key verändert hat, endet dann. Stellen wir eine Beta-Funktion ein oder machen wir sie für alle verfügbar (dann ist sie keine Beta mehr und es gelten die gewöhnlichen Regeln dieses Artikels), bleibt das mit Datum im Archiv Ihres Kontos sichtbar. Ändert sich dadurch etwas an einem Endpoint, den Sie bereits nutzen, gilt für diese Änderung die Ankündigungsfrist von 30 Tagen. Nehmen Sie an einer Beta-Funktion teil, dürfen wir Ihnen dazu E-Mails senden, zum Beispiel um Ihr Feedback zu erbitten. Im Übrigen gelten diese Bedingungen uneingeschränkt, insbesondere Artikel 6 (was Sie mit den Daten tun dürfen). Bei jeder Anmeldung bestätigen Sie, dass Sie diesen Artikel kennen.
+<a id="beta"></a>**Beta-Funktionen.** Manche Funktionen bieten wir zunächst als Beta an, um sie mit einigen Kunden zu testen, bevor sie allen zur Verfügung stehen. Sie melden sich pro Funktion und pro Key in Ihrem API-Konto an; bei manchen Funktionen erteilen wir zuerst eine Freigabe, und eine Beta-Funktion kann auf bestimmte Tarife beschränkt sein. Endet Ihr Tarif, endet auch Ihr Zugang zu einer Beta-Funktion, die zu diesem Tarif gehört. Eine Beta-Funktion unterliegt **nicht** dem Verfügbarkeitsziel dieses Artikels und **nicht** der Ankündigungsfrist von 30 Tagen: Wir können sie jederzeit ändern, unterbrechen oder einstellen und teilen das in Ihrem API-Konto mit. Sie können sich jederzeit wieder abmelden; was die Funktion für Ihren Key verändert hat, endet dann. Stellen wir eine Beta-Funktion ein oder machen wir sie für alle verfügbar (dann ist sie keine Beta mehr und es gelten die gewöhnlichen Regeln dieses Artikels), bleibt das mit Datum im Archiv Ihres Kontos sichtbar. Ändert sich dadurch etwas an einem Endpoint, den Sie bereits nutzen, gilt für diese Änderung die Ankündigungsfrist von 30 Tagen. Nehmen Sie an einer Beta-Funktion teil, dürfen wir Ihnen dazu E-Mails senden, zum Beispiel um Ihr Feedback zu erbitten. Im Übrigen gelten diese Bedingungen uneingeschränkt, insbesondere Artikel 6 (was Sie mit den Daten tun dürfen). Bei jeder Anmeldung bestätigen Sie, dass Sie diesen Artikel kennen. Ein Tool im Connector, das wir als Beta kennzeichnen, unterliegt denselben Ausnahmen wie eine Beta-Funktion. Eine Anmeldung ist dafür nicht nötig, da der Connector keinen Key hat.
 
 ## 11. Preise, Zahlung und Kündigung
 

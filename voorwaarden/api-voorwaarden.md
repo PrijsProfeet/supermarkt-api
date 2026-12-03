@@ -9,7 +9,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 # API-voorwaarden
 
-Versie 1.16, 2 december 2026
+Versie 1.17, 3 december 2026
 
 > **Samenvatting.** Je mag onze data gebruiken om je eigen product te bouwen. Je mag er geen kopie van onze database mee opbouwen, de ruwe data niet doorverkopen, en na afloop van een proefperiode of abonnement verwijder je de opgeslagen data. Prijsdata is indicatief; controleer bij de retailer.
 
@@ -22,6 +22,8 @@ We mogen deze overeenkomst, met alle rechten en plichten, overdragen aan een rec
 ## 2. Waarop deze voorwaarden van toepassing zijn
 
 Deze voorwaarden gelden voor **alle** toegang tot de API op `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*` en `prijsprofeet.de/api/v1/*`, met of zonder API-key, betaald of gratis. Ze gelden niet voor het gewone gebruik van de website; daarvoor geldt onze [disclaimer](https://www.prijsprofeet.nl/disclaimer). Waar deze voorwaarden afwijken van de disclaimer, gaan deze voorwaarden voor als het om de API gaat.
+
+Dat geldt ook voor de MCP-connector op `/api/v1/mcp`, waarmee assistenten en agenten onze data als antwoordtekst opvragen. De connector heeft geen key.
 
 Ons [privacybeleid](https://www.prijsprofeet.nl/privacy) geldt **wél voor allebei**: artikel 8 daarvan beschrijft precies welke gegevens we van API-afnemers verwerken en hoe lang we ze bewaren. Zie ook artikel 15 hieronder.
 
@@ -86,6 +88,8 @@ Niet toegestaan is:
 
 Wat je uit normaal gebruik hebt bewaard mag je houden en tonen zolang je plan loopt; artikel 7 zegt wat er bij het einde van je plan mee gebeurt.
 
+**De connector.** Antwoorden van de connector zijn bedoeld om aan een gebruiker te tonen. Voor het opvragen en gebruiken ervan gelden dezelfde regels als hierboven: je bouwt er niet systematisch de dataset mee na en je biedt de antwoorden niet aan als eigen datafeed of API. Omdat de connector geen key heeft, geldt de bronvermelding uit dit artikel voor elk gebruik ervan: vermeld PrijsProfeet als bron, met een link naar de pagina van het genoemde product of merk. De connector kent een daggrens voor aanroepers buiten de platforms Claude en ChatGPT; heb je meer nodig, gebruik dan de API met een key. We mogen het gebruik per aanroeper begrenzen en de hoogte van de grenzen staat niet in deze voorwaarden.
+
 **Bronvermelding, alleen voor Gratis en Proef.** Gebruik je de API zonder key of tijdens een proefperiode, en zien jouw gebruikers de data, dan vermeld je zichtbaar **PrijsProfeet** als bron met een link naar `prijsprofeet.nl`, naar `prijsprofeet.be` als je de Belgische data gebruikt of naar `prijsprofeet.de` als je de Duitse data gebruikt, op elk scherm of elke pagina waar die data staat. Wie niets betaalt, betaalt in bronvermelding.
 
 **Pro en Business zijn hiervan vrijgesteld**: je mag de data zonder bronvermelding in je eigen product verwerken.
@@ -97,6 +101,8 @@ Je mag data cachen en opslaan zolang je plan loopt; dat hoort bij normaal gebrui
 **Die 24 uur gaat over de prijs die je als *actueel* toont**, niet over wat je zelf hebt gemeten. Je eigen waarnemingen (wat je wanneer bij ons hebt opgehaald) mag je bewaren en tonen zolang je plan loopt, bijvoorbeeld om een opgeblazen referentieprijs te herkennen. Wat niet mag, is die reeks als dataset of feed doorleveren: publiceren als downloadbaar bestand, in een publieke repository, of via een eigen API. Zie ook artikel 6.
 
 Eindigt je plan, je proefperiode of dit contract, dan **verwijder je de via de API verkregen data binnen 14 dagen** uit je systemen, inclusief caches en kopieën. Afgeleide, geaggregeerde gegevens die niet herleidbaar zijn tot onze dataset (bijvoorbeeld een statistiek in een rapport) mag je houden. Op ons verzoek bevestig je de verwijdering schriftelijk.
+
+**Datasets.** Een dataset van [prijsprofeet.nl/datasets](https://www.prijsprofeet.nl/datasets/) is een kopie onder een eigen licentie en valt niet onder de verwijderplicht van dit artikel. Die licentie geeft geen toegang tot de API. Data die je via de API verkrijgt, blijft onder deze voorwaarden, ook als dezelfde gegevens in je dataset staan.
 
 ## 8. Intellectuele eigendom
 
@@ -133,7 +139,7 @@ Buiten die uren draait de bewaking gewoon door: een externe probe controleert el
 
 De API is in ontwikkeling: endpoints, velden en dekking veranderen. Bij een **breaking change** op een betaald endpoint informeren we betalende afnemers ten minste **30 dagen** vooraf per e-mail. Niet-brekende wijzigingen (nieuwe velden, nieuwe ketens, betere dekking) voeren we zonder aankondiging door.
 
-<a id="beta"></a>**Bètafuncties.** Sommige functies bieden we eerst als bèta aan, om ze met een paar afnemers te testen voordat ze voor iedereen beschikbaar zijn. Je meldt je per functie en per key aan in je API-account; voor sommige functies geven we eerst toestemming, en een bètafunctie kan beperkt zijn tot bepaalde plannen. Eindigt je plan, dan eindigt ook je toegang tot een bètafunctie die bij dat plan hoort. Een bètafunctie valt **niet** onder de beschikbaarheidsnorm van dit artikel en **niet** onder de aankondigingstermijn van 30 dagen: we kunnen hem op elk moment wijzigen, onderbreken of stoppen, en melden dat in je API-account. Je kunt je op elk moment weer uitschrijven; wat de functie voor je key veranderde, stopt dan. Stoppen we een bètafunctie, of maken we hem voor iedereen beschikbaar (dan is het geen bèta meer en gelden de gewone regels van dit artikel), dan blijft dat met datum zichtbaar in het archief van je account. Verandert daardoor iets aan een endpoint dat je al gebruikt, dan geldt voor die wijziging gewoon de aankondigingstermijn van 30 dagen. Doe je mee aan een bètafunctie, dan mogen we je over die functie mailen, bijvoorbeeld om je feedback te vragen. Voor de rest gelden deze voorwaarden onverkort, artikel 6 (wat je met de data mag) in het bijzonder. Bij elke aanmelding bevestig je dat je dit artikel kent.
+<a id="beta"></a>**Bètafuncties.** Sommige functies bieden we eerst als bèta aan, om ze met een paar afnemers te testen voordat ze voor iedereen beschikbaar zijn. Je meldt je per functie en per key aan in je API-account; voor sommige functies geven we eerst toestemming, en een bètafunctie kan beperkt zijn tot bepaalde plannen. Eindigt je plan, dan eindigt ook je toegang tot een bètafunctie die bij dat plan hoort. Een bètafunctie valt **niet** onder de beschikbaarheidsnorm van dit artikel en **niet** onder de aankondigingstermijn van 30 dagen: we kunnen hem op elk moment wijzigen, onderbreken of stoppen, en melden dat in je API-account. Je kunt je op elk moment weer uitschrijven; wat de functie voor je key veranderde, stopt dan. Stoppen we een bètafunctie, of maken we hem voor iedereen beschikbaar (dan is het geen bèta meer en gelden de gewone regels van dit artikel), dan blijft dat met datum zichtbaar in het archief van je account. Verandert daardoor iets aan een endpoint dat je al gebruikt, dan geldt voor die wijziging gewoon de aankondigingstermijn van 30 dagen. Doe je mee aan een bètafunctie, dan mogen we je over die functie mailen, bijvoorbeeld om je feedback te vragen. Voor de rest gelden deze voorwaarden onverkort, artikel 6 (wat je met de data mag) in het bijzonder. Bij elke aanmelding bevestig je dat je dit artikel kent. Een tool in de connector die we als bèta aanduiden, valt onder dezelfde uitzonderingen als een bètafunctie. Aanmelden is daarvoor niet nodig, omdat de connector geen key heeft.
 
 ## 11. Prijzen, betaling en opzegging
 
