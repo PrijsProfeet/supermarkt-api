@@ -376,8 +376,10 @@ Shortened to one line and one chain; prices of 5 November 2026.
 **The Netherlands and Belgium.** It works on both storefronts: `www.prijsprofeet.nl` returns
 the Dutch chains, `www.prijsprofeet.be` the Belgian ones (`"country": "be"`, including
 Colruyt, Albert Heijn (BE), Delhaize and Aldi (BE)). The matching was measured on Dutch
-recipe lines; **its precision on Belgian lines has not been measured yet**, so read a Belgian
-total with the same care, next to `lines_found` and `lines_total`.
+and on Belgian recipe lines. On Belgian lines the main product was the right one for
+89.7% [84–93%] and 92.4% [88–95%] of the picks (two blind sets of 50 lines, 2 December
+2026); neither reaches a lower bound of 90%. Read a Belgian total with the same care,
+next to `lines_found` and `lines_total`.
 
 **Lines are Dutch.** A line is text (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) or an
 object shaped like schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optional

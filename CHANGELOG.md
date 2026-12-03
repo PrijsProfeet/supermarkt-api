@@ -22,6 +22,12 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-03 · Alleen documentatie
+
+**`POST /match/ingredients`: de README noemt nu de gemeten precisie op Belgische regels.**
+Er stond "nog niet gemeten". Twee blinde sets van 50 Belgische receptregels (2 december)
+gaven 89,7% [84–93%] en 92,4% [88–95%] voor het hoofdproduct; de API zelf verandert niet.
+
 ## 2026-12-02 (3) · Uitbreiding
 
 **`/shelf-prices?q=`: de rij die jouw zoekterm zelf is, staat nu bovenaan.** `q` is een
