@@ -546,7 +546,8 @@ Every version of the terms is also in this repo. The current one is in
 [history of the file](https://github.com/PrijsProfeet/supermarkt-api/commits/main/voorwaarden/api-voorwaarden.md)
 shows every change. The version on the site is binding.
 
-The terms are also translated: [`en`](voorwaarden/api-voorwaarden.en.md), [`fr`](voorwaarden/api-voorwaarden.fr.md) and [`de`](voorwaarden/api-voorwaarden.de.md) (on the site: [English](https://www.prijsprofeet.nl/en/api-terms), [French](https://www.prijsprofeet.be/fr/conditions-api), [German](https://www.prijsprofeet.de/api-bedingungen)). The translations are for information only. If they differ from the Dutch text, the Dutch text prevails ([Dutch text](https://www.prijsprofeet.nl/api-voorwaarden)).
+The terms are also translated (en, fr, de), see [`voorwaarden/`](voorwaarden/). The translations are for
+information only. If they differ from the Dutch text, the Dutch text prevails ([Dutch text](https://www.prijsprofeet.nl/api-voorwaarden)).
 
 The example code in this repo is under the [MIT license](LICENSE). That license applies
 to the code, not to the data.

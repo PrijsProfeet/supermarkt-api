@@ -556,9 +556,8 @@ en met 1.13) in [`voorwaarden/eerder/`](voorwaarden/eerder/), en vanaf 1.14 laat
 [geschiedenis van het bestand](https://github.com/PrijsProfeet/supermarkt-api/commits/main/voorwaarden/api-voorwaarden.md)
 elke wijziging zien. Bindend is de versie op de site.
 
-De vertalingen staan in [`en`](voorwaarden/api-voorwaarden.en.md), [`fr`](voorwaarden/api-voorwaarden.fr.md) en
-[`de`](voorwaarden/api-voorwaarden.de.md) (op de site: [Engels](https://www.prijsprofeet.nl/en/api-terms),
-[Frans](https://www.prijsprofeet.be/fr/conditions-api), [Duits](https://www.prijsprofeet.de/api-bedingungen)). Bij verschil geldt de Nederlandse tekst.
+De voorwaarden zijn ook vertaald (en, fr, de), zie [`voorwaarden/`](voorwaarden/). De vertalingen
+zijn informatief: bij verschil geldt de Nederlandse tekst.
 
 De voorbeeldcode in deze repo staat onder de [MIT-licentie](LICENSE). Die licentie
 geldt voor de code, niet voor de data.
