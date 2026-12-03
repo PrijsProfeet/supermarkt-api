@@ -124,7 +124,7 @@ they would go stale.
 
 **Free may also be used commercially**, with or without a key, as long as you visibly
 credit PrijsProfeet (see [Attribution](#attribution) and the
-[API terms (in Dutch)](https://www.prijsprofeet.nl/api-voorwaarden)). A key costs nothing
+[API terms](https://www.prijsprofeet.nl/en/api-terms)). A key costs nothing
 and needs no email back-and-forth: enter your address on
 [/api](https://www.prijsprofeet.nl/api#gratis-key), click the link in the email and your
 key is on your screen.
@@ -303,7 +303,7 @@ up, the answer says so and points to the API. If you need more, the API with a (
 key is the way.
 
 **Attribution.** Every answer carries a source line with a link; keep it when you show
-the answer to a user. The [API terms](https://www.prijsprofeet.nl/api-voorwaarden) apply
+the answer to a user. The [API terms](https://www.prijsprofeet.nl/en/api-terms) apply
 here too.
 
 ## Datasets
@@ -312,14 +312,14 @@ Prefer a file over an API? The [PrijsProfeet Datasets](https://www.prijsprofeet.
 are fixed snapshots of our Dutch price data as CSV: shelf prices with every price change,
 and promotions with label and validity, with a datasheet and a licence. A dataset is a
 copy you may keep under the licence; the API gives access and asks you to delete the data
-when your plan ends ([terms](https://www.prijsprofeet.nl/api-voorwaarden)). There is a
+when your plan ends ([terms](https://www.prijsprofeet.nl/en/api-terms)). There is a
 [free sample](https://www.prijsprofeet.nl/en/datasets/#voorbeeld) and a special rate for
 universities and research institutions.
 
 ## Beta
 
 Beta features fall outside the SLA and may change without the 30-day notice
-([terms, art. 10, in Dutch](https://www.prijsprofeet.nl/api-voorwaarden#beta)). You switch
+([terms, art. 10](https://www.prijsprofeet.nl/en/api-terms#beta)). You switch
 them on in your [API account](https://www.prijsprofeet.nl/api-account/), under *Bèta*, and
 give feedback there too. Currently in beta:
 
@@ -478,7 +478,7 @@ there. *Testmelding sturen* (send test notification) in your account sends you a
 notification with `"test": true` right away.
 
 Available on every plan. Since 5 November 2026 the notification is no longer a beta: we
-announce a breaking change 30 days in advance ([art. 10, in Dutch](https://www.prijsprofeet.nl/api-voorwaarden)).
+announce a breaking change 30 days in advance ([art. 10](https://www.prijsprofeet.nl/en/api-terms)).
 
 ## Reporting data errors
 
@@ -535,17 +535,18 @@ This repo contains the documentation, not the scrapers or the API itself.
 ## Terms
 
 Every use of the API — with or without a key — is subject to the
-[API terms (in Dutch)](https://www.prijsprofeet.nl/api-voorwaarden). The gist: you may
+[API terms](https://www.prijsprofeet.nl/en/api-terms). The gist: you may
 use and display the data, but not resell it or use it to recreate the dataset. The data
 is indicative; always check a price with the chain itself.
 
 Every version of the terms is also in this repo. The current one is in
-[API terms (in Dutch)](voorwaarden/api-voorwaarden.md), earlier ones (1.0 through 1.13) in
+[`voorwaarden/api-voorwaarden.en.md`](voorwaarden/api-voorwaarden.en.md) (English translation) and
+[`voorwaarden/api-voorwaarden.md`](voorwaarden/api-voorwaarden.md) (Dutch), earlier ones (1.0 through 1.13) in
 [`voorwaarden/eerder/`](voorwaarden/eerder/), and from 1.14 onwards the
 [history of the file](https://github.com/PrijsProfeet/supermarkt-api/commits/main/voorwaarden/api-voorwaarden.md)
 shows every change. The version on the site is binding.
 
-The Dutch text of the API terms is the binding version; this README is a translation for convenience.
+The terms are also translated: [`en`](voorwaarden/api-voorwaarden.en.md), [`fr`](voorwaarden/api-voorwaarden.fr.md) and [`de`](voorwaarden/api-voorwaarden.de.md) (on the site: [English](https://www.prijsprofeet.nl/en/api-terms), [French](https://www.prijsprofeet.be/fr/conditions-api), [German](https://www.prijsprofeet.de/api-bedingungen)). The translations are for information only. If they differ from the Dutch text, the Dutch text prevails ([Dutch text](https://www.prijsprofeet.nl/api-voorwaarden)).
 
 The example code in this repo is under the [MIT license](LICENSE). That license applies
 to the code, not to the data.
