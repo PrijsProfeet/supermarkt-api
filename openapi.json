@@ -8325,6 +8325,30 @@
             "title": "Image Url",
             "description": "Product image. Published by PLUS, Ekoplaza, Colruyt and Delhaize; null for the other chains."
           },
+          "retailer_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retailer Category",
+            "description": "The category as the retailer itself publishes it, same field and meaning as `retailer_category` on promotions. Every chain has its own taxonomy, so these strings are NOT comparable across retailers. Albert Heijn: 'Main category/Subcategory'; Hoogvliet: its main category and the level below it (its seasonal and theme categories left out); Jumbo, Ekoplaza, SPAR: the chain's own top category; Aldi: its category id. Null for the chains that do not publish one yet."
+          },
+          "private_label": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Private Label",
+            "description": "Whether this is the retailer's own brand (huismerk), derived from brand and chain like `private_label` on promotions. Null at chains that give no signal to decide on (Lidl, Carrefour)."
+          },
           "price": {
             "type": "number",
             "title": "Price",
@@ -8440,9 +8464,11 @@
           "nutriscore": "a",
           "price": 1.95,
           "price_changed_at": "2026-09-07T01:55:36+02:00",
+          "private_label": true,
           "product_url": "https://www.jumbo.com/producten/jumbo-boerderij-zuivel-halfvolle-melk-1-l-646586FLS",
           "quantity": "1 L",
           "retailer": "jumbo",
+          "retailer_category": "Zuivel, eieren, boter",
           "shelf_id": "646586FLS",
           "unit": "L",
           "unit_price": 1.95

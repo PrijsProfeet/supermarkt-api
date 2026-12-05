@@ -22,6 +22,21 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-05 · Uitbreiding
+
+**`/shelf-prices`: nieuwe velden `retailer_category` en `private_label`.**
+
+`retailer_category` is de categorie zoals de keten hem zelf noemt, met dezelfde naam en
+betekenis als op de acties. De strings verschillen per keten en zijn onderling niet
+vergelijkbaar; waar een keten geen categorie publiceert, of wij hem nog niet lezen, is de
+waarde `null`. Waar de keten een boom van categorieën heeft, staat er de hoofdcategorie en
+de laag eronder ("Hoofdcategorie/Subcategorie"), zonder thema- en seizoenscategorieën.
+`private_label` zegt of het het eigen merk van de keten is, afgeleid uit merk en keten met
+dezelfde regel als op de acties; `null` bij ketens die daar geen signaal voor geven.
+
+Beide staan alleen erbij: bestaande velden blijven gelijk. De ketencategorie komt mee met
+de nachtrun van elke keten.
+
 ## 2026-12-03 · Alleen documentatie
 
 **`POST /match/ingredients`: de README noemt nu de gemeten precisie op Belgische regels.**
