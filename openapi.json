@@ -8408,6 +8408,18 @@
             "title": "Drained Weight",
             "description": "Drained weight in grams, as the retailer states it, for jars and tins. Only Jumbo publishes it through our source, and only on about 3% of its catalogue (22% of the tinned and jarred goods); it is left out where the chain gives the net weight again or the pack size is not a single weight (\"4 x 140 g\"). Null does not mean the product has no drained weight. `unit_price` is price per stated pack size, not per drained weight."
           },
+          "storage_form": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Storage Form",
+            "description": "How the product is kept: `vers` (fresh), `houdbaar` (shelf-stable) or `diepvries` (frozen), only where the chain states it itself, never guessed from the name. Albert Heijn publishes all three (on about two thirds of its range), Jumbo `vers` and `diepvries`, Hoogvliet only `diepvries`; null for every other chain and for products where the source says nothing. Null does not mean the product has no storage form. Non-food is null."
+          },
           "nutriscore": {
             "anyOf": [
               {

@@ -24,6 +24,18 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-05 · Uitbreiding
 
+**`/shelf-prices`: nieuw veld `storage_form`, vers, houdbaar of diepvries.**
+
+`storage_form` zegt hoe een product bewaard wordt: `vers`, `houdbaar` of `diepvries`. We
+nemen het alleen over waar de keten het zelf zegt en raden het nooit uit de naam. Een keten
+geeft alle drie (bij ongeveer twee derde van zijn assortiment), een tweede `vers` en
+`diepvries`, een derde alleen `diepvries`. Bij andere ketens, en waar de bron niets zegt, is
+het `null`; dat betekent niet dat een product geen bewaarvorm heeft. Non-food is `null`.
+
+Bestaande velden blijven gelijk. De waarden komen mee met de nachtrun van elke keten.
+
+## 2026-12-05 · Uitbreiding
+
 **`/shelf-prices`: `retailer_category` nu ook bij Dirk, DekaMarkt, Vomar, Colruyt, Bio-Planet en PLUS.**
 
 Het veld dat op 5 december is toegevoegd, wordt nu door meer ketens gevuld. Dirk en DekaMarkt
