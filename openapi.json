@@ -8396,6 +8396,18 @@
             "title": "Unit Price",
             "description": "Derived price per standard unit (kg/L/piece)"
           },
+          "drained_weight": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Drained Weight",
+            "description": "Drained weight in grams, as the retailer states it, for jars and tins. Only Jumbo publishes it through our source, and only on about 3% of its catalogue (22% of the tinned and jarred goods); it is left out where the chain gives the net weight again or the pack size is not a single weight (\"4 x 140 g\"). Null does not mean the product has no drained weight. `unit_price` is price per stated pack size, not per drained weight."
+          },
           "nutriscore": {
             "anyOf": [
               {

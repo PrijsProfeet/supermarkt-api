@@ -24,6 +24,20 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-05 · Uitbreiding
 
+**`/shelf-prices`: nieuw veld `drained_weight`, het uitlekgewicht in gram.**
+
+Bij potten en blik is de prijs per kilo van `unit_price` de prijs per verpakkingsmaat, niet
+per uitlekgewicht. `drained_weight` geeft het uitlekgewicht in gram zoals de keten het zelf
+noemt. Alleen Jumbo levert het, op ongeveer 3% van zijn assortiment (22% van de conserven);
+bij andere ketens is het `null`. We tonen het alleen als het kleiner is dan een
+verpakkingsmaat die uit één gewicht bestaat: Jumbo zet bij producten zonder uitlek het
+nettogewicht in dat veld, en bij "4 x 140 g" het totaal, en dat is geen uitlekgewicht.
+`null` betekent dus niet dat een product geen uitlekgewicht heeft.
+
+Bestaande velden blijven gelijk. De waarden komen mee met de nachtrun van Jumbo.
+
+## 2026-12-05 · Uitbreiding
+
 **`/shelf-prices`: nieuwe velden `retailer_category` en `private_label`.**
 
 `retailer_category` is de categorie zoals de keten hem zelf noemt, met dezelfde naam en
