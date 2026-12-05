@@ -24,6 +24,16 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-05 · Uitbreiding
 
+**`/shelf-prices`: `retailer_category` nu ook bij Dirk, DekaMarkt, Vomar, Colruyt, Bio-Planet en PLUS.**
+
+Het veld dat op 5 december is toegevoegd, wordt nu door meer ketens gevuld. Dirk en DekaMarkt
+leveren de afdeling (dezelfde als `retailer_category` op hun acties), Vomar
+"Afdeling/Hoofdgroep", Colruyt en Bio-Planet hun hoofdcategorie en PLUS de categorie uit zijn
+feed. Delhaize en de Duitse Aldi's geven nog `null`. Er verandert niets aan bestaande velden;
+de waarden komen mee met de nachtrun van elke keten.
+
+## 2026-12-05 · Uitbreiding
+
 **`/shelf-prices`: nieuw veld `drained_weight`, het uitlekgewicht in gram.**
 
 Bij potten en blik is de prijs per kilo van `unit_price` de prijs per verpakkingsmaat, niet
