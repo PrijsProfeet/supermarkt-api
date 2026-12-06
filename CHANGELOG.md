@@ -22,6 +22,13 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-06 · Alleen documentatie
+
+**`retailer_category_path`: de beschrijving noemt Poiesz en Ekoplaza.**
+
+Beide ketens vullen het pad nu ook (Poiesz met hoofd-, sub- en subsubcategorie en hun id's,
+Ekoplaza met één niveau). De waarden komen mee met de nachtrun van elke keten.
+
 ## 2026-12-06 · Uitbreiding
 
 **`/shelf-prices`: nieuw veld `retailer_category_path`, het hele categoriepad met id's.**

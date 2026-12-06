@@ -8377,7 +8377,7 @@
               }
             ],
             "title": "Retailer Category Path",
-            "description": "The whole category path of the chain, root first, each level with the chain's own id where it gives one (ids are text). Albert Heijn, Jumbo, Hoogvliet, Aldi, Dirk, DekaMarkt, Vomar and SPAR give a path; at Hoogvliet theme and seasonal categories are left out; Aldi gives an id only for the last level, Dirk and DekaMarkt a department and a web group, SPAR no ids. Null for the other chains. `retailer_category` is the same information as one text."
+            "description": "The whole category path of the chain, root first, each level with the chain's own id where it gives one (ids are text). Albert Heijn, Jumbo, Hoogvliet, Aldi, Poiesz, Dirk, DekaMarkt, Vomar, Ekoplaza and SPAR give a path; at Hoogvliet theme and seasonal categories are left out; Aldi gives an id only for the last level, Dirk and DekaMarkt a department and a web group, Ekoplaza a single level, SPAR no ids. Null for the other chains. `retailer_category` is the same information as one text."
           },
           "private_label": {
             "anyOf": [
