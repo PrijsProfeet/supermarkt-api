@@ -22,14 +22,38 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-06 · Uitbreiding
+
+**`/shelf-prices`: nieuw veld `retailer_category_path`, het hele categoriepad met id's.**
+
+`retailer_category_path` geeft het categoriepad van de keten van wortel naar blad, als lijst
+van niveaus met een `id` en een `name`. Een `id` is het id van de keten zelf, als tekst, en
+`null` waar de keten er geen geeft. Het bestaande `retailer_category` blijft dezelfde
+informatie als één tekst. Ketens met een boom geven een pad; bij andere ketens is het `null`.
+Bij sommige ketens staat een id alleen op het laatste niveau, bij andere staan er geen ids.
+
+Bestaande velden blijven gelijk. De waarden komen mee met de nachtrun van elke keten.
+
+## 2026-12-06 · Uitbreiding
+
+**`/shelf-prices`: `storage_form` heet `fresh`, `shelf_stable` of `frozen`, en vult `frozen` ook uit de ketencategorie.**
+
+`storage_form` (sinds gisteren, nog geen dag in gebruik) gebruikt Engelse codes in plaats van
+`vers`, `houdbaar` en `diepvries`, zoals `loyalty_benefit`: de API wordt in meer talen
+gedocumenteerd en een code leest in elke taal gelijk. Waar de eigen categorie van een keten
+de diepvries is, staat er nu ook `frozen`, bij Dirk, DekaMarkt, PLUS, Poiesz, SPAR, Vomar,
+Aldi, Colruyt en Bio-Planet. Een waarde die de keten zelf geeft wint altijd; uit de naam
+raden we nooit. De Nederlandse waarden van gisteren verdwijnen bij de nachtrun van elke
+keten.
+
 ## 2026-12-05 · Uitbreiding
 
-**`/shelf-prices`: nieuw veld `storage_form`, vers, houdbaar of diepvries.**
+**`/shelf-prices`: nieuw veld `storage_form`: fresh, shelf_stable of frozen.**
 
-`storage_form` zegt hoe een product bewaard wordt: `vers`, `houdbaar` of `diepvries`. We
+`storage_form` zegt hoe een product bewaard wordt: `fresh`, `shelf_stable` of `frozen`. We
 nemen het alleen over waar de keten het zelf zegt en raden het nooit uit de naam. Een keten
-geeft alle drie (bij ongeveer twee derde van zijn assortiment), een tweede `vers` en
-`diepvries`, een derde alleen `diepvries`. Bij andere ketens, en waar de bron niets zegt, is
+geeft alle drie (bij ongeveer twee derde van zijn assortiment), een tweede `fresh` en
+`frozen`. Bij andere ketens, en waar de bron niets zegt, is
 het `null`; dat betekent niet dat een product geen bewaarvorm heeft. Non-food is `null`.
 
 Bestaande velden blijven gelijk. De waarden komen mee met de nachtrun van elke keten.

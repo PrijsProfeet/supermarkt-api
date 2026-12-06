@@ -4492,6 +4492,33 @@
         ],
         "title": "CategoryInfo"
       },
+      "CategoryNode": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id",
+            "description": "The chain's own id for this level, as text; null if none"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The level's name as the chain writes it"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "CategoryNode",
+        "description": "Eén niveau van het categoriepad van een keten."
+      },
       "ComparedRetailer": {
         "properties": {
           "retailer": {
@@ -8337,6 +8364,21 @@
             "title": "Retailer Category",
             "description": "The category as the retailer itself publishes it, same field and meaning as `retailer_category` on promotions. Every chain has its own taxonomy, so these strings are NOT comparable across retailers. Albert Heijn: 'Main category/Subcategory'; Hoogvliet: its main category and the level below it (its seasonal and theme categories left out); Vomar: 'Department/Main group'; Dirk and DekaMarkt: the department; the other chains that publish one (Jumbo, Colruyt, Bio-Planet, PLUS, Ekoplaza, SPAR): the chain's own top category; Aldi: its category id. Null where a chain publishes none or we do not read it yet."
           },
+          "retailer_category_path": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CategoryNode"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retailer Category Path",
+            "description": "The whole category path of the chain, root first, each level with the chain's own id where it gives one (ids are text). Albert Heijn, Jumbo, Hoogvliet, Aldi, Dirk, DekaMarkt, Vomar and SPAR give a path; at Hoogvliet theme and seasonal categories are left out; Aldi gives an id only for the last level, Dirk and DekaMarkt a department and a web group, SPAR no ids. Null for the other chains. `retailer_category` is the same information as one text."
+          },
           "private_label": {
             "anyOf": [
               {
@@ -8418,7 +8460,7 @@
               }
             ],
             "title": "Storage Form",
-            "description": "How the product is kept: `vers` (fresh), `houdbaar` (shelf-stable) or `diepvries` (frozen), only where the chain states it itself, never guessed from the name. Albert Heijn publishes all three (on about two thirds of its range), Jumbo `vers` and `diepvries`, Hoogvliet only `diepvries`; null for every other chain and for products where the source says nothing. Null does not mean the product has no storage form. Non-food is null."
+            "description": "How the product is kept: `fresh`, `shelf_stable` or `frozen`, only where the chain states it itself, never guessed from the name. Albert Heijn publishes all three (on about two thirds of its range), Jumbo `fresh` and `frozen`. Other chains give `frozen` where their own category is the freezer department (Hoogvliet through a flag). Null everywhere else and where the source says nothing: null does not mean the product has no storage form. Non-food is null."
           },
           "nutriscore": {
             "anyOf": [
