@@ -2741,6 +2741,123 @@
         ]
       }
     },
+    "/api/v1/shelf-prices/{retailer}/{shelf_id}": {
+      "get": {
+        "tags": [
+          "shelf-prices"
+        ],
+        "summary": "One shelf price by the retailer's own article id",
+        "description": "The current regular price and all metadata of one SKU, addressed by the retailer's own stable article id: the `retailer` and `shelf_id` that `/shelf-prices` returns on every row. Use it to refresh a product you already hold without searching; the row has the same fields as in the list.\n\n**Access.** Pro, Business or trial key in `X-API-Key`; a free key gets 403. Your plan's rate limit applies.\n\n**Errors.** 404 when this retailer does not serve this storefront or has not seen the SKU in the last 60 days (a chain that reissues ids leaves the old one behind until it expires); 503 when the database is unavailable, which says nothing about the SKU: retry. Not cached: this is the live row.",
+        "operationId": "get_shelf_price",
+        "parameters": [
+          {
+            "name": "retailer",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Retailer key: the same value as `retailer` in every response. Each host has its own: www.prijsprofeet.nl: `albert_heijn`, `jumbo`, `aldi`, `lidl`, `ekoplaza`, `plus`, `poiesz`, `spar`, `nettorama`, `boni`, `coop`, `gewoon_coop`, `mcd`, `boons_markt`, `dagwinkel`, `amazing_oriental`, `dekamarkt`, `hoogvliet`, `vomar`, `dirk`; www.prijsprofeet.be: `delhaize`, `albert_heijn_be`, `colruyt`, `bioplanet`, `spar_be`, `intermarche`, `carrefour`, `aldi_be`, `lidl_be`, `jumbo_be`; www.prijsprofeet.de: `aldi_nord`, `aldi_sued`, `denns`, `netto_de`.",
+              "title": "Retailer"
+            },
+            "description": "Retailer key: the same value as `retailer` in every response. Each host has its own: www.prijsprofeet.nl: `albert_heijn`, `jumbo`, `aldi`, `lidl`, `ekoplaza`, `plus`, `poiesz`, `spar`, `nettorama`, `boni`, `coop`, `gewoon_coop`, `mcd`, `boons_markt`, `dagwinkel`, `amazing_oriental`, `dekamarkt`, `hoogvliet`, `vomar`, `dirk`; www.prijsprofeet.be: `delhaize`, `albert_heijn_be`, `colruyt`, `bioplanet`, `spar_be`, `intermarche`, `carrefour`, `aldi_be`, `lidl_be`, `jumbo_be`; www.prijsprofeet.de: `aldi_nord`, `aldi_sued`, `denns`, `netto_de`."
+          },
+          {
+            "name": "shelf_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The retailer's own SKU, as in `shelf_id` on every row",
+              "title": "Shelf Id"
+            },
+            "description": "The retailer's own SKU, as in `shelf_id` on every row"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShelfPriceItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No `X-API-Key` was sent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key is unknown or revoked, or your plan does not include this endpoint.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests. Wait the number of seconds in `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until a retry makes sense.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary outage on our side. Retry after `Retry-After`, if present.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until a retry makes sense.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/shelf-prices/history": {
       "get": {
         "tags": [

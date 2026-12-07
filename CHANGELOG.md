@@ -22,6 +22,16 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-07 · Uitbreiding
+
+**Nieuw: `GET /shelf-prices/{retailer}/{shelf_id}`, één schaprij op het artikel-id van de keten.**
+
+Met `retailer` en `shelf_id` van een rij uit `/shelf-prices` haal je precies die rij op, met
+dezelfde velden als in de lijst. Handig om een product dat je al hebt te verversen zonder te
+zoeken. Voor Pro, Business en trial, met de limiet van je plan. Een 404 betekent dat de keten
+dit artikel de laatste 60 dagen niet zag; een 503 is een storing en zegt niets over het
+artikel. Bestaande routes en velden blijven gelijk.
+
 ## 2026-12-06 · Alleen documentatie
 
 **`retailer_category_path`: de beschrijving noemt Poiesz en Ekoplaza.**
