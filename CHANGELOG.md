@@ -22,6 +22,21 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-10 · Alleen documentatie
+
+**`/products/changes`: hoe je een volledige walk controleert.**
+
+De lijstroutes (`/products`, `/products/promotional/all`) pagineren live data en hebben geen
+snapshot of versie-id. Wordt er tijdens je walk een actie toegevoegd of verwijderd, dan kunnen rijen
+tussen pagina's schuiven en kan een ongewijzigde rij worden overgeslagen, zonder dat daar een event
+voor is. De beschrijving noemt nu de controle: vraag eerst een `cursor` op, loop de pagina's af (per
+`retailer`, `page_size=100`), vraag daarna `/products/changes` met die cursor en eis dat er geen
+wijzigingen voor je scope zijn en dat het aantal unieke `product_id`s gelijk is aan `total`. Zijn er
+wel wijzigingen, herhaal dan de walk voor die keten. Een wijziging staat er pas na de volgende
+vergelijking, dus herhaal de controle na ongeveer tien minuten.
+
+Het is een gecontroleerde walk, geen transactionele snapshot. De API zelf verandert niet.
+
 ## 2026-12-10 · Uitbreiding
 
 **`/shelf-prices`: nieuw veld `dietary_tags`, de dieetkenmerken van het product.**
