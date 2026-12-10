@@ -22,6 +22,27 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-10 · Uitbreiding
+
+**`/shelf-prices`: nieuwe filters `updated_since`, `shelf_id`, `last_seen_since` en `last_seen_before`, en een nieuw veld `updated_at`.**
+
+`updated_at` zegt wanneer een gepubliceerd veld van de rij voor het laatst veranderde: prijs, naam,
+merk, EAN, verpakking, eenheidsprijs, Nutri-Score, uitlekgewicht, bewaarvorm of categorie. Een
+gewone nachtelijke waarneming telt niet mee, een andere foto of productlink ook niet, een waarde
+die verdwijnt wel. `price_changed_at` blijft apart bestaan. Rijen van vóór dit veld beginnen op
+hun `price_changed_at`.
+
+- `updated_since`: alleen rijen waarvan `updated_at` op of na dat moment ligt; te combineren met
+  `retailer` en een lijst `ean`.
+- `shelf_id`: één artikel-id of tot 100 gescheiden door komma's, met precies één `retailer`
+  (een id is alleen binnen een keten uniek). Voor artikelen zonder EAN.
+- `last_seen_since`: alleen rijen die we sinds dat moment hebben waargenomen, dus welke
+  ongewijzigde prijzen na de nachtrun bevestigd zijn.
+- `last_seen_before`: rijen die we sinds dat moment niet zagen, een aanwijzing dat een artikel uit
+  het assortiment is. Bij een keten met een gedeeltelijke sweep kan zo'n rij nog verkocht worden.
+
+Bestaande velden en gedrag blijven gelijk. `updated_at` vult zich met de nachtrun van elke keten.
+
 ## 2026-12-07 · Uitbreiding
 
 **Nieuw: `GET /shelf-prices/{retailer}/{shelf_id}`, één schaprij op het artikel-id van de keten.**
