@@ -24,6 +24,18 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-10 · Uitbreiding
 
+**`/shelf-prices`: nieuw veld `dietary_tags`, de dieetkenmerken van het product.**
+
+`dietary_tags` is een lijst met `bio`, `glutenvrij`, `lactosevrij`, `vegan` en `vegetarisch`, met
+dezelfde betekenis als op de actierijen. Alleen expliciete labels: wat de keten zelf zegt (Albert
+Heijn geeft ze als iconen en eigenschappen) plus dezelfde woorden in naam en merk, nooit afgeleid uit
+de categorie. Een lege lijst betekent dat we geen label vonden, niet dat het product de eigenschap
+mist. Een wijziging beweegt `updated_at`.
+
+Bestaande velden en gedrag blijven gelijk. De waarden komen mee met de nachtrun van elke keten.
+
+## 2026-12-10 · Uitbreiding
+
 **`/shelf-prices`: nieuwe filters `updated_since`, `shelf_id`, `last_seen_since` en `last_seen_before`, en een nieuw veld `updated_at`.**
 
 `updated_at` zegt wanneer een gepubliceerd veld van de rij voor het laatst veranderde: prijs, naam,

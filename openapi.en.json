@@ -8666,6 +8666,14 @@
             "title": "Nutriscore",
             "description": "Nutri-Score grade a-e (lowercase), where the retailer publishes one: Albert Heijn (NL and BE), Colruyt, Bio-Planet and Delhaize. Null for every other chain, and null where the chain itself states no grade -- a brand that refuses the Nutri-Score is published as null, never as a grade."
           },
+          "dietary_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Dietary Tags",
+            "description": "Dietary labels (`bio`, `glutenvrij`, `lactosevrij`, `vegan`, `vegetarisch`), explicit labels only: what the chain itself states (Albert Heijn publishes them as icons and properties) plus the same words in the product name and brand that the promotion rows use. Never inferred from the category. An empty list means no label was found, not that the product lacks the property."
+          },
           "product_url": {
             "anyOf": [
               {
