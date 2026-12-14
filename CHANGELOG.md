@@ -22,6 +22,27 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-14 · Uitbreiding
+
+**Nieuwe parameter `lang` op elk endpoint met productrijen.**
+
+`lang` (`nl`, `fr`, `de` of `en`) staat nu op `/search`, `/suggest`, `/filter-stats`,
+`/categories`, `/deals/*`, `/products` (lijst en detail), `/products/{id}/price-history`,
+`/match/*`, `/shelf-prices` en `/private-label-equivalents`.
+
+- De productnaam wordt de naam die de keten zelf in die taal publiceert (in België
+  publiceren meerdere ketens Franse namen). Een keten zonder naam in
+  die taal houdt de Nederlandse naam.
+- Actielabels worden vertaald, en bij `/categories` de categorienamen.
+- Codes en slugs (`unified_category`, `promotion_type`, `unit`, `dietary_tags`)
+  veranderen nooit.
+- Alleen de talen van de host die je aanroept: `.nl` kent nl en en, `.be` nl, fr, de en
+  en, `.de` de en en. Een andere taal is een 422.
+- Het antwoord draagt een `Content-Language`-header. Bij het zoeken wordt de zoekterm
+  ook in die taal gematcht.
+- Zonder `lang` is elk antwoord gelijk aan dat van voorheen.
+- Niet vertaald: `/products/changes` en `/shelf-prices/history`.
+
 ## 2026-12-10 · Alleen documentatie
 
 **`/products/changes`: hoe je een volledige walk controleert.**
