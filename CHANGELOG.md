@@ -38,6 +38,10 @@ flesje, een 4-pack en een krat hebben elk hun eigen bedrag.
   wegwerpflessen en blikjes wettelijk statiegeld, ook waar een keten het niet noemt.
 - Er is geen aparte vlag voor "inbegrepen in de prijs": waar het veld gevuld is, komt het
   erbij.
+- `deposit` telt mee voor `updated_at` op `/shelf-prices`: een eerste bedrag (ook `0`), een
+  ander bedrag of een verdwenen bedrag laat `updated_at` bewegen, `null` naar `null` niet. Een
+  keten die statiegeld op vrijwel elke rij noemt (Poiesz) geeft daardoor eenmalig bijna al zijn
+  rijen een nieuwe `updated_at`, bij de nachtrun van 2026-12-16.
 
 ## 2026-12-14 · Uitbreiding
 

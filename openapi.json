@@ -9248,7 +9248,7 @@
               }
             ],
             "title": "Updated At",
-            "description": "When a published field of this row last changed: price, name, brand, EAN, pack size, unit, unit price, Nutri-Score, drained weight, storage form or category. A normal nightly observation does not move it, and neither does a changed image or product link. A value that disappears counts as a change. It is at least as recent as `price_changed_at`. Rows older than this field start at their `price_changed_at`. ISO 8601 with the Dutch UTC offset."
+            "description": "When a published field of this row last changed: price, name, brand, EAN, pack size, unit, unit price, Nutri-Score, drained weight, storage form, category or deposit. A normal nightly observation does not move it, and neither does a changed image or product link. A value that disappears counts as a change. It is at least as recent as `price_changed_at`. Rows older than this field start at their `price_changed_at`. ISO 8601 with the Dutch UTC offset."
           },
           "last_seen": {
             "anyOf": [
