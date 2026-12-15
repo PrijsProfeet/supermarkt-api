@@ -22,6 +22,23 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-15 · Uitbreiding
+
+**Nieuw veld `deposit` op `/shelf-prices` en `/products`: het statiegeld van de verkoopeenheid.**
+
+`deposit` is het bedrag in euro voor de hele verkoopeenheid zoals de keten het zelf noemt: een
+flesje, een 4-pack en een krat hebben elk hun eigen bedrag.
+
+- Het zit nooit in `price` of `unit_price`: het komt erbij.
+- `0` betekent dat de keten zegt dat er geen statiegeld is.
+- `null` betekent dat de keten niets zegt, niet "geen statiegeld".
+- Via onze bronnen geven alleen twee Nederlandse ketens (de ene alleen op acties, en niet bij
+  elke drank) en enkele Duitse ketens het. De andere ketens tonen het statiegeld pas in het
+  winkelmandje, dus daar is het veld `null`. In Duitsland draagt het merendeel van de drank in
+  wegwerpflessen en blikjes wettelijk statiegeld, ook waar een keten het niet noemt.
+- Er is geen aparte vlag voor "inbegrepen in de prijs": waar het veld gevuld is, komt het
+  erbij.
+
 ## 2026-12-14 · Uitbreiding
 
 **Nieuwe parameter `lang` op elk endpoint met productrijen.**
