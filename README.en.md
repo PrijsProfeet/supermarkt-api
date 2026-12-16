@@ -394,6 +394,17 @@ asked, rounded up to whole packs (`packs`). A kitchen measure (`el`, `teen`, `ta
 `amount` is `null`. So "4 tenen knoflook" is one pack of garlic. Without the word "tenen"
 we read 4 pieces of garlic.
 
+**Running promotions.** If a promotion runs on the picked item, it is shown alongside in a
+`promo` block, and next to `total_price` (always the shelf price) each chain has a second
+total `promo_total`, plus `lines_with_promo`. Which product is picked does not change. Only
+promotions that apply to everyone and are cheaper than the shelf price: a loyalty-card price
+and an online-only promotion do not count. A multi-buy ("1+1 free", "3 for € 5") only counts
+for full bundles; if the line buys fewer, the block is there with `applied: false`, and
+`multi_buy_quantity` and `multi_buy_price` say what it costs at that quantity. A combination
+across lines is not counted (`promo_group_id` is included), and chains without shelf prices
+are not included, not even with their promotions. `valid_until` does not fall after the end
+of the first promotion to expire.
+
 **Is this pack bigger than I need?** That is your call, with `pack_size`: the pack size as
 a number, in the same unit as `interpreted.amount`, and `null` when the chain states no
 readable size. Divide it by the amount asked for and pick your own threshold. We attach no

@@ -396,6 +396,17 @@ dichtst bij de gevraagde hoeveelheid ligt, naar boven afgerond op hele verpakkin
 dan nemen we één keer de kleinste verpakking, en `amount` is `null`. "4 tenen knoflook" is
 dus één verpakking knoflook. Zonder het woord "tenen" lezen we 4 stuks knoflook.
 
+**Lopende acties.** Loopt er op het gekozen artikel een actie, dan staat die ernaast in een
+blok `promo`, en heeft elke keten naast `total_price` (altijd de schapprijs) een tweede
+totaal `promo_total`, plus `lines_with_promo`. De keuze van het product verandert er niet
+door. Alleen acties die voor iedereen gelden en goedkoper zijn dan de schapprijs: een
+klantenkaartprijs en een actie alleen online tellen niet mee. Een meerkoop ("1+1 gratis",
+"3 voor € 5") telt alleen voor volle bundels; koopt de regel er minder, dan staat het blok
+er met `applied: false` en zeggen `multi_buy_quantity` en `multi_buy_price` wat het bij dat
+aantal kost. Een combinatie over regels heen rekenen we niet mee (`promo_group_id` staat
+erbij), en ketens zonder schapprijzen staan er ook met hun acties niet in. `valid_until`
+valt niet na het einde van de eerst aflopende actie.
+
 **Is deze verpakking groter dan ik nodig heb?** Dat beslis je zelf, met `pack_size`: de
 verpakkingsmaat als getal, in dezelfde eenheid als `interpreted.amount`, en `null` als de
 keten geen leesbare maat noemt. Deel hem door de gevraagde hoeveelheid en kies je eigen

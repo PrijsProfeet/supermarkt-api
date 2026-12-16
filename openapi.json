@@ -2758,7 +2758,7 @@
           "matching"
         ],
         "summary": "Receptregels naar schapproducten per keten (bèta)",
-        "description": "Per receptregel het passende product met de gewone schapprijs bij elke\nketen van de winkel waar je het vraagt, plus per keten een totaal naast het\naantal gevonden regels. Bèta: aanmelden in het API-account. Op\nwww.prijsprofeet.nl en www.prijsprofeet.be, met de Nederlandse ketens\nrespectievelijk de Belgische. De regels worden nergens opgeslagen of gelogd.",
+        "description": "Per receptregel het passende product met de gewone schapprijs bij elke\nketen van de winkel waar je het vraagt, plus per keten een totaal naast het\naantal gevonden regels. Loopt er op dat artikel een actie, dan staat die\nernaast (`promo`) en telt hij in een tweede totaal (`promo_total`); de keuze\nvan het product verandert er niet door. Alleen acties die voor iedereen\ngelden en goedkoper zijn dan de schapprijs; een klantenkaartprijs, een actie\nalleen online en een combinatie over regels heen tellen niet mee. Ketens\nzonder schapprijzen (`retailers_without_shelf_prices`) staan er niet in, ook\nniet met hun acties. Bèta: aanmelden in het API-account. Op\nwww.prijsprofeet.nl en www.prijsprofeet.be, met de Nederlandse ketens\nrespectievelijk de Belgische. De regels worden nergens opgeslagen of gelogd.",
         "operationId": "match_ingredients",
         "requestBody": {
           "content": {
@@ -6356,6 +6356,17 @@
               }
             ],
             "title": "Image Url"
+          },
+          "promo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IngredientPromo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "De lopende actie op dit artikel, of null. Telt niet in `line_price` en `total_price` (de schapprijs), wel in `promo_total`"
           }
         },
         "type": "object",
@@ -6375,6 +6386,124 @@
           "image_url"
         ],
         "title": "IngredientPick"
+      },
+      "IngredientPromo": {
+        "properties": {
+          "price": {
+            "type": "number",
+            "title": "Price",
+            "description": "De actieprijs per stuk; bij een meerkoop het totaal gedeeld door het aantal"
+          },
+          "line_price": {
+            "type": "number",
+            "title": "Line Price",
+            "description": "Wat de regel met deze actie kost, voor `packs` verpakkingen. Bij een meerkoop het bundeltotaal voor elke volle bundel plus de schapprijs voor de rest; haalt de regel het aantal niet, dan de schapprijs"
+          },
+          "applied": {
+            "type": "boolean",
+            "title": "Applied",
+            "description": "false als de regel minder verpakkingen koopt dan de meerkoop vraagt: dan telt de actie niet in `promo_total`, en zeggen `multi_buy_quantity` en `multi_buy_price` wat het bij dat aantal kost"
+          },
+          "multi_buy_quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multi Buy Quantity",
+            "description": "Het aantal van een meerkoop (2 bij \"2 voor € 3\"), anders null"
+          },
+          "multi_buy_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multi Buy Price",
+            "description": "Het totaal van een meerkoop, anders null"
+          },
+          "promotion_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promotion Type",
+            "description": "Het mechanisme, een waarde uit de vocabulaire van `/products`"
+          },
+          "promotional_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promotional Text",
+            "description": "Het actielabel van de keten"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until",
+            "description": "Laatste dag van de actie (YYYY-MM-DD)"
+          },
+          "valid_until_estimated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until Estimated",
+            "description": "true als de einddatum onze schatting is en niet die van de keten"
+          },
+          "promo_group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promo Group Id",
+            "description": "De actie van de keten waar dit artikel onder valt. Twee regels met hetzelfde id kunnen samen een meerkoop halen; dat rekenen wij niet mee, want een gedeeld id bewijst niet dat de producten te combineren zijn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "price",
+          "line_price",
+          "applied",
+          "multi_buy_quantity",
+          "multi_buy_price",
+          "promotion_type",
+          "promotional_text",
+          "valid_until",
+          "valid_until_estimated",
+          "promo_group_id"
+        ],
+        "title": "IngredientPromo",
+        "description": "De lopende actie op hetzelfde artikel. Alleen een actie die voor\niedereen geldt (nooit een klantenkaartprijs of alleen online) en goedkoper\nis dan de schapprijs."
       },
       "KeySignupAccepted": {
         "properties": {
@@ -8761,6 +8890,16 @@
             "type": "number",
             "title": "Total Price",
             "description": "Som van line_price over lines_found; lees hem naast de dekking. De som loopt over de gekozen verpakkingen, zonder te corrigeren voor het verschil in grootte tussen ketens: een keten die één grote verpakking kiest (een 12-pack voor een regel van 1 liter) lijkt duurder zonder dat de prijs hoger is. Lees `pack_size` per product mee, en let op een eenheid die niet bij de regel past (stuk tegen L)"
+          },
+          "promo_total": {
+            "type": "number",
+            "title": "Promo Total",
+            "description": "Hetzelfde mandje met de lopende acties: per regel `promo.line_price` als de actie is toegepast, anders `line_price`. Zelfde producten en verpakkingen als `total_price`"
+          },
+          "lines_with_promo": {
+            "type": "integer",
+            "title": "Lines With Promo",
+            "description": "Regels van lines_found waarop een actie is toegepast"
           }
         },
         "type": "object",
@@ -8769,7 +8908,9 @@
           "name",
           "lines_found",
           "lines_total",
-          "total_price"
+          "total_price",
+          "promo_total",
+          "lines_with_promo"
         ],
         "title": "RetailerTotal"
       },

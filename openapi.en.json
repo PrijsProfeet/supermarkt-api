@@ -2758,7 +2758,7 @@
           "matching"
         ],
         "summary": "Recipe lines to shelf products per chain (beta)",
-        "description": "For each recipe line, the matching product at its regular shelf price at every\nchain of the storefront you ask on, plus per chain a total next to the number\nof lines found. Beta: sign up in the API account. On www.prijsprofeet.nl and\nwww.prijsprofeet.be, with the Dutch and the Belgian chains respectively. The\nlines are not stored or logged anywhere.",
+        "description": "For each recipe line the matching product at its regular shelf price at every chain of the storefront you ask, plus a total per chain next to the number of lines found. If a promotion runs on that item, it is shown alongside (`promo`) and counts in a second total (`promo_total`); it never changes which product is picked. Only promotions that apply to everyone and are cheaper than the shelf price; a loyalty-card price, an online-only promotion and a combination across lines do not count. Chains without shelf prices (`retailers_without_shelf_prices`) are not included, not even with their promotions. Beta: enrol in the API account. On www.prijsprofeet.nl and www.prijsprofeet.be, with the Dutch and Belgian chains respectively. The lines are never stored or logged.",
         "operationId": "match_ingredients",
         "requestBody": {
           "content": {
@@ -6356,6 +6356,17 @@
               }
             ],
             "title": "Image Url"
+          },
+          "promo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IngredientPromo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The running promotion on this item, or null. Not counted in `line_price` and `total_price` (the shelf price), but in `promo_total`"
           }
         },
         "type": "object",
@@ -6375,6 +6386,124 @@
           "image_url"
         ],
         "title": "IngredientPick"
+      },
+      "IngredientPromo": {
+        "properties": {
+          "price": {
+            "type": "number",
+            "title": "Price",
+            "description": "The promotional price per item; for a multi-buy the total divided by the quantity"
+          },
+          "line_price": {
+            "type": "number",
+            "title": "Line Price",
+            "description": "What the line costs with this promotion, for `packs` packs. For a multi-buy the bundle total for each full bundle plus the shelf price for the rest; if the line does not reach the quantity, the shelf price"
+          },
+          "applied": {
+            "type": "boolean",
+            "title": "Applied",
+            "description": "false when the line buys fewer packs than the multi-buy requires: the promotion then does not count in `promo_total`, and `multi_buy_quantity` and `multi_buy_price` say what it costs at that quantity"
+          },
+          "multi_buy_quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multi Buy Quantity",
+            "description": "The quantity of a multi-buy (2 for \"2 for € 3\"), otherwise null"
+          },
+          "multi_buy_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multi Buy Price",
+            "description": "The total of a multi-buy, otherwise null"
+          },
+          "promotion_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promotion Type",
+            "description": "The mechanism, one value of the `/products` vocabulary"
+          },
+          "promotional_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promotional Text",
+            "description": "The chain's promotion label"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until",
+            "description": "Last day of the promotion (YYYY-MM-DD)"
+          },
+          "valid_until_estimated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until Estimated",
+            "description": "true when the end date is our estimate and not stated by the chain"
+          },
+          "promo_group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promo Group Id",
+            "description": "The chain's promotion this item belongs to. Two lines with the same id may reach a multi-buy together; we do not count that, because a shared id does not prove the products can be combined"
+          }
+        },
+        "type": "object",
+        "required": [
+          "price",
+          "line_price",
+          "applied",
+          "multi_buy_quantity",
+          "multi_buy_price",
+          "promotion_type",
+          "promotional_text",
+          "valid_until",
+          "valid_until_estimated",
+          "promo_group_id"
+        ],
+        "title": "IngredientPromo",
+        "description": "The running promotion on the same item. Only a promotion that applies to everyone (never a loyalty-card price or online only) and is cheaper than the shelf price."
       },
       "KeySignupAccepted": {
         "properties": {
@@ -8761,6 +8890,16 @@
             "type": "number",
             "title": "Total Price",
             "description": "Sum of line_price over lines_found; read it next to the coverage. The sum runs over the packs chosen, without correcting for the difference in size between chains: a chain that picks one large pack (a 12-pack for a line of 1 litre) looks more expensive without its price being higher. Read `pack_size` per product alongside it, and watch for a unit that does not fit the line (piece against L)"
+          },
+          "promo_total": {
+            "type": "number",
+            "title": "Promo Total",
+            "description": "The same basket with the running promotions: per line `promo.line_price` when the promotion is applied, otherwise `line_price`. Same products and packs as `total_price`"
+          },
+          "lines_with_promo": {
+            "type": "integer",
+            "title": "Lines With Promo",
+            "description": "Lines of lines_found with a promotion applied"
           }
         },
         "type": "object",
@@ -8769,7 +8908,9 @@
           "name",
           "lines_found",
           "lines_total",
-          "total_price"
+          "total_price",
+          "promo_total",
+          "lines_with_promo"
         ],
         "title": "RetailerTotal"
       },

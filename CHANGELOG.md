@@ -24,6 +24,24 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-16 · Uitbreiding
 
+**`/match/ingredients` (bèta): de lopende actie op het gekozen product, en per keten een tweede totaal `promo_total`.**
+
+- Elk product krijgt een blok `promo` als er op hetzelfde artikel een actie loopt: de
+  actieprijs per stuk, wat de regel ermee kost (`line_price`), `applied`, het mechanisme,
+  het actielabel, `multi_buy_quantity`/`multi_buy_price`, de einddatum (en of die geschat
+  is) en `promo_group_id`.
+- Per keten staat naast `total_price` (altijd de schapprijs) nu `promo_total`, hetzelfde
+  mandje met de acties, en `lines_with_promo`. De keuze van het product verandert niet.
+- Alleen acties die voor iedereen gelden en goedkoper zijn dan de schapprijs; een
+  klantenkaartprijs, een actie alleen online en een combinatie over regels heen tellen niet
+  mee.
+- Een meerkoop telt alleen voor volle bundels: koopt de regel er minder, dan staat het blok
+  er met `applied: false` en geldt de schapprijs.
+- `valid_until` van het antwoord valt niet meer na het einde van de eerst aflopende actie.
+- Additief, geen actie nodig.
+
+## 2026-12-16 · Uitbreiding
+
 **Huismerk-equivalenten: een multipack naast een los pak met een veel hogere prijs telt niet meer als hetzelfde product.**
 
 De regel voor huismerk-equivalenten vergelijkt de totale inhoud, dus een tray van 6 x 33 cl
