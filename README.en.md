@@ -179,7 +179,7 @@ lower plan.
 | How did the regular price move? | `GET /api/v1/shelf-prices/history` (Business) | Every price movement per product, since we started tracking that chain (the first since September 2026). |
 | Which private label is the same as another chain's? | `GET /api/v1/private-label-equivalents` (Business) | Where no barcode links them: same product and same pack size. |
 | What does this recipe cost at each chain? | `POST /api/v1/match/ingredients` (beta; Pro and Business) | See [Recipe lines to shelf products](#recipe-lines-to-shelf-products). Always read the total per chain next to `lines_found` and `lines_total`. |
-| How much of my limit have I used? | `GET /api/v1/partner/usage` (any key) | Also per day, and visible in your [API account](https://www.prijsprofeet.nl/api-account/). |
+| How much of my limit have I used? | `GET /api/v1/partner/usage` (any key) | Also per day, and visible in your [API account](https://www.prijsprofeet.nl/api-account/?lang=en). |
 | Which fields are only on product detail? | `GET /api/v1/products/{id}` (all plans) | `retailer_category`, `nutriscore` and `discount_percentage` are not in the search results. Since 2026-11-18 `nutriscore` is on `/shelf-prices` too. |
 
 ## Limits
@@ -320,7 +320,7 @@ universities and research institutions.
 
 Beta features fall outside the SLA and may change without the 30-day notice
 ([terms, art. 10](https://www.prijsprofeet.nl/en/api-terms#beta)). You switch
-them on in your [API account](https://www.prijsprofeet.nl/api-account/), under *Bèta*, and
+them on in your [API account](https://www.prijsprofeet.nl/api-account/?lang=en), under *Bèta*, and
 give feedback there too. Currently in beta:
 
 - [Recipe lines to shelf products](#recipe-lines-to-shelf-products): send the lines of a
@@ -426,14 +426,14 @@ your server. We do not store them and they appear in no log. We only count how m
 
 Only on `www.prijsprofeet.nl`: the matching is measured on Dutch lines. For Pro and
 Business, and for a Pro trial. Sign up in your
-[API account](https://www.prijsprofeet.nl/api-account/), under *Bèta*. This feature needs
+[API account](https://www.prijsprofeet.nl/api-account/?lang=en), under *Bèta*. This feature needs
 permission: after you sign up, we switch it on for you. Without sign-up the route returns a
 `403`.
 
 ## Notification after the nightly run
 
 Want to know when last night's data is in, instead of syncing on a guess? Switch it on in your
-[API account](https://www.prijsprofeet.nl/api-account/), with your key, and provide an
+[API account](https://www.prijsprofeet.nl/api-account/?lang=en), with your key, and provide an
 https URL. Every morning around 07:05, after our freshness measurement, we send one POST
 there:
 
