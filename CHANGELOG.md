@@ -22,6 +22,22 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-16 · Uitbreiding
+
+**Huismerk-equivalenten: een multipack naast een los pak met een veel hogere prijs telt niet meer als hetzelfde product.**
+
+De regel voor huismerk-equivalenten vergelijkt de totale inhoud, dus een tray van 6 x 33 cl
+(1,98 L) en een fles van 2 L telden als dezelfde maat.
+
+- Noemt precies één kant zijn verpakking als "N x M" en is de gewone prijs van de ene kant
+  1,4 keer die van de andere of meer, dan is het paar geen equivalent meer. Bij een lopende
+  actie telt de van-prijs.
+- Gemeten op de huismerkparen van 16 december: van zulke paren was ruim driekwart een ander
+  product.
+- Gevolg: `/private-label-equivalents` geeft enkele tientallen paren minder (van ruim 13.000
+  in Nederland), en `/match/product` toont die paren niet meer als huismerk-equivalent.
+- Velden en gedrag blijven verder gelijk.
+
 ## 2026-12-15 · Uitbreiding
 
 **Nieuw veld `deposit` op `/shelf-prices` en `/products`: het statiegeld van de verkoopeenheid.**
