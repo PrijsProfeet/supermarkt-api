@@ -22,6 +22,14 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-17 · Alleen documentatie
+
+**De intro van de spec zegt dat de data de onlinestand is.**
+
+- De prijzen en producten zijn wat de keten online publiceert (webshop, app, feed of folder).
+  In de winkel kan een prijs afwijken, en een product dat alleen in de winkel ligt, staat
+  er niet in. De API zelf verandert niet.
+
 ## 2026-12-17 · Uitbreiding
 
 **`/shelf-prices`: `q` zoekt met `lang` ook in de Franse naam.**
