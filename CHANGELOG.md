@@ -22,6 +22,18 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-17 · Uitbreiding
+
+**`/products/changes` neemt `lang`, en een gewijzigde Franse productnaam geeft een `upsert`.**
+
+- Met `lang` (`nl`, `fr`, `de` of `en`, beperkt tot de talen van de host) draagt elke `upsert`
+  het product in die taal, net als `/products`. Zonder `lang` verandert er niets aan het antwoord.
+- De feed telt nu ook de Franse naam mee die een keten publiceert: verandert alleen die, dan
+  krijgt de rij een `upsert`.
+- Op www.prijsprofeet.be geeft de eerste vergelijking na deze wijziging eenmalig een `upsert`
+  voor elke rij met een Franse naam (enkele duizenden), ook zonder `lang`. Die rijen zijn verder
+  ongewijzigd; je kunt ze negeren of gewoon opnieuw verwerken.
+
 ## 2026-12-16 · Uitbreiding
 
 **`/shelf-prices`: Ekoplaza-schaprijzen krijgen een `ean`.**

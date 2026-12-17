@@ -454,6 +454,30 @@
               "title": "Limit"
             },
             "description": "Changes per call"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "nl",
+                    "fr",
+                    "de",
+                    "en"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the product names and promotion labels: `nl`, `fr`, `de` or `en`, limited to the languages of the host you call (`.nl`: nl, en; `.be`: nl, fr, de, en; `.de`: de, en). A chain's own name in that language is used where it publishes one (several Belgian chains publish French names; a chain with none keeps the Dutch name), and promotion labels are translated. Codes and slugs (`unified_category`, `promotion_type`, `unit`, `dietary_tags`) never change. The response carries a `Content-Language` header. Without `lang` nothing is translated. On the search routes the query is also matched in that language.",
+              "title": "Lang"
+            },
+            "description": "Language of the product names and promotion labels: `nl`, `fr`, `de` or `en`, limited to the languages of the host you call (`.nl`: nl, en; `.be`: nl, fr, de, en; `.de`: de, en). A chain's own name in that language is used where it publishes one (several Belgian chains publish French names; a chain with none keeps the Dutch name), and promotion labels are translated. Codes and slugs (`unified_category`, `promotion_type`, `unit`, `dietary_tags`) never change. The response carries a `Content-Language` header. Without `lang` nothing is translated. On the search routes the query is also matched in that language."
           }
         ],
         "responses": {
