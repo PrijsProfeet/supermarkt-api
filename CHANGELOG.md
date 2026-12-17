@@ -24,6 +24,14 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-17 · Uitbreiding
 
+**`/shelf-prices`: `q` zoekt met `lang` ook in de Franse naam.**
+
+- Met `lang` op een taal die de Franse naam van een keten leest (op www.prijsprofeet.be `fr`, `de`
+  en `en`) zoekt `q` ook in die Franse naam, zonder acht te slaan op accenten: "creme fraiche"
+  vindt "Crème fraîche". Een Franse term als "lait" of "fromage" vond voorheen alleen rijen waarvan
+  de Nederlandse naam hem toevallig droeg.
+- Zonder `lang` is het antwoord gelijk aan dat van voorheen.
+
 **`/products/changes` neemt `lang`, en een gewijzigde Franse productnaam geeft een `upsert`.**
 
 - Met `lang` (`nl`, `fr`, `de` of `en`, beperkt tot de talen van de host) draagt elke `upsert`
