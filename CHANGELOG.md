@@ -46,9 +46,11 @@ per e-mail aan betalende afnemers én hier.
   het product in die taal, net als `/products`. Zonder `lang` verandert er niets aan het antwoord.
 - De feed telt nu ook de Franse naam mee die een keten publiceert: verandert alleen die, dan
   krijgt de rij een `upsert`.
-- Op www.prijsprofeet.be geeft de eerste vergelijking na deze wijziging eenmalig een `upsert`
-  voor elke rij met een Franse naam (enkele duizenden), ook zonder `lang`. Die rijen zijn verder
-  ongewijzigd; je kunt ze negeren of gewoon opnieuw verwerken.
+- Bij de uitrol (17 december, 08:30 Nederlandse tijd) kreeg elke rij op elke winkel, ook op
+  www.prijsprofeet.nl en .de, eenmalig een `upsert` (ruim 22.000), ook zonder `lang`, omdat het
+  veld nu in de vergelijking zit. Die rijen zijn verder ongewijzigd; je kunt ze negeren of gewoon
+  opnieuw verwerken. Eerder stond hier dat alleen de Belgische rijen met een Franse naam een
+  `upsert` zouden krijgen: dat klopte niet.
 
 ## 2026-12-16 · Uitbreiding
 
