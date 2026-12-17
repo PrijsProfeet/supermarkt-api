@@ -24,6 +24,17 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-16 · Uitbreiding
 
+**`/shelf-prices`: Ekoplaza-schaprijzen krijgen een `ean`.**
+
+- Ekoplaza leverde op schaprijzen tot nu toe geen EAN (`ean` was `null`). We halen hem nu op
+  via de productgegevens van de keten, gespreid over meerdere nachten (hooguit 1.500 rijen
+  per nacht), dus de dekking loopt de komende dagen op. Producten zonder GTIN, zoals
+  weegartikelen, houden `ean: null`.
+- Een rij die een EAN krijgt, krijgt daarmee ook een nieuwe `updated_at`, eenmalig per rij.
+  Synchroniseer je incrementeel, dan zie je de komende nachten dus veel Ekoplaza-rijen.
+- De oudere regel in dit archief, dat `ean` bij Ekoplaza op `/shelf-prices` altijd `null` is,
+  geldt niet meer.
+
 **`/match/ingredients` (bèta): de lopende actie op het gekozen product, en per keten een tweede totaal `promo_total`.**
 
 - Elk product krijgt een blok `promo` als er op hetzelfde artikel een actie loopt: de
