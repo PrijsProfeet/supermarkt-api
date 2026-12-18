@@ -24,6 +24,16 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-18 · Uitbreiding
 
+**Duitse aanbiedingen: Penny erbij op `www.prijsprofeet.de/api/v1`, met een gratis key.**
+`retailer=penny` werkt op dezelfde routes als de andere Duitse ketens: `GET /api/v1/search`,
+`/products`, `/products/changes` en `/products/retailer/penny`. Net als Aldi Nord, Netto
+(Scottie) en Denns BioMarkt vraagt Penny een `X-API-Key`: zonder key krijg je een `401` met de
+weg naar de gratis key. Het zijn de wekelijkse aanbiedingen (ongeveer 250 per week), zonder
+EAN; de week loopt van maandag tot en met zaterdag, dus op zondag staat er soms nog niets. Een
+productfoto komt alleen mee als link naar Penny zelf. Additief, geen actie nodig.
+
+## 2026-12-18 · Uitbreiding
+
 **Nieuw veld `price_basis` op `/shelf-prices` en `/match/*`: geldt de prijs voor één winkel of voor de hele keten.**
 
 - Sommige ketens rekenen per winkel een andere prijs, en daarvan lezen wij de prijs van één winkel
