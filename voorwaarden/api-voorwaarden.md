@@ -9,7 +9,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 # API-voorwaarden
 
-Versie 1.17, 3 december 2026
+Versie 1.18, 18 december 2026
 
 > **Samenvatting.** Je mag onze data gebruiken om je eigen product te bouwen. Je mag er geen kopie van onze database mee opbouwen, de ruwe data niet doorverkopen, en na afloop van een proefperiode of abonnement verwijder je de opgeslagen data. Prijsdata is indicatief; controleer bij de retailer.
 
@@ -101,6 +101,8 @@ Je mag data cachen en opslaan zolang je plan loopt; dat hoort bij normaal gebrui
 **Die 24 uur gaat over de prijs die je als *actueel* toont**, niet over wat je zelf hebt gemeten. Je eigen waarnemingen (wat je wanneer bij ons hebt opgehaald) mag je bewaren en tonen zolang je plan loopt, bijvoorbeeld om een opgeblazen referentieprijs te herkennen. Wat niet mag, is die reeks als dataset of feed doorleveren: publiceren als downloadbaar bestand, in een publieke repository, of via een eigen API. Zie ook artikel 6.
 
 Eindigt je plan, je proefperiode of dit contract, dan **verwijder je de via de API verkregen data binnen 14 dagen** uit je systemen, inclusief caches en kopieën. Afgeleide, geaggregeerde gegevens die niet herleidbaar zijn tot onze dataset (bijvoorbeeld een statistiek in een rapport) mag je houden. Op ons verzoek bevestig je de verwijdering schriftelijk.
+
+**Bewijs van wat je toonde.** Heb je prijzen aan je gebruikers getoond, dan mag je na het einde van je plan een register bewaren van wat je toonde: welke prijs, van welke keten, wanneer en waar. Je gebruikt dat register alleen als bewijs bij een klacht, een controle of een geschil over wat je toonde. Je gebruikt het niet opnieuw in je product, je publiceert het niet en je levert het niet door. Je bewaart het hooguit 2 jaar na het einde van je plan, of langer zolang een klacht, controle of geschil loopt die binnen die termijn begon. Dit is een uitzondering op de verwijderplicht hierboven. Ze geldt niet na een proefperiode (daar toon je niets aan gebruikers, artikel 5) en niet als we je toegang beëindigen wegens schending van deze voorwaarden (artikel 12).
 
 **Datasets.** Een dataset van [prijsprofeet.nl/datasets](https://www.prijsprofeet.nl/datasets/) is een kopie onder een eigen licentie en valt niet onder de verwijderplicht van dit artikel. Die licentie geeft geen toegang tot de API. Data die je via de API verkrijgt, blijft onder deze voorwaarden, ook als dezelfde gegevens in je dataset staan.
 

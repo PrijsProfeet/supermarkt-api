@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Diese Übersetzung dient nur der Information. Weichen Übersetzung und niederländischer Text voneinander ab, gilt der niederländische Text. Lesen Sie den [maßgeblichen niederländischen Text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.17, 3. Dezember 2026
+Version 1.18, 18. Dezember 2026
 
 > **Zusammenfassung.** Sie dürfen unsere Daten nutzen, um Ihr eigenes Produkt zu bauen. Sie dürfen damit keine Kopie unserer Datenbank aufbauen und die Rohdaten nicht weiterverkaufen, und nach Ende einer Testphase oder eines Abonnements löschen Sie die gespeicherten Daten. Preisdaten sind indikativ; prüfen Sie beim Händler nach.
 
@@ -105,6 +105,8 @@ Sie dürfen Daten cachen und speichern, solange Ihr Tarif läuft; das gehört zu
 **Diese 24 Stunden beziehen sich auf den Preis, den Sie als *aktuell* anzeigen**, nicht auf das, was Sie selbst gemessen haben. Ihre eigenen Beobachtungen (was Sie wann bei uns abgerufen haben) dürfen Sie aufbewahren und anzeigen, solange Ihr Tarif läuft, zum Beispiel um einen aufgeblähten Referenzpreis zu erkennen. Nicht erlaubt ist es, diese Reihe als Datensatz oder Feed weiterzugeben: sie als herunterladbare Datei, in einem öffentlichen Repository oder über eine eigene API zu veröffentlichen. Siehe auch Artikel 6.
 
 Endet Ihr Tarif, Ihre Testphase oder dieser Vertrag, **löschen Sie die über die API erhaltenen Daten innerhalb von 14 Tagen** aus Ihren Systemen, einschließlich Caches und Kopien. Abgeleitete, aggregierte Daten, die sich nicht auf unseren Datensatz zurückführen lassen (zum Beispiel eine Statistik in einem Bericht), dürfen Sie behalten. Auf unsere Bitte bestätigen Sie die Löschung schriftlich.
+
+**Nachweis dessen, was Sie angezeigt haben.** Haben Sie Ihren Nutzern Preise angezeigt, dürfen Sie nach dem Ende Ihres Tarifs ein Verzeichnis dessen aufbewahren, was Sie angezeigt haben: welcher Preis, von welcher Kette, wann und wo. Sie nutzen dieses Verzeichnis nur als Nachweis bei einer Beschwerde, einer Kontrolle oder einem Streit über das, was Sie angezeigt haben. Sie verwenden es nicht erneut in Ihrem Produkt, Sie veröffentlichen es nicht und Sie geben es nicht weiter. Sie bewahren es höchstens 2 Jahre nach dem Ende Ihres Tarifs auf, oder länger, solange eine Beschwerde, Kontrolle oder ein Streit läuft, der innerhalb dieser Frist begonnen hat. Das ist eine Ausnahme von der Löschpflicht oben. Sie gilt nicht nach einer Testphase (dort zeigen Sie Nutzern nichts an, Artikel 5) und nicht, wenn wir Ihren Zugang wegen Verstoßes gegen diese Bedingungen beenden (Artikel 12).
 
 **Datensätze.** Ein Datensatz von [prijsprofeet.nl/datasets](https://www.prijsprofeet.nl/datasets/) ist eine Kopie unter eigener Lizenz und unterliegt nicht der Löschpflicht dieses Artikels. Diese Lizenz gibt keinen Zugang zur API. Daten, die Sie über die API erhalten, bleiben diesen Bedingungen unterworfen, auch wenn dieselben Angaben in Ihrem Datensatz stehen.
 

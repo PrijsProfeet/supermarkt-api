@@ -22,6 +22,26 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-18 · Uitbreiding
+
+**Nieuw veld `price_basis` op `/shelf-prices` en `/match/*`: geldt de prijs voor één winkel of voor de hele keten.**
+
+- Sommige ketens rekenen per winkel een andere prijs, en daarvan lezen wij de prijs van één winkel
+  (Colruyt: Colruyt Ninove; HIT: HIT-Markt Siegburg). Op die rijen staat `price_basis.scope` op
+  `store`, met de naam van de winkel in `price_basis.store`. Alle andere rijen hebben `chain`:
+  één prijs die de keten voor al zijn winkels publiceert, online of in zijn folder.
+- Het veld staat op `/shelf-prices` (lijst en één rij), `/match/ean`, `/match/product` en
+  `/match/compare`. Toon het naast een prijs als dat voor je gebruikers uitmaakt, bijvoorbeeld
+  in een vergelijking. Additief: er verdwijnt niets.
+
+**API-voorwaarden versie 1.18: een bewijsregister na het einde van je plan.**
+
+- Heb je prijzen aan je gebruikers getoond, dan mag je na het einde van je plan een register
+  bewaren van wat je toonde (welke prijs, van welke keten, wanneer en waar), tot 2 jaar na het einde.
+  Alleen als bewijs bij een klacht, controle of geschil; niet hergebruiken, publiceren of
+  doorleveren. Niet na een proefperiode en niet na beëindiging wegens schending van de voorwaarden.
+  Dat is een uitzondering op de verwijderplicht uit artikel 7. Het geeft alleen rechten erbij.
+
 ## 2026-12-17 · Alleen documentatie
 
 **De intro van de spec zegt dat de data de onlinestand is.**

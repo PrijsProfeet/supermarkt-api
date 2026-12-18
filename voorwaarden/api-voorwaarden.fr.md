@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Cette traduction est fournie à titre informatif. En cas de différence entre la traduction et le texte néerlandais, le texte néerlandais prévaut. Lisez le [texte néerlandais qui fait foi](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.17, 3 décembre 2026
+Version 1.18, 18 décembre 2026
 
 > **Résumé.** Vous pouvez utiliser nos données pour développer votre propre produit. Vous ne pouvez pas les utiliser pour constituer une copie de notre base de données, vous ne pouvez pas revendre les données brutes, et à la fin d’une période d’essai ou d’un abonnement vous supprimez les données stockées. Les prix sont indicatifs ; vérifiez auprès de l’enseigne.
 
@@ -105,6 +105,8 @@ Vous pouvez mettre en cache et stocker des données tant que votre formule court
 **Ces 24 heures concernent le prix que vous affichez comme *actuel***, pas ce que vous avez mesuré vous-même. Vous pouvez conserver et afficher vos propres observations (ce que vous avez récupéré chez nous et quand) tant que votre formule court, par exemple pour repérer un prix de référence gonflé. Ce qui n’est pas autorisé, c’est de transmettre cette série comme jeu de données ou flux : la publier sous forme de fichier téléchargeable, dans un dépôt public ou via une API propre. Voir aussi l’article 6.
 
 Si votre formule, votre période d’essai ou le présent contrat prend fin, vous **supprimez de vos systèmes les données obtenues via l’API dans les 14 jours**, y compris caches et copies. Vous pouvez conserver les données dérivées et agrégées qui ne sont pas rattachables à notre jeu de données (par exemple une statistique dans un rapport). À notre demande, vous confirmez la suppression par écrit.
+
+**Preuve de ce que vous avez affiché.** Si vous avez affiché des prix à vos utilisateurs, vous pouvez conserver, après la fin de votre formule, un registre de ce que vous avez affiché : quel prix, de quelle enseigne, quand et où. Vous n’utilisez ce registre que comme preuve en cas de plainte, de contrôle ou de litige portant sur ce que vous avez affiché. Vous ne le réutilisez pas dans votre produit, vous ne le publiez pas et vous ne le transmettez pas. Vous le conservez au maximum 2 ans après la fin de votre formule, ou plus longtemps tant qu’une plainte, un contrôle ou un litige commencé dans ce délai est en cours. C’est une exception à l’obligation de suppression ci-dessus. Elle ne s’applique pas après une période d’essai (vous n’y affichez rien à des utilisateurs, article 5), ni si nous mettons fin à votre accès pour violation des présentes conditions (article 12).
 
 **Jeux de données.** Un jeu de données de [prijsprofeet.nl/datasets](https://www.prijsprofeet.nl/datasets/) est une copie sous licence propre et n’est pas soumis à l’obligation de suppression du présent article. Cette licence ne donne pas accès à l’API. Les données que vous obtenez par l’API restent soumises aux présentes conditions, même si les mêmes données figurent dans votre jeu de données.
 

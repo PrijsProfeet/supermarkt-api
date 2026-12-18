@@ -5276,6 +5276,17 @@
             "type": "number",
             "title": "Price"
           },
+          "price_basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriceBasis"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the price stands for: one store of the chain (Colruyt: Colruyt Ninove) or the whole chain. Show it next to a price when that matters to your users, for example in a comparison."
+          },
           "original_price": {
             "anyOf": [
               {
@@ -6705,6 +6716,17 @@
             "title": "Retailer Display",
             "description": "Retailer name for display"
           },
+          "price_basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriceBasis"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the price stands for: one store of the chain (Colruyt: Colruyt Ninove) or the whole chain. Show it next to a price when that matters to your users, for example in a comparison."
+          },
           "savings_percentage": {
             "anyOf": [
               {
@@ -7114,6 +7136,37 @@
           "created_at"
         ],
         "title": "PartnerUsage"
+      },
+      "PriceBasis": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "store",
+              "chain"
+            ],
+            "title": "Scope",
+            "description": "`store`: the chain charges a different price per store and this is the price of one store, named in `store` (Colruyt, HIT). `chain`: one price the chain publishes for all its stores, online or in its folder. A local store can still differ; check with the retailer."
+          },
+          "store": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store",
+            "description": "The store whose price this is, when `scope` is `store`"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope"
+        ],
+        "title": "PriceBasis",
+        "description": "What a price stands for: one store of the chain, or the whole chain."
       },
       "PriceComparison": {
         "properties": {
@@ -9286,6 +9339,17 @@
             "title": "Currency",
             "description": "ISO currency code",
             "default": "EUR"
+          },
+          "price_basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriceBasis"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the price stands for: one store of the chain (Colruyt: Colruyt Ninove) or the whole chain. Show it next to a price when that matters to your users, for example in a comparison."
           },
           "quantity": {
             "anyOf": [

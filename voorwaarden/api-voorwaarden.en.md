@@ -12,7 +12,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > This translation is for information only. If the translation and the Dutch text differ, the Dutch text prevails. Read the [governing Dutch text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.17, 3 December 2026
+Version 1.18, 18 December 2026
 
 > **Summary.** You may use our data to build your own product. You may not use it to build a copy of our database, you may not resell the raw data, and after a trial period or subscription ends you delete the data you stored. Price data is indicative; check with the retailer.
 
@@ -104,6 +104,8 @@ You may cache and store data for as long as your plan runs; that is part of norm
 **Those 24 hours concern the price you show as *current***, not what you measured yourself. You may keep and show your own observations (what you fetched from us and when) for as long as your plan runs, for example to recognise an inflated reference price. What is not allowed is passing that series on as a dataset or feed: publishing it as a downloadable file, in a public repository, or through an API of your own. See also article 6.
 
 If your plan, your trial period or this contract ends, you **delete the data obtained through the API within 14 days** from your systems, including caches and copies. Derived, aggregated data that cannot be traced back to our dataset (for example a statistic in a report) you may keep. At our request you confirm the deletion in writing.
+
+**Evidence of what you showed.** If you showed prices to your users, you may keep a record of what you showed after your plan ends: which price, from which chain, when and where. You use that record only as evidence in a complaint, an inspection or a dispute about what you showed. You do not reuse it in your product, you do not publish it and you do not pass it on. You keep it for at most 2 years after your plan ends, or longer while a complaint, inspection or dispute that began within that period is running. This is an exception to the deletion obligation above. It does not apply after a trial period (you show nothing to users there, article 5), nor if we end your access for breach of these terms (article 12).
 
 **Datasets.** A dataset from [prijsprofeet.nl/datasets](https://www.prijsprofeet.nl/datasets/) is a copy under its own licence and is not covered by the duty to delete in this article. That licence gives no access to the API. Data you obtain through the API stays under these terms, even if the same data is in your dataset.
 
