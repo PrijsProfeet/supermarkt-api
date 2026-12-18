@@ -2015,6 +2015,80 @@
         ]
       }
     },
+    "/api/v1/retailers": {
+      "get": {
+        "tags": [
+          "search"
+        ],
+        "summary": "Get Retailers",
+        "description": "The supermarket chains of this storefront, with the key `retailer=` expects.\n\nUse it to build a chain picker instead of hard-coding the list: chains are\nadded and removed over time, and each storefront has its own\n(www.prijsprofeet.nl Dutch chains, www.prijsprofeet.be Belgian ones).\nFree and keyless. Sorted by name; counts are refreshed at most hourly.\n\nExample: `/api/v1/retailers`",
+        "operationId": "list_retailers",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetailersResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Kan zonder key voorkomen: de antiscrapebescherming weigert op de meeste routes een User-Agent met `bot`, `crawler`, `spider` of `slurp`, en `www.prijsprofeet.de` weigert een route of keten die die winkel niet levert.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Te veel verzoeken. Wacht het aantal seconden uit `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconden tot een nieuwe poging zin heeft.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Tijdelijke storing bij ons. Probeer het opnieuw na `Retry-After`, als die er staat.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconden tot een nieuwe poging zin heeft.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/filter-stats": {
       "get": {
         "tags": [
@@ -8944,6 +9018,76 @@
         "title": "RetailerFilterNotice",
         "description": "Reported when a `retailer` request could not be honoured as asked.\n\nA `retailer` naming a chain this storefront does not carry is dropped, and\nthe query falls back to every chain we do carry. Without this field that is\ninvisible: the caller asked to narrow and received the opposite, with a\nplausible-looking 200 and nothing to tell them apart."
       },
+      "RetailerItem": {
+        "properties": {
+          "retailer": {
+            "type": "string",
+            "title": "Retailer",
+            "description": "The key that `retailer=` expects on every route, and the key in `filter-stats`. Not the URL slug."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The name a visitor sees on this storefront."
+          },
+          "url_slug": {
+            "type": "string",
+            "title": "Url Slug",
+            "description": "The chain's path segment on the site: `/aanbiedingen/{url_slug}/`."
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "description": "Country code of the chain."
+          },
+          "coverage": {
+            "type": "string",
+            "title": "Coverage",
+            "description": "`national`, `regional` or `local`."
+          },
+          "regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Regions",
+            "description": "Provinces, for a regional chain."
+          },
+          "active_promotions": {
+            "type": "integer",
+            "title": "Active Promotions",
+            "description": "Promotions running today, as counted in our data."
+          },
+          "shelf_prices": {
+            "type": "boolean",
+            "title": "Shelf Prices",
+            "description": "Whether we hold regular (non-promotional) prices for this chain, i.e. whether `/shelf-prices` can return rows for it."
+          },
+          "publishes_ean": {
+            "type": "boolean",
+            "title": "Publishes Ean",
+            "description": "Whether the chain's own data carries barcodes, so `/match/*` can match its rows exactly."
+          },
+          "comparable": {
+            "type": "boolean",
+            "title": "Comparable",
+            "description": "False for a chain whose promotions carry neither barcode nor brand: they never appear in a comparison."
+          }
+        },
+        "type": "object",
+        "required": [
+          "retailer",
+          "name",
+          "url_slug",
+          "country",
+          "coverage",
+          "active_promotions",
+          "shelf_prices",
+          "publishes_ean",
+          "comparable"
+        ],
+        "title": "RetailerItem"
+      },
       "RetailerTotal": {
         "properties": {
           "retailer": {
@@ -8990,6 +9134,22 @@
           "lines_with_promo"
         ],
         "title": "RetailerTotal"
+      },
+      "RetailersResponse": {
+        "properties": {
+          "retailers": {
+            "items": {
+              "$ref": "#/components/schemas/RetailerItem"
+            },
+            "type": "array",
+            "title": "Retailers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "retailers"
+        ],
+        "title": "RetailersResponse"
       },
       "SearchResponse": {
         "properties": {

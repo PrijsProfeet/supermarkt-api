@@ -82,6 +82,7 @@ No key needed for search, products, promotions, categories and filter statistics
 | `GET /api/v1/products/{id}` | One product, in full |
 | `GET /api/v1/deals/top?retailer=` | Top promotions, grouped by brand, optionally per chain |
 | `GET /api/v1/categories` | The categories, in groups |
+| `GET /api/v1/retailers` | The supermarkets of this storefront, with the key `retailer=` expects |
 
 The full list is in [`openapi.json`](openapi.json) ([`openapi.en.json`](openapi.en.json)
 holds the same spec with English descriptions); working examples in

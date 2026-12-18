@@ -24,6 +24,17 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-18 · Uitbreiding
 
+**Nieuw: `GET /api/v1/retailers`, de supermarkten van deze winkel met de sleutel die `retailer=` verwacht.**
+Gratis en zonder key. Per keten de sleutel (`retailer`), de naam die bezoekers zien, het pad op
+de site (`url_slug`), het land, de dekking (`coverage`, `regions`), het aantal lopende acties
+(`active_promotions`), of we er gewone prijzen van hebben (`shelf_prices`), of de keten barcodes
+publiceert (`publishes_ean`) en of zijn acties in een vergelijking kunnen staan (`comparable`).
+Gebruik hem voor een keuzelijst in plaats van een vaste lijst: er komen ketens bij en er gaan er
+af, en elke winkel heeft zijn eigen ketens (www.prijsprofeet.nl de Nederlandse, www.prijsprofeet.be
+de Belgische). Op www.prijsprofeet.de staat hij niet open. Additief, geen actie nodig.
+
+## 2026-12-18 · Uitbreiding
+
 **Colruyt en Bio-Planet: een korting vanaf een aantal stuks staat nu in `multi_buy_quantity` en `multi_buy_price`.**
 Bij "-25% vanaf 2 stuks" was `price` al de stuksprijs vanaf 2 stuks, maar het minimum stond
 alleen in `promotional_text`, dus de prijs las als die van één stuk. Nu is `multi_buy_quantity`

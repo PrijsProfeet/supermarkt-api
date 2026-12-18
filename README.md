@@ -83,6 +83,7 @@ Geen key nodig voor zoeken, producten, aanbiedingen, categorieën en filterstati
 | `GET /api/v1/products/{id}` | Eén product, volledig |
 | `GET /api/v1/deals/top?retailer=` | Topaanbiedingen, gegroepeerd per merk, optioneel per keten |
 | `GET /api/v1/categories` | De categorieën, in groepen |
+| `GET /api/v1/retailers` | De supermarkten van deze winkel, met de sleutel die `retailer=` verwacht |
 
 De volledige lijst staat in [`openapi.json`](openapi.json); werkende voorbeelden in
 [`examples/`](examples/), zonder dependencies:
