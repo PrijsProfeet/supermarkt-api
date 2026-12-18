@@ -24,6 +24,17 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-18 · Uitbreiding
 
+**Colruyt en Bio-Planet: een korting vanaf een aantal stuks staat nu in `multi_buy_quantity` en `multi_buy_price`.**
+Bij "-25% vanaf 2 stuks" was `price` al de stuksprijs vanaf 2 stuks, maar het minimum stond
+alleen in `promotional_text`, dus de prijs las als die van één stuk. Nu is `multi_buy_quantity`
+dat minimum en `multi_buy_price` wat dat minimum kost; de korting geldt daarna voor elk volgend
+stuk. Bij treden ("-15% vanaf 2 stuks, -25% vanaf 4 stuks") horen ze bij de diepste trede, net
+als `price`. `price` verandert niet. Geldt op www.prijsprofeet.be voor `/products`, `/search`
+en `/match/*`; de rijen vullen zich bij de eerstvolgende nachtrun van elke keten. Additief,
+geen actie nodig.
+
+## 2026-12-18 · Uitbreiding
+
 **Duitse aanbiedingen: Penny erbij op `www.prijsprofeet.de/api/v1`, met een gratis key.**
 `retailer=penny` werkt op dezelfde routes als de andere Duitse ketens: `GET /api/v1/search`,
 `/products`, `/products/changes` en `/products/retailer/penny`. Net als Aldi Nord, Netto

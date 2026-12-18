@@ -7828,7 +7828,7 @@
               }
             ],
             "title": "Multi Buy Quantity",
-            "description": "Bundle size the promotion names: 2 for '2 voor 3,-', 2 for '1+1 gratis'. Null when the promotion is not a bundle of two or more. `price` stays the price of ONE item wherever the chain lets us derive it; Aldi publishes the bundle total as its price."
+            "description": "Bundle size the promotion names: 2 for '2 voor 3,-', 2 for '1+1 gratis'. For a discount that starts at a number of items (Colruyt and Bio-Planet: '-25% vanaf 2 stuks') this is that minimum, `price` is the per-item price from that number on and `multi_buy_price` what that minimum costs; the discount then applies to every further item too. Null when the promotion is not a bundle of two or more. `price` stays the price of ONE item wherever the chain lets us derive it; Aldi publishes the bundle total as its price."
           },
           "multi_buy_price": {
             "anyOf": [
