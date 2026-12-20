@@ -24,6 +24,22 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-20 · Uitbreiding
 
+**`/shelf-prices`: de verpakking als losse velden, en de maat zoals de keten hem zelf noemt.**
+`pack_count`, `unit_content` en `net_content` splitsen `quantity` waar de tekst de delen noemt
+("6 x 1 L" is 6 keer 1000 ml, samen 6000 ml; "4 x 6 x 330 ml" is 24 stuks); `unit_content` en
+`net_content` zijn een bedrag met een eenheid (`g`, `ml` of `stuk`). "500 g" krijgt alleen
+`net_content`, nooit een aantal van 1: het kunnen vier bekers van 125 g zijn. `package_type` staat
+er waar de keten de verpakking per artikel noemt (nu Jumbo en Hoogvliet), uit een vaste set:
+`bag`, `bar`, `bottle`, `box`, `bucket`, `can`, `crate`, `cup`, `jar`, `multipack`, `net`, `pack`,
+`punnet`, `roll`, `tray`, `tub`, `tube`. `quantity_source` is de maat zoals het veld van de keten
+hem noemde, vóór onze correcties, en `quantity_derived` zegt of `quantity` daarvan afwijkt.
+`ean_sku_count` zegt hoeveel artikelen van de keten dezelfde EAN dragen: Albert Heijn zet een
+losse fles en het 6-pack onder één EAN, en dan is `shelf_id` de sleutel van de verpakking. Ook op
+`/shelf-prices/{retailer}/{shelf_id}`. `updated_at` beweegt de eerste nacht eenmalig op de rijen die
+een verpakking of een gecorrigeerde maat krijgen. Additief, geen actie nodig.
+
+## 2026-12-20 · Uitbreiding
+
 **`POST /api/v1/match/ingredients` leest Franse receptregels op www.prijsprofeet.be (bèta).**
 Met `"line_language": "fr"` in de body wordt elke regel eerst naar het Nederlands vertaald,
 want de producten worden op hun Nederlandse naam gezocht: "2 c. à soupe d'huile d'olive" wordt
