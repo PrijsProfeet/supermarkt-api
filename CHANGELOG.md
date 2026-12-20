@@ -24,6 +24,28 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-20 · Uitbreiding
 
+**`/shelf-prices`: doorbladeren met `cursor`, even snel op elke pagina.**
+Elk antwoord draagt nu `next_cursor`. Geef die als `cursor` mee, met dezelfde filters en
+`page_size` en zonder `page`, en je krijgt de volgende pagina, in dezelfde volgorde als met
+`page`. Met `page` slaat elk verzoek alle rijen ervoor over, dus pagina 150 kost ongeveer
+150 keer pagina 1; met `cursor` kost elke pagina hetzelfde. Wie een hele keten of de hele
+collectie doorloopt, gebruikt beter `cursor`. `next_cursor` is null op de laatste pagina en
+bij `q` (een naamzoekopdracht sorteert op relevantie). `cursor` samen met `q` of `page`, of
+een cursor die niet van dit endpoint komt, geeft een `422`. De cursor is een ondoorzichtige
+string: geef hem ongewijzigd terug. `page` blijft werken zoals het werkte.
+
+```bash
+curl -H "X-API-Key: $KEY" \
+  "https://www.prijsprofeet.nl/api/v1/shelf-prices?retailer=plus&page_size=100"
+# ... "next_cursor": "WzEsIDE3NjY..." }
+curl -H "X-API-Key: $KEY" \
+  "https://www.prijsprofeet.nl/api/v1/shelf-prices?retailer=plus&page_size=100&cursor=WzEsIDE3NjY..."
+```
+
+Additief, geen actie nodig.
+
+## 2026-12-20 · Uitbreiding
+
 **`/shelf-prices`: de verpakking als losse velden, en de maat zoals de keten hem zelf noemt.**
 `pack_count`, `unit_content` en `net_content` splitsen `quantity` waar de tekst de delen noemt
 ("6 x 1 L" is 6 keer 1000 ml, samen 6000 ml; "4 x 6 x 330 ml" is 24 stuks); `unit_content` en
