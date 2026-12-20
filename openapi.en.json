@@ -6249,6 +6249,18 @@
             "title": "Organic",
             "description": "`avoid`: a line that does not itself ask for organic gets organic products (in the name or brand, such as Bio+ or AH Biologisch) after the ordinary product of the same chain. It is a preference, not a filter: if a chain only has organic, that stays the product. A line that asks for organic still gets organic. Default `allow`: the answer is then what it always was",
             "default": "allow"
+          },
+          "line_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line Language",
+            "description": "The language of the lines. `fr` (only on www.prijsprofeet.be): each line is first translated to Dutch, because products are searched by their Dutch name ('2 c. à soupe d'huile d'olive' becomes '2 el olijfolie'). `line` in the response stays the line as you sent it; `interpreted.terms` shows the translation. Without this field: `nl`"
           }
         },
         "type": "object",

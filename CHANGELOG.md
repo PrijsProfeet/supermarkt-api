@@ -22,6 +22,17 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-20 · Uitbreiding
+
+**`POST /api/v1/match/ingredients` leest Franse receptregels op www.prijsprofeet.be (bèta).**
+Met `"line_language": "fr"` in de body wordt elke regel eerst naar het Nederlands vertaald,
+want de producten worden op hun Nederlandse naam gezocht: "2 c. à soupe d'huile d'olive" wordt
+"2 el olijfolie". `line` in het antwoord blijft de regel zoals je hem stuurde,
+`interpreted.terms` toont de vertaling. Zonder het veld verandert er niets; op
+www.prijsprofeet.nl geeft `fr` een 422. Gemeten op 150 Franse regels van een partner: de
+vertaling vindt in 231 van 235 gevallen hetzelfde product als de Nederlandse regel.
+Additief, geen actie nodig.
+
 ## 2026-12-18 · Uitbreiding
 
 **Nieuw: `GET /api/v1/retailers`, de supermarkten van deze winkel met de sleutel die `retailer=` verwacht.**

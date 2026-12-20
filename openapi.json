@@ -6249,6 +6249,18 @@
             "title": "Organic",
             "description": "`avoid`: een regel die zelf geen bio vraagt krijgt biologische producten (naam of merk, zoals Bio+ of AH Biologisch) achteraan, na het gewone product van dezelfde keten. Het is een voorkeur en geen filter: heeft een keten alleen bio, dan blijft dat het product. Een regel die bio vraagt blijft bio krijgen. Standaard `allow`: het antwoord is dan wat het altijd was",
             "default": "allow"
+          },
+          "line_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line Language",
+            "description": "De taal van de regels. `fr` (alleen op www.prijsprofeet.be): elke regel wordt eerst naar het Nederlands vertaald, want de producten worden op hun Nederlandse naam gezocht ('2 c. à soupe d'huile d'olive' wordt '2 el olijfolie'). `line` in het antwoord blijft de regel zoals je hem stuurde; `interpreted.terms` toont de vertaling. Zonder dit veld: `nl`"
           }
         },
         "type": "object",
