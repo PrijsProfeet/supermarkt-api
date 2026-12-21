@@ -22,6 +22,29 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-21 (3) · Actie nodig
+
+**`POST /api/v1/match/ingredients` (bèta): hetzelfde artikel telt één keer in het
+totaal.** Kozen twee regels bij een keten hetzelfde artikel, dan telde `total_price` het
+twee keer: "500 ml yoghurt" en "300 ml yoghurt" werden twee pakken van een liter. Nu
+staat zo'n artikel één keer in `total_price` en `promo_total`, met de verpakkingen op de
+opgetelde hoeveelheid. Een regel zonder vergelijkbare hoeveelheid ("1 tl zout") vraagt
+niet meer dan zijn eigen verpakking, en een actie wordt over het samengevoegde aantal
+gerekend: een meerkoop die alleen samen gehaald wordt, telt nu mee.
+
+Het hoofdproduct draagt een nieuw veld `shared_with` met de `index` van de andere regels
+die bij die keten hetzelfde artikel kozen. `line_price` blijft wat een regel alleen kost,
+dus **`total_price` is niet meer altijd de som van `line_price`**.
+
+Gemeten op productie: binnen één recept kwam het niet voor. Een weekmenu van 152 regels
+als één lijst telde bij elke keten 28 tot 35 artikelen dubbel, samen € 49 tot € 94 te veel
+per keten; na de wijziging is dat weg.
+
+**Wat je moet doen:** reken je het totaal zelf na uit `line_price`, lees dan
+`shared_with` mee of gebruik `total_price`. Wie alleen `total_price` en `promo_total`
+leest, hoeft niets te doen. Dit is een bètafunctie, dus zonder de aankondigingstermijn
+van art. 16 van de voorwaarden.
+
 ## 2026-12-21 (2) · Alleen documentatie
 
 **Boni staat niet meer in de API.** De laatste Boni-winkel sluit op 23 december. Sinds

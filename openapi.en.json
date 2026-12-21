@@ -6507,6 +6507,14 @@
               }
             ],
             "description": "The running promotion on this item, or null. Not counted in `line_price` and `total_price` (the shelf price), but in `promo_total`"
+          },
+          "shared_with": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Shared With",
+            "description": "Only on the main product: the `index` of the other lines that chose the same item at this chain. That item counts once in `total_price`, with its packs on the combined amount; `line_price` stays what this line costs on its own"
           }
         },
         "type": "object",
@@ -9167,12 +9175,12 @@
           "total_price": {
             "type": "number",
             "title": "Total Price",
-            "description": "Sum of line_price over lines_found; read it next to the coverage. The sum runs over the packs chosen, without correcting for the difference in size between chains: a chain that picks one large pack (a 12-pack for a line of 1 litre) looks more expensive without its price being higher. Read `pack_size` per product alongside it, and watch for a unit that does not fit the line (piece against L)"
+            "description": "What the basket costs over lines_found; read it next to the coverage. Each item once: when several lines chose the same item (`shared_with`), its packs are counted on their combined amount, so this is not always the sum of `line_price`. The sum runs over the packs chosen, without correcting for the difference in size between chains: a chain that picks one large pack (a 12-pack for a line of 1 litre) looks more expensive without its price being higher. Read `pack_size` per product alongside it, and watch for a unit that does not fit the line (piece against L)"
           },
           "promo_total": {
             "type": "number",
             "title": "Promo Total",
-            "description": "The same basket with the running promotions: per line `promo.line_price` when the promotion is applied, otherwise `line_price`. Same products and packs as `total_price`"
+            "description": "The same basket with the running promotions: per item the promotion price when the promotion is applied, otherwise the shelf price. Same products and packs as `total_price`; a shared item can thus reach a multi-buy together that no single line reaches"
           },
           "lines_with_promo": {
             "type": "integer",

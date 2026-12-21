@@ -6507,6 +6507,14 @@
               }
             ],
             "description": "De lopende actie op dit artikel, of null. Telt niet in `line_price` en `total_price` (de schapprijs), wel in `promo_total`"
+          },
+          "shared_with": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Shared With",
+            "description": "Alleen op het hoofdproduct: de `index` van de andere regels die bij deze keten hetzelfde artikel kozen. Dat artikel staat één keer in `total_price`, met de verpakkingen op de opgetelde hoeveelheid; `line_price` blijft wat deze regel alleen kost"
           }
         },
         "type": "object",
@@ -9167,12 +9175,12 @@
           "total_price": {
             "type": "number",
             "title": "Total Price",
-            "description": "Som van line_price over lines_found; lees hem naast de dekking. De som loopt over de gekozen verpakkingen, zonder te corrigeren voor het verschil in grootte tussen ketens: een keten die één grote verpakking kiest (een 12-pack voor een regel van 1 liter) lijkt duurder zonder dat de prijs hoger is. Lees `pack_size` per product mee, en let op een eenheid die niet bij de regel past (stuk tegen L)"
+            "description": "Wat het mandje kost over lines_found; lees hem naast de dekking. Per artikel één keer: kiezen meer regels hetzelfde artikel (`shared_with`), dan de verpakkingen op hun opgetelde hoeveelheid, dus niet altijd de som van `line_price`. De som loopt over de gekozen verpakkingen, zonder te corrigeren voor het verschil in grootte tussen ketens: een keten die één grote verpakking kiest (een 12-pack voor een regel van 1 liter) lijkt duurder zonder dat de prijs hoger is. Lees `pack_size` per product mee, en let op een eenheid die niet bij de regel past (stuk tegen L)"
           },
           "promo_total": {
             "type": "number",
             "title": "Promo Total",
-            "description": "Hetzelfde mandje met de lopende acties: per regel `promo.line_price` als de actie is toegepast, anders `line_price`. Zelfde producten en verpakkingen als `total_price`"
+            "description": "Hetzelfde mandje met de lopende acties: per artikel de actieprijs als de actie is toegepast, anders de schapprijs. Zelfde producten en verpakkingen als `total_price`; een gedeeld artikel kan zo samen een meerkoop halen die geen regel alleen haalt"
           },
           "lines_with_promo": {
             "type": "integer",
