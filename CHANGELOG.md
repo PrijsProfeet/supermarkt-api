@@ -22,6 +22,15 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-21 (2) · Alleen documentatie
+
+**Boni staat niet meer in de API.** De laatste Boni-winkel sluit op 23 december. Sinds
+14 december publiceert Boni geen folder meer, dus er kwamen al geen Boni-rijen meer mee. De
+sleutel `boni` staat niet meer in de ketenlijst van de spec. Een verzoek met `retailer=boni`
+op `/products` of `/search` krijgt hem nu terug in `retailer_filter.ignored`. De intro
+noemt "10+ Nederlandse supermarkten" in plaats van "20+". Geen actie nodig, tenzij je
+integratie `boni` vast meestuurt.
+
 ## 2026-12-21 · Uitbreiding
 
 **`/shelf-prices`: Ekoplaza-rijen dragen nu een EAN.**
