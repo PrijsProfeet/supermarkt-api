@@ -22,6 +22,14 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-21 · Uitbreiding
+
+**`/shelf-prices`: Ekoplaza-rijen dragen nu een EAN.**
+De gewone prijzen van Ekoplaza hadden geen `ean`; nu heeft 97% van de rijen er een, zodat
+je ze met `?ean=` opzoekt. Producten die per gewicht verkocht worden hebben geen barcode en
+houden `ean: null`. `updated_at` bewoog één keer op elke rij die een EAN kreeg (16 tot 20
+december). Additief, geen actie nodig.
+
 ## 2026-12-20 · Uitbreiding
 
 **`/shelf-prices`: doorbladeren met `cursor`, even snel op elke pagina.**
