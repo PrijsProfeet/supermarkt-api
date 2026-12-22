@@ -22,6 +22,20 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-22 · Uitbreiding
+
+**`/products` en `/search`: nieuw veld `card_required`.**
+
+- Albert Heijn (in Nederland en België), Delhaize en Colruyt zeggen dat al hun acties een
+  gratis klantenkaart vragen: de Bonuskaart, de SuperPlus-kaart (die niet op naam hoeft) en Xtra.
+  `card_required` noemt die kaart op elke actierij van die ketens: `"Bonuskaart"`,
+  `"SuperPlus"` of `"Xtra"`.
+- `null` betekent dat de keten dit niet voor al haar acties zegt, niet dat er nooit een kaart
+  nodig is.
+- `price` blijft de actieprijs. Anders dan `loyalty_price` is dit geen ledenprijs:
+  `loyalty_price` en `loyalty_program` veranderen niet.
+- Additief, geen actie nodig.
+
 ## 2026-12-22 · Alleen documentatie
 
 **API-voorwaarden versie 1.19: back-up en herstel in artikel 10.**

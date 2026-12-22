@@ -8266,6 +8266,18 @@
             "title": "Loyalty Program",
             "description": "The loyalty programme loyalty_price requires, e.g. 'Lidl Plus'. Null whenever loyalty_price is null."
           },
+          "card_required": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Required",
+            "description": "The free retailer card the promotion itself requires at the till, where the chain says so for all its promotions: 'Bonuskaart' (Albert Heijn, in the Netherlands and Belgium), 'SuperPlus' (Delhaize) and 'Xtra' (Colruyt). `price` is the promotion price with that card; the card is free, so this is not a member price (that is loyalty_price). Null means the chain states no such card for all its promotions, not that no card is ever needed."
+          },
           "loyalty_benefit": {
             "anyOf": [
               {
@@ -8718,6 +8730,17 @@
               }
             ],
             "title": "Loyalty Benefit"
+          },
+          "card_required": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Required"
           },
           "max_per_customer": {
             "anyOf": [
