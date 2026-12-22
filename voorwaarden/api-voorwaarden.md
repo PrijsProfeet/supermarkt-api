@@ -9,7 +9,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 # API-voorwaarden
 
-Versie 1.18, 18 december 2026
+Versie 1.19, 22 december 2026
 
 > **Samenvatting.** Je mag onze data gebruiken om je eigen product te bouwen. Je mag er geen kopie van onze database mee opbouwen, de ruwe data niet doorverkopen, en na afloop van een proefperiode of abonnement verwijder je de opgeslagen data. Prijsdata is indicatief; controleer bij de retailer.
 
@@ -138,6 +138,8 @@ Voor **Business** streven we naar **99,5% beschikbaarheid per kalendermaand** op
 **Support** loopt via [info@prijsprofeet.nl](mailto:info@prijsprofeet.nl). We zijn bereikbaar op **werkdagen van 09:00 tot 17:00** (Europe/Amsterdam) en reageren op een storingsmelding die binnen dat venster binnenkomt **binnen één werkdag**. Business-afnemers krijgen daarbij voorrang. Dit is het enige supportkanaal; een melding via een ander kanaal start de termijn niet.
 
 Buiten die uren draait de bewaking gewoon door: een externe probe controleert elke 30 seconden of de API bereikbaar is, alarmen gaan direct naar de beheerder en de diensten herstarten zichzelf na een crash. Dat is **geen 24/7-support**, en we beloven dat ook niet: een storing die op zaterdagavond begint en niet vanzelf herstelt, kan tot de volgende ochtend duren. Live status van website en API, en de maandcijfers uit dit artikel: [status.prijsprofeet.nl](https://status.prijsprofeet.nl) — extern gehost, dus ook te raadplegen tijdens een storing bij ons.
+
+**Back-up en herstel.** Van alle data maken we elke nacht een back-up op een tweede locatie, buiten onze server. Valt de server volledig weg, dan staat de API binnen een paar uur weer op een nieuwe server, met de data van de laatste nachtelijke back-up (hooguit 24 uur oud). De hersteltijd hebben we geklokt: 45 minuten op 22 december 2026.
 
 De API is in ontwikkeling: endpoints, velden en dekking veranderen. Bij een **breaking change** op een betaald endpoint informeren we betalende afnemers ten minste **30 dagen** vooraf per e-mail. Niet-brekende wijzigingen (nieuwe velden, nieuwe ketens, betere dekking) voeren we zonder aankondiging door.
 

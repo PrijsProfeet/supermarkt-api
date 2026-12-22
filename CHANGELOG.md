@@ -22,6 +22,16 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-22 · Alleen documentatie
+
+**API-voorwaarden versie 1.19: back-up en herstel in artikel 10.**
+
+- Elke nacht maken we een back-up van alle data op een tweede locatie, buiten onze server.
+  Valt de server volledig weg, dan staat de API binnen een paar uur weer op een nieuwe
+  server, met de data van de laatste nachtelijke back-up (hooguit 24 uur oud).
+- De hersteltijd is geklokt: 45 minuten op 22 december 2026, vanaf een lege server.
+- Een toezegging erbij; er verandert niets aan wat je mag of moet.
+
 ## 2026-12-21 (3) · Actie nodig
 
 **`POST /api/v1/match/ingredients` (bèta): hetzelfde artikel telt één keer in het

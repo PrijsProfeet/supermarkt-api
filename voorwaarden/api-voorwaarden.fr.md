@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Cette traduction est fournie à titre informatif. En cas de différence entre la traduction et le texte néerlandais, le texte néerlandais prévaut. Lisez le [texte néerlandais qui fait foi](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.18, 18 décembre 2026
+Version 1.19, 22 décembre 2026
 
 > **Résumé.** Vous pouvez utiliser nos données pour développer votre propre produit. Vous ne pouvez pas les utiliser pour constituer une copie de notre base de données, vous ne pouvez pas revendre les données brutes, et à la fin d’une période d’essai ou d’un abonnement vous supprimez les données stockées. Les prix sont indicatifs ; vérifiez auprès de l’enseigne.
 
@@ -142,6 +142,8 @@ Pour **Business**, nous visons une **disponibilité de 99,5 % par mois civil** s
 **L’assistance** passe par [info@prijsprofeet.nl](mailto:info@prijsprofeet.nl). Nous sommes joignables les **jours ouvrables de 09:00 à 17:00** (Europe/Amsterdam) et répondons à un signalement de panne reçu dans cette plage **dans un jour ouvrable**. Les clients Business sont prioritaires. C’est le seul canal d’assistance ; un signalement par un autre canal ne fait pas courir le délai.
 
 En dehors de ces heures, la surveillance continue de tourner : une sonde externe vérifie toutes les 30 secondes que l’API est joignable, les alertes vont directement à l’administrateur et les services redémarrent d’eux-mêmes après un plantage. Ce n’est **pas une assistance 24 h/24 et 7 j/7**, et nous ne la promettons pas : une panne qui commence un samedi soir et ne se résout pas d’elle-même peut durer jusqu’au lendemain matin. État en direct du site et de l’API, et les chiffres mensuels de cet article : [status.prijsprofeet.nl](https://status.prijsprofeet.nl) — hébergé en externe, donc consultable aussi pendant une panne chez nous.
+
+**Sauvegarde et restauration.** Chaque nuit, nous sauvegardons toutes les données sur un second site, en dehors de notre serveur. Si le serveur est entièrement perdu, l’API est de nouveau disponible sur un nouveau serveur en quelques heures, avec les données de la dernière sauvegarde nocturne (au plus 24 heures). Nous avons chronométré la restauration : 45 minutes le 22 décembre 2026.
 
 L’API est en développement : endpoints, champs et couverture évoluent. En cas de **modification rompant la compatibilité** d’un endpoint payant, nous en informons les clients payants au moins **30 jours** à l’avance par e-mail. Les modifications sans rupture (nouveaux champs, nouvelles enseignes, meilleure couverture) sont déployées sans annonce.
 

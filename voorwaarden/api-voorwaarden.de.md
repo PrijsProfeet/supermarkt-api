@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Diese Übersetzung dient nur der Information. Weichen Übersetzung und niederländischer Text voneinander ab, gilt der niederländische Text. Lesen Sie den [maßgeblichen niederländischen Text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.18, 18. Dezember 2026
+Version 1.19, 22. Dezember 2026
 
 > **Zusammenfassung.** Sie dürfen unsere Daten nutzen, um Ihr eigenes Produkt zu bauen. Sie dürfen damit keine Kopie unserer Datenbank aufbauen und die Rohdaten nicht weiterverkaufen, und nach Ende einer Testphase oder eines Abonnements löschen Sie die gespeicherten Daten. Preisdaten sind indikativ; prüfen Sie beim Händler nach.
 
@@ -142,6 +142,8 @@ Für **Business** streben wir eine **Verfügbarkeit von 99,5 % pro Kalendermonat
 **Support** läuft über [info@prijsprofeet.nl](mailto:info@prijsprofeet.nl). Wir sind an **Werktagen von 09:00 bis 17:00 Uhr** (Europe/Amsterdam) erreichbar und antworten auf eine Störungsmeldung, die in diesem Zeitfenster eingeht, **innerhalb eines Werktags**. Business-Kunden haben dabei Vorrang. Das ist der einzige Supportkanal; eine Meldung über einen anderen Kanal setzt die Frist nicht in Gang.
 
 Außerhalb dieser Zeiten läuft die Überwachung einfach weiter: Eine externe Probe prüft alle 30 Sekunden, ob die API erreichbar ist, Alarme gehen direkt an den Administrator und die Dienste starten nach einem Absturz selbst neu. Das ist **kein 24/7-Support**, und das versprechen wir auch nicht: Eine Störung, die am Samstagabend beginnt und sich nicht von selbst behebt, kann bis zum nächsten Morgen dauern. Live-Status von Website und API sowie die Monatszahlen aus diesem Artikel: [status.prijsprofeet.nl](https://status.prijsprofeet.nl) — extern gehostet, also auch bei einer Störung bei uns abrufbar.
+
+**Sicherung und Wiederherstellung.** Jede Nacht sichern wir alle Daten an einem zweiten Ort außerhalb unseres Servers. Fällt der Server vollständig aus, läuft die API innerhalb weniger Stunden wieder auf einem neuen Server, mit den Daten der letzten nächtlichen Sicherung (höchstens 24 Stunden alt). Die Wiederherstellungszeit haben wir gemessen: 45 Minuten am 22. Dezember 2026.
 
 Die API ist in Entwicklung: Endpoints, Felder und Abdeckung ändern sich. Bei einer **Breaking Change** an einem kostenpflichtigen Endpoint informieren wir zahlende Kunden mindestens **30 Tage** vorher per E-Mail. Nicht brechende Änderungen (neue Felder, neue Ketten, bessere Abdeckung) führen wir ohne Ankündigung durch.
 

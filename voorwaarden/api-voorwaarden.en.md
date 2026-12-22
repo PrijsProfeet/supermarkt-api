@@ -12,7 +12,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > This translation is for information only. If the translation and the Dutch text differ, the Dutch text prevails. Read the [governing Dutch text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.18, 18 December 2026
+Version 1.19, 22 December 2026
 
 > **Summary.** You may use our data to build your own product. You may not use it to build a copy of our database, you may not resell the raw data, and after a trial period or subscription ends you delete the data you stored. Price data is indicative; check with the retailer.
 
@@ -141,6 +141,8 @@ For **Business** we aim for **99.5% availability per calendar month** on every h
 **Support** runs through [info@prijsprofeet.nl](mailto:info@prijsprofeet.nl). We are available on **working days from 09:00 to 17:00** (Europe/Amsterdam) and respond to an outage report received within that window **within one working day**. Business customers get priority. This is the only support channel; a report through any other channel does not start the period.
 
 Outside those hours monitoring simply keeps running: an external probe checks every 30 seconds whether the API is reachable, alerts go straight to the administrator and the services restart themselves after a crash. That is **not 24/7 support**, and we do not promise it: an outage that starts on a Saturday evening and does not recover by itself can last until the next morning. Live status of the website and API, and the monthly figures from this article: [status.prijsprofeet.nl](https://status.prijsprofeet.nl) — hosted externally, so also available during an outage on our side.
+
+**Backup and recovery.** Every night we back up all data to a second location, outside our server. If the server is lost entirely, the API is back on a new server within a few hours, with the data of the last nightly backup (at most 24 hours old). We have timed the recovery: 45 minutes on 22 December 2026.
 
 The API is under development: endpoints, fields and coverage change. For a **breaking change** to a paid endpoint we inform paying customers at least **30 days** in advance by email. Non-breaking changes (new fields, new chains, better coverage) we make without notice.
 
