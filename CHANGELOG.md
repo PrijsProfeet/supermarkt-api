@@ -22,6 +22,18 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-23 (4) · Uitbreiding
+
+**`/shelf-prices?q=` vindt een zoekterm van meer woorden in elke volgorde.**
+
+- "gouda sneden" vond niets naast "Gouda | Jong | Sneden", omdat de term als één stuk tekst
+  werd gezocht. Nu telt een rij ook als elk woord in de naam staat.
+- Rijen met de hele term komen nog steeds eerst, en alles wat je al vond blijft erin;
+  `total` kan dus hoger zijn.
+- Met `lang=fr` geldt hetzelfde voor de Franse naam, waar de keten er een heeft.
+
+Additief, geen actie nodig.
+
 ## 2026-12-23 (3) · Uitbreiding
 
 **Twee nieuwe waarden in `dietary_tags`: `zonder-toegevoegde-suiker` en `minder-suiker`.**

@@ -2976,10 +2976,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Search term, matched against the product name (a plain text match, not a relevance search). With `lang` set to a language in which a chain publishes its own names (on `.be`: `fr`, `de`, `en`), the chain's French name is searched as well, ignoring accents. Rows whose name equals the term come first, then rows that start with it as a whole word, then the rest, each group by `last_seen`. For one exact product use `ean`.",
+              "description": "Search term, matched against the product name (a plain text match, not a relevance search). With `lang` set to a language in which a chain publishes its own names (on `.be`: `fr`, `de`, `en`), the chain's French name is searched as well, ignoring accents. A term of several words also matches names that contain every word, in any order. Rows whose name equals the term come first, then rows that start with it as a whole word, then rows that contain it, then rows that contain its words separately, each group by `last_seen`. For one exact product use `ean`.",
               "title": "Q"
             },
-            "description": "Search term, matched against the product name (a plain text match, not a relevance search). With `lang` set to a language in which a chain publishes its own names (on `.be`: `fr`, `de`, `en`), the chain's French name is searched as well, ignoring accents. Rows whose name equals the term come first, then rows that start with it as a whole word, then the rest, each group by `last_seen`. For one exact product use `ean`."
+            "description": "Search term, matched against the product name (a plain text match, not a relevance search). With `lang` set to a language in which a chain publishes its own names (on `.be`: `fr`, `de`, `en`), the chain's French name is searched as well, ignoring accents. A term of several words also matches names that contain every word, in any order. Rows whose name equals the term come first, then rows that start with it as a whole word, then rows that contain it, then rows that contain its words separately, each group by `last_seen`. For one exact product use `ean`."
           },
           {
             "name": "ean",
