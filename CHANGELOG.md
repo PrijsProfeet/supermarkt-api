@@ -22,6 +22,22 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-23 (3) · Uitbreiding
+
+**Twee nieuwe waarden in `dietary_tags`: `zonder-toegevoegde-suiker` en `minder-suiker`.**
+
+- Ze staan op `/products`, `/search` en `/shelf-prices`, en werken als filter met `dietary=`
+  op `/search`.
+- We nemen over wat de keten in de productnaam zet, zoals "zero sugar", "0% suiker" of
+  "30% minder suiker". Bewust geen waarde "suikervrij": appelmoes met "0% suiker" op het
+  etiket bevat nog steeds suiker van het fruit zelf.
+- "suikervrij", "zonder suiker" en "minder suiker" in `q` op `/search` zetten het filter aan;
+  `keyword_filters` in het antwoord zegt dat.
+- De rijen op `/shelf-prices` vullen zich bij de eerstvolgende nachtrun van elke keten, en
+  `updated_at` beweegt dan één keer op de producten die een kenmerk krijgen.
+
+Additief, geen actie nodig.
+
 ## 2026-12-23 (2) · Uitbreiding
 
 **De MCP-connector neemt je API-key aan, met een eigen daglimiet.**

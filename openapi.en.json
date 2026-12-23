@@ -1680,10 +1680,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Comma-separated dietary tags: bio, glutenvrij, lactosevrij, vegan",
+              "description": "Comma-separated dietary tags: bio, glutenvrij, lactosevrij, vegan, vegetarisch, zonder-toegevoegde-suiker, minder-suiker",
               "title": "Dietary"
             },
-            "description": "Comma-separated dietary tags: bio, glutenvrij, lactosevrij, vegan"
+            "description": "Comma-separated dietary tags: bio, glutenvrij, lactosevrij, vegan, vegetarisch, zonder-toegevoegde-suiker, minder-suiker"
           },
           {
             "name": "private_label",
@@ -2183,10 +2183,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Comma-separated dietary tags: bio, glutenvrij, lactosevrij, vegan",
+              "description": "Comma-separated dietary tags: bio, glutenvrij, lactosevrij, vegan, vegetarisch, zonder-toegevoegde-suiker, minder-suiker",
               "title": "Dietary"
             },
-            "description": "Comma-separated dietary tags: bio, glutenvrij, lactosevrij, vegan"
+            "description": "Comma-separated dietary tags: bio, glutenvrij, lactosevrij, vegan, vegetarisch, zonder-toegevoegde-suiker, minder-suiker"
           },
           {
             "name": "private_label",
@@ -8053,7 +8053,7 @@
             },
             "type": "array",
             "title": "Dietary Tags",
-            "description": "bio | glutenvrij | lactosevrij | vegan | vegetarisch. Derived from product names and brand rules — indicative, not allergen information."
+            "description": "bio | glutenvrij | lactosevrij | vegan | vegetarisch | zonder-toegevoegde-suiker | minder-suiker. Derived from product names and brand rules — indicative, not allergen information. The two sugar tags repeat what the chain writes in the name: no added sugar does not mean sugar free (fruit contains sugar of its own)."
           },
           "private_label": {
             "anyOf": [
@@ -9313,7 +9313,7 @@
                 "type": "null"
               }
             ],
-            "description": "Set when words in `q` name a filter rather than a product: `huismerk`/`huismerken` turn on `private_label=true`, `bio`/`biologisch` the dietary tag `bio`. Those words are removed from the search and the rest is searched with the filter added (`huismerk melk`). Null when no such word occurs."
+            "description": "Set when words in `q` name a filter rather than a product: `huismerk`/`huismerken` turn on `private_label=true`, `bio`/`biologisch` the dietary tag `bio`, `suikervrij`/`zonder suiker` the tag `zonder-toegevoegde-suiker` and `minder suiker` the tag `minder-suiker`. Those words are removed from the search and the rest is searched with the filter added (`huismerk melk`). Null when no such word occurs."
           },
           "brand_hub": {
             "anyOf": [
@@ -9765,7 +9765,7 @@
             },
             "type": "array",
             "title": "Dietary Tags",
-            "description": "Dietary labels (`bio`, `glutenvrij`, `lactosevrij`, `vegan`, `vegetarisch`), explicit labels only: what the chain itself states (Albert Heijn publishes them as icons and properties) plus the same words in the product name and brand that the promotion rows use. Never inferred from the category. An empty list means no label was found, not that the product lacks the property."
+            "description": "Dietary labels (`bio`, `glutenvrij`, `lactosevrij`, `vegan`, `vegetarisch`, `zonder-toegevoegde-suiker`, `minder-suiker`), explicit labels only: what the chain itself states (Albert Heijn publishes them as icons and properties) plus the same words in the product name and brand that the promotion rows use. Never inferred from the category. An empty list means no label was found, not that the product lacks the property. `zonder-toegevoegde-suiker` does not mean sugar free: fruit contains sugar of its own."
           },
           "product_url": {
             "anyOf": [
