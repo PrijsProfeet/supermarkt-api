@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Cette traduction est fournie à titre informatif. En cas de différence entre la traduction et le texte néerlandais, le texte néerlandais prévaut. Lisez le [texte néerlandais qui fait foi](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.19, 22 décembre 2026
+Version 1.20, 23 décembre 2026
 
 > **Résumé.** Vous pouvez utiliser nos données pour développer votre propre produit. Vous ne pouvez pas les utiliser pour constituer une copie de notre base de données, vous ne pouvez pas revendre les données brutes, et à la fin d’une période d’essai ou d’un abonnement vous supprimez les données stockées. Les prix sont indicatifs ; vérifiez auprès de l’enseigne.
 
@@ -27,7 +27,7 @@ Nous pouvons transférer le présent contrat, avec tous les droits et obligation
 
 Les présentes conditions s’appliquent à **tout** accès à l’API sur `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*` et `prijsprofeet.de/api/v1/*`, avec ou sans clé API, payant ou gratuit. Elles ne s’appliquent pas à l’usage ordinaire du site web ; notre [avis de non-responsabilité](https://www.prijsprofeet.nl/disclaimer) s’applique à celui-ci. Lorsque les présentes conditions diffèrent de cet avis, elles prévalent pour ce qui concerne l’API.
 
-Cela s’applique aussi au connecteur MCP sur `/api/v1/mcp`, avec lequel des assistants et des agents demandent nos données sous forme de texte de réponse. Le connecteur n’a pas de clé.
+Cela s’applique aussi au connecteur MCP sur `/api/v1/mcp`, avec lequel des assistants et des agents demandent nos données sous forme de texte de réponse. Le connecteur fonctionne sans clé. Si vous envoyez une clé API, l’utilisation est rattachée à cette clé et une limite journalière propre s’applique.
 
 Notre [politique de confidentialité](https://www.prijsprofeet.nl/privacy) s’applique **aux deux** : son article 8 décrit précisément quelles données nous traitons concernant les clients de l’API et combien de temps nous les conservons. Voir aussi l’article 15 ci-dessous.
 

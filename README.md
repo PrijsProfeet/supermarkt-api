@@ -240,8 +240,8 @@ de enige kopie die je machinaal kunt ophalen.**
 
 ## MCP-connector
 
-Naast de REST-API is er een **MCP-server** voor AI-assistenten en agents, zonder key en
-zonder registratie.
+Naast de REST-API is er een **MCP-server** voor AI-assistenten en agents. Hij werkt zonder key
+en zonder registratie.
 
 | | |
 |---|---|
@@ -249,7 +249,7 @@ zonder registratie.
 | België | `https://www.prijsprofeet.be/api/v1/mcp` |
 | Duitsland | `https://www.prijsprofeet.de/api/v1/mcp` |
 | Transport | Streamable HTTP, alleen POST (een GET geeft een `405`) |
-| Authenticatie | geen |
+| Authenticatie | niet nodig; een API-key (`X-API-Key`) mag |
 
 Het land komt uit de host, net als bij de API. Bouw je een agent of assistent erop? Het
 adres, een voorbeeldaanroep en de grens met de API staan op
@@ -269,6 +269,15 @@ claude mcp add --transport http prijsprofeet https://www.prijsprofeet.nl/api/v1/
 ```json
 // Cursor: .cursor/mcp.json (of ~/.cursor/mcp.json)
 { "mcpServers": { "prijsprofeet": { "url": "https://www.prijsprofeet.nl/api/v1/mcp" } } }
+```
+
+Doet je agent veel aanroepen, stuur dan je [gratis API-key](https://www.prijsprofeet.nl/api#gratis-key)
+mee. Je krijgt een eigen daglimiet en deelt die niet met andere agents; het gebruik staat
+in je [API-account](https://www.prijsprofeet.nl/api-account/) onder `/mcp`.
+
+```bash
+claude mcp add --transport http prijsprofeet https://www.prijsprofeet.nl/api/v1/mcp \
+  --header "X-API-Key: JOUW_KEY"
 ```
 
 In Claude en ChatGPT voeg je hem als gebruiker toe via de directory. Bij ChatGPT is dat
@@ -301,9 +310,9 @@ Gebruik de id's die `search` teruggeeft; zelf samenstellen werkt, maar de vorm k
 veranderen. Een afgelopen actie geeft een antwoord dat zegt dat ze voorbij is (met de
 gewone prijs als de keten die nog rekent), een onbekend id een foutmelding.
 
-**Limieten.** Voor clients anders dan Claude en ChatGPT geldt een gedeelde daglimiet.
-Is die op, dan zegt het antwoord dat en verwijst het naar de API. Heb je meer nodig, dan
-is de API met een (gratis) key de weg.
+**Limieten.** Zonder key geldt een daglimiet per afzender, binnen een daglimiet die alle
+agents van derden delen. Met een key heb je een eigen daglimiet, naar je plan. Is een
+limiet op, dan zegt het antwoord dat en wat je kunt doen.
 
 **Bronvermelding.** Elk antwoord bevat een bronregel met link; laat die staan als je
 het antwoord aan een gebruiker toont. De

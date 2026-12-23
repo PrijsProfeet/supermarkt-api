@@ -239,8 +239,8 @@ fetch programmatically.**
 
 ## MCP connector
 
-Besides the REST API there is an **MCP server** for AI assistants and agents, with no
-key and no registration.
+Besides the REST API there is an **MCP server** for AI assistants and agents. It works
+without a key and without registration.
 
 | | |
 |---|---|
@@ -248,7 +248,7 @@ key and no registration.
 | Belgium | `https://www.prijsprofeet.be/api/v1/mcp` |
 | Germany | `https://www.prijsprofeet.de/api/v1/mcp` |
 | Transport | Streamable HTTP, POST only (a GET answers `405`) |
-| Authentication | none |
+| Authentication | not needed; an API key (`X-API-Key`) is accepted |
 
 The host decides the country, as with the API. Building an agent or assistant on it? The
 address, an example call and the line to the API are at
@@ -268,6 +268,15 @@ claude mcp add --transport http prijsprofeet https://www.prijsprofeet.nl/api/v1/
 ```json
 // Cursor: .cursor/mcp.json (or ~/.cursor/mcp.json)
 { "mcpServers": { "prijsprofeet": { "url": "https://www.prijsprofeet.nl/api/v1/mcp" } } }
+```
+
+If your agent makes many calls, send your [free API key](https://www.prijsprofeet.nl/en/api#gratis-key).
+You get your own daily limit and do not share it with other agents; the usage is in your
+[API account](https://www.prijsprofeet.nl/api-account/?lang=en) under `/mcp`.
+
+```bash
+claude mcp add --transport http prijsprofeet https://www.prijsprofeet.nl/api/v1/mcp \
+  --header "X-API-Key: YOUR_KEY"
 ```
 
 In Claude and ChatGPT you add it as a user through the directory. ChatGPT is not a
@@ -299,9 +308,9 @@ Use the ids that `search` returns; building them yourself works, but the format 
 change. An ended promotion returns an answer saying so (with the regular price if the
 chain still charges one), an unknown id returns an error.
 
-**Limits.** Clients other than Claude and ChatGPT share a daily limit. When it is used
-up, the answer says so and points to the API. If you need more, the API with a (free)
-key is the way.
+**Limits.** Without a key there is a daily limit per sender, within a daily limit that all
+third-party agents share. With a key you have your own daily limit, according to your
+plan. When a limit is used up, the answer says so and what you can do.
 
 **Attribution.** Every answer carries a source line with a link; keep it when you show
 the answer to a user. The [API terms](https://www.prijsprofeet.nl/en/api-terms) apply

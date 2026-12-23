@@ -12,7 +12,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > This translation is for information only. If the translation and the Dutch text differ, the Dutch text prevails. Read the [governing Dutch text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.19, 22 December 2026
+Version 1.20, 23 December 2026
 
 > **Summary.** You may use our data to build your own product. You may not use it to build a copy of our database, you may not resell the raw data, and after a trial period or subscription ends you delete the data you stored. Price data is indicative; check with the retailer.
 
@@ -26,7 +26,7 @@ We may transfer this agreement, with all rights and obligations, to a legal enti
 
 These terms apply to **all** access to the API at `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*` and `prijsprofeet.de/api/v1/*`, with or without an API key, paid or free. They do not apply to ordinary use of the website; our [disclaimer](https://www.prijsprofeet.nl/disclaimer) applies to that. Where these terms differ from the disclaimer, these terms prevail as far as the API is concerned.
 
-This also applies to the MCP connector at `/api/v1/mcp`, with which assistants and agents request our data as answer text. The connector has no key.
+This also applies to the MCP connector at `/api/v1/mcp`, with which assistants and agents request our data as answer text. The connector works without a key. If you do send an API key, the usage belongs to that key and its own daily limit applies.
 
 Our [privacy policy](https://www.prijsprofeet.nl/privacy) **does apply to both**: article 8 of it describes exactly which data we process about API customers and how long we keep it. See also article 15 below.
 

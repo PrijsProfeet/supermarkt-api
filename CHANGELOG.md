@@ -22,6 +22,20 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-23 (2) · Uitbreiding
+
+**De MCP-connector neemt je API-key aan, met een eigen daglimiet.**
+
+- Stuur je key mee als header `X-API-Key` naar `/api/v1/mcp`, dan tellen je aanroepen op je
+  key en niet in de ruimte die alle andere agents delen. Het gebruik staat in je
+  API-account onder `/mcp`.
+- Zonder key blijft de connector werken. Nieuw is een daglimiet per afzender, zodat één
+  script niet meer de hele gedeelde ruimte kan opmaken. In Claude en ChatGPT verandert niets.
+- API-voorwaarden versie 1.20: artikel 2 zegt nu dat de connector zonder key werkt en er een
+  aanneemt. Verder verandert er niets aan wat je mag of moet.
+
+Additief, geen actie nodig.
+
 ## 2026-12-23 · Actie nodig
 
 **`/match/product` vult ketens niet meer aan met een zoekopdracht op naam.** Dit is de
