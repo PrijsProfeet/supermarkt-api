@@ -22,6 +22,19 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-23 (6) · Alleen documentatie
+
+**`/shelf-prices`: de beschrijving in de spec klopt weer met wat de API geeft.**
+
+- Barcodes: alleen Aldi publiceert er geen. De tekst noemde ook Ekoplaza en Hoogvliet, maar
+  daar heeft nu 97% van de rijen een `ean`.
+- `image_url` is bij vrijwel elk product gevuld, niet alleen bij vier ketens.
+- `retailer_category` en `retailer_category_path` noemen nu ook Delhaize en Poiesz, en het
+  pad ook PLUS.
+- Voor een keten die per winkel een andere prijs rekent, verwijst de tekst naar `price_basis`.
+
+De API zelf verandert niet.
+
 ## 2026-12-23 (5) · Uitbreiding
 
 **Nieuw: `POST /api/v1/stores/search`, supermarkten en drogisterijen in de buurt.**
