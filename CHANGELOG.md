@@ -22,6 +22,17 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-23 · Actie nodig
+
+**`/match/product` vult ketens niet meer aan met een zoekopdracht op naam.** Dit is de
+wijziging die op 2026-11-21 is aangekondigd.
+
+- Een keten zonder barcode-, naam-, merk- of huismerkkoppeling blijft nu leeg. Een antwoord
+  kan daardoor minder rijen hebben, of geen enkele.
+- Verdwenen zijn alleen de rijen met `match_level == "fuzzy_text"`, `approx == true` en
+  `confidence == 0.5`. Rijen op barcode, naam, merk en huismerk blijven, en de velden ook.
+- Actie: alleen als je integratie op die aangevulde rijen rekende.
+
 ## 2026-12-22 · Uitbreiding
 
 **`/products` en `/search`: nieuw veld `card_required`.**
