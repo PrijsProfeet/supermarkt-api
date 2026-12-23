@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Cette traduction est fournie à titre informatif. En cas de différence entre la traduction et le texte néerlandais, le texte néerlandais prévaut. Lisez le [texte néerlandais qui fait foi](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.20, 23 décembre 2026
+Version 1.21, 23 décembre 2026
 
 > **Résumé.** Vous pouvez utiliser nos données pour développer votre propre produit. Vous ne pouvez pas les utiliser pour constituer une copie de notre base de données, vous ne pouvez pas revendre les données brutes, et à la fin d’une période d’essai ou d’un abonnement vous supprimez les données stockées. Les prix sont indicatifs ; vérifiez auprès de l’enseigne.
 
@@ -113,6 +113,8 @@ Si votre formule, votre période d’essai ou le présent contrat prend fin, vou
 ## 8. Propriété intellectuelle
 
 Les noms, descriptions et images des produits sont la propriété des supermarchés et ayants droit concernés ; nous n’en revendiquons pas la propriété. Nos droits, y compris le droit sur les bases de données, s’appliquent en revanche à la **collection** (le jeu de données normalisé, enrichi et historique que nous constituons et tenons à jour). Les présentes conditions vous donnent un droit d’usage, pas la propriété.
+
+**Emplacements des magasins issus d’OpenStreetMap.** Les magasins et leurs adresses fournis par `/api/v1/stores/search` proviennent d’OpenStreetMap et relèvent de l’Open Database License (ODbL 1.0), et non de nos droits sur la collection. Les articles 6 et 7 ne s’appliquent pas à ces données : vous pouvez les conserver, les partager et les transmettre selon les conditions de l’ODbL, avec la mention « © les contributeurs d’OpenStreetMap ». La liste complète par pays est disponible sous forme de fichier dans notre dépôt public [PrijsProfeet/supermarkt-api](https://github.com/PrijsProfeet/supermarkt-api). Les prix et les promotions ne figurent pas dans cette réponse et restent soumis aux présentes conditions.
 
 ## 9. Origine et fiabilité des données
 

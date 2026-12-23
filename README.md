@@ -180,6 +180,7 @@ lager plan.
 | Hoe bewoog de reguliere prijs? | `GET /api/v1/shelf-prices/history` (Business) | Elke prijsbeweging per product, sinds we die keten volgen (de eerste sinds september 2026). |
 | Welk huismerk is hetzelfde als dat van een andere keten? | `GET /api/v1/private-label-equivalents` (Business) | Waar geen barcode ze koppelt: zelfde product én zelfde verpakking. |
 | Wat kost dit recept bij elke keten? | `POST /api/v1/match/ingredients` (bèta; Pro en Business) | Zie [Receptregels naar schapproducten](#receptregels-naar-schapproducten). Lees het totaal per keten altijd naast `lines_found` en `lines_total`. |
+| Welke supermarkten en drogisterijen liggen er in de buurt? | `POST /api/v1/stores/search` (gratis, zonder key) | Uit OpenStreetMap, onder de ODbL en niet onder onze voorwaarden. Zie [Winkels in de buurt](#winkels-in-de-buurt-openstreetmap). |
 | Hoeveel van mijn limiet heb ik gebruikt? | `GET /api/v1/partner/usage` (elke key) | Ook per dag, en te zien in je [API-account](https://www.prijsprofeet.nl/api-account/). |
 | Welke velden staan alleen op productdetail? | `GET /api/v1/products/{id}` (alle plannen) | `retailer_category`, `nutriscore` en `discount_percentage` staan niet in de zoekresultaten. `nutriscore` staat sinds 2026-11-18 ook op `/shelf-prices`. |
 
@@ -317,6 +318,33 @@ limiet op, dan zegt het antwoord dat en wat je kunt doen.
 **Bronvermelding.** Elk antwoord bevat een bronregel met link; laat die staan als je
 het antwoord aan een gebruiker toont. De
 [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden) gelden ook hier.
+
+## Winkels in de buurt (OpenStreetMap)
+
+`POST /api/v1/stores/search` geeft de supermarkten en drogisterijen rond een postcode,
+dichtstbijzijnde eerst, met hun OpenStreetMap-id en adres. Gratis en zonder key, op elke
+winkel (`www.prijsprofeet.nl`, `.be`, `.de`, `.fr`).
+
+```bash
+curl -s -X POST https://www.prijsprofeet.nl/api/v1/stores/search \
+  -H 'Content-Type: application/json' \
+  -d '{"postcode": "1012", "radius_km": 2, "type": "supermarket"}'
+```
+
+- `postcode`: alleen de cijfers. Of stuur `lat` en `lon`: die worden meteen het
+  dichtstbijzijnde postcodemiddelpunt en worden nergens bewaard. De afstand is daarom
+  altijd gemeten vanaf dat middelpunt.
+- `radius_km` 0,5 tot 25 (standaard 5), `type` `supermarket`, `drugstore` of `all`.
+  Maximaal 200 winkels per antwoord (`truncated`).
+- `compared` zegt of we de prijzen van die keten vergelijken; dan staat de sleutel voor
+  `retailer=` in `retailer`.
+
+**Licentie.** De winkellijst komt uit OpenStreetMap en is een database onder de
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), niet onder onze
+API-voorwaarden. Je mag hem bewaren en delen, met de vermelding
+"© OpenStreetMap-bijdragers" en onder dezelfde licentie voor wat je ervan afleidt. De
+volledige lijst per land staat in [`winkellocaties/`](winkellocaties/). Prijzen staan nooit
+in dit antwoord.
 
 ## Datasets
 

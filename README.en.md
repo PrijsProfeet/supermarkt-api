@@ -180,6 +180,7 @@ lower plan.
 | How did the regular price move? | `GET /api/v1/shelf-prices/history` (Business) | Every price movement per product, since we started tracking that chain (the first since September 2026). |
 | Which private label is the same as another chain's? | `GET /api/v1/private-label-equivalents` (Business) | Where no barcode links them: same product and same pack size. |
 | What does this recipe cost at each chain? | `POST /api/v1/match/ingredients` (beta; Pro and Business) | See [Recipe lines to shelf products](#recipe-lines-to-shelf-products). Always read the total per chain next to `lines_found` and `lines_total`. |
+| Which supermarkets and drugstores are nearby? | `POST /api/v1/stores/search` (free, no key) | From OpenStreetMap, under the ODbL and not under our terms. See [Stores nearby](#stores-nearby-openstreetmap). |
 | How much of my limit have I used? | `GET /api/v1/partner/usage` (any key) | Also per day, and visible in your [API account](https://www.prijsprofeet.nl/api-account/?lang=en). |
 | Which fields are only on product detail? | `GET /api/v1/products/{id}` (all plans) | `retailer_category`, `nutriscore` and `discount_percentage` are not in the search results. Since 2026-11-18 `nutriscore` is on `/shelf-prices` too. |
 
@@ -315,6 +316,31 @@ plan. When a limit is used up, the answer says so and what you can do.
 **Attribution.** Every answer carries a source line with a link; keep it when you show
 the answer to a user. The [API terms](https://www.prijsprofeet.nl/en/api-terms) apply
 here too.
+
+## Stores nearby (OpenStreetMap)
+
+`POST /api/v1/stores/search` returns the supermarkets and drugstores around a postcode,
+nearest first, with their OpenStreetMap id and address. Free and keyless, on every
+storefront (`www.prijsprofeet.nl`, `.be`, `.de`, `.fr`).
+
+```bash
+curl -s -X POST https://www.prijsprofeet.nl/api/v1/stores/search \
+  -H 'Content-Type: application/json' \
+  -d '{"postcode": "1012", "radius_km": 2, "type": "supermarket"}'
+```
+
+- `postcode`: digits only. Or send `lat` and `lon`: they become the nearest postcode
+  centre at once and are never stored, so distances are always measured from that centre.
+- `radius_km` 0.5 to 25 (default 5), `type` `supermarket`, `drugstore` or `all`. At most
+  200 stores per answer (`truncated`).
+- `compared` says whether we compare that chain's prices; then `retailer` holds the key
+  for `retailer=`.
+
+**Licence.** The store list comes from OpenStreetMap and is a database under the
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), not under our API terms. You
+may store and share it, crediting "© OpenStreetMap contributors" and keeping what you
+derive from it under the same licence. The full list per country is in
+[`winkellocaties/`](winkellocaties/). Prices are never part of this answer.
 
 ## Datasets
 

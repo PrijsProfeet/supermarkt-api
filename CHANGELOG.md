@@ -22,6 +22,22 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-23 (5) · Uitbreiding
+
+**Nieuw: `POST /api/v1/stores/search`, supermarkten en drogisterijen in de buurt.**
+
+- Stuur een postcode, of `lat` en `lon` (die worden meteen het dichtstbijzijnde
+  postcodemiddelpunt en worden nergens bewaard), met een straal tot 25 km en
+  `type` `supermarket`, `drugstore` of `all`.
+- Je krijgt de winkels dichtstbijzijnde eerst, met OpenStreetMap-id, adres, `compared`
+  (vergelijken we de prijzen van die keten) en `retailer`.
+- Gratis en zonder key, op elke winkel.
+- De winkellocaties komen uit OpenStreetMap en vallen onder de ODbL, niet onder artikel 6
+  en 7 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden) (versie 1.21,
+  artikel 8). De volledige lijst per land staat in [`winkellocaties/`](winkellocaties/).
+
+Nieuw endpoint, geen actie nodig.
+
 ## 2026-12-23 (4) · Uitbreiding
 
 **`/shelf-prices?q=` vindt een zoekterm van meer woorden in elke volgorde.**

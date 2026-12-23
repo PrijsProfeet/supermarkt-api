@@ -12,7 +12,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > This translation is for information only. If the translation and the Dutch text differ, the Dutch text prevails. Read the [governing Dutch text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.20, 23 December 2026
+Version 1.21, 23 December 2026
 
 > **Summary.** You may use our data to build your own product. You may not use it to build a copy of our database, you may not resell the raw data, and after a trial period or subscription ends you delete the data you stored. Price data is indicative; check with the retailer.
 
@@ -112,6 +112,8 @@ If your plan, your trial period or this contract ends, you **delete the data obt
 ## 8. Intellectual property
 
 Product names, descriptions and images are the property of the supermarkets and rights holders concerned; we claim no ownership of them. Our rights, including the database right, do apply to the **collection** (the normalised, enriched and historical dataset that we compile and maintain). These terms give you a right of use, not ownership.
+
+**Store locations from OpenStreetMap.** The stores and their addresses from `/api/v1/stores/search` come from OpenStreetMap and fall under the Open Database License (ODbL 1.0), not under our rights in the collection. Articles 6 and 7 do not apply to that data: you may store, share and pass it on under the terms of the ODbL, with the credit “© OpenStreetMap contributors”. The full list per country is available as a file in our public repository [PrijsProfeet/supermarkt-api](https://github.com/PrijsProfeet/supermarkt-api). Prices and promotions are not part of that answer and remain under these terms.
 
 ## 9. Origin and reliability of the data
 

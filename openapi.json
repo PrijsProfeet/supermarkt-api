@@ -4925,6 +4925,103 @@
         ]
       }
     },
+    "/api/v1/stores/search": {
+      "post": {
+        "tags": [
+          "stores"
+        ],
+        "summary": "Supermarkets and drugstores near a postcode",
+        "description": "The stores within a radius of a postcode, nearest first, each with its OpenStreetMap id and address. Covers the chains we compare (`compared: true`, with the `retailer` key) and the large chains and drugstores we do not.\n\n**Access.** Free and keyless; a key is not needed and changes nothing but the rate limit.\n\n**Licence.** The store list comes from OpenStreetMap and is a database under the ODbL 1.0, not under our API terms: you may store and share it, provided you credit \"© OpenStreetMap contributors\" and keep what you derive from it under the ODbL. The whole list per country is in `dataset_url`. Prices are never part of this answer.\n\n**Privacy.** Send the postcode or the location in the body (a POST, so it stays out of our access log). `lat`/`lon` become the nearest postcode centre on arrival and are not stored or logged.\n\n**Errors.** 404 when the postcode or location is unknown on this storefront; an empty `stores` list means nothing lies within the radius. 422 for letters in a postcode or neither postcode nor location.",
+        "operationId": "search_stores",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoreSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoreSearchResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown postcode or location on this storefront."
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Kan zonder key voorkomen: de antiscrapebescherming weigert op de meeste routes een User-Agent met `bot`, `crawler`, `spider` of `slurp`, en `www.prijsprofeet.de` weigert een route of keten die die winkel niet levert.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Te veel verzoeken. Wacht het aantal seconden uit `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconden tot een nieuwe poging zin heeft.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Tijdelijke storing bij ons. Probeer het opnieuw na `Retry-After`, als die er staat.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconden tot een nieuwe poging zin heeft.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/reports": {
       "post": {
         "tags": [
@@ -10118,6 +10215,311 @@
           "months"
         ],
         "title": "SlaSummary"
+      },
+      "StoreOut": {
+        "properties": {
+          "osm_id": {
+            "type": "string",
+            "title": "Osm Id",
+            "description": "The OpenStreetMap object, as `node/123`, `way/123` or `relation/123`. Stable across refreshes; use it to deduplicate, or to fix the store on openstreetmap.org.",
+            "examples": [
+              "node/2475830110"
+            ]
+          },
+          "retailer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retailer",
+            "description": "The key `retailer=` expects on the other endpoints, when we compare this chain's prices on this storefront; otherwise null.",
+            "examples": [
+              "albert_heijn"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The chain, as a visitor knows it.",
+            "examples": [
+              "Albert Heijn"
+            ]
+          },
+          "store_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Name",
+            "description": "The store's own name in OSM, often with its street or town."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "supermarket",
+              "drugstore"
+            ],
+            "title": "Type"
+          },
+          "compared": {
+            "type": "boolean",
+            "title": "Compared",
+            "description": "Whether we compare this chain's prices. Drugstores and large chains we do not compare are listed so the answer covers the neighbourhood, not only our chains."
+          },
+          "coverage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "incomplete"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coverage",
+            "description": "`incomplete` for a chain whose OSM coverage we measured as incomplete: a missing store there is not a claim that it is not there."
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "distance_km": {
+            "type": "number",
+            "title": "Distance Km",
+            "description": "Distance from the postcode centre, not from an address."
+          },
+          "street": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Street"
+          },
+          "housenumber": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Housenumber"
+          },
+          "postcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Postcode",
+            "description": "As written in OSM."
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          }
+        },
+        "type": "object",
+        "required": [
+          "osm_id",
+          "name",
+          "type",
+          "compared",
+          "lat",
+          "lon",
+          "distance_km"
+        ],
+        "title": "StoreOut"
+      },
+      "StoreSearchRequest": {
+        "properties": {
+          "postcode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 8
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Postcode",
+            "description": "The digits of a postcode: four in the Netherlands and Belgium, five in Germany and France. A Dutch postcode's letters are refused (422): four digits are not personal data, six characters come close.",
+            "examples": [
+              "1012"
+            ]
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat",
+            "description": "Latitude instead of a postcode, together with `lon`. It is replaced on arrival by the nearest postcode centre of this storefront and is never stored or logged."
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lon",
+            "description": "Longitude, together with `lat`."
+          },
+          "radius_km": {
+            "type": "number",
+            "maximum": 25.0,
+            "minimum": 0.5,
+            "title": "Radius Km",
+            "description": "Search radius in km from the postcode centre.",
+            "default": 5.0
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "supermarket",
+              "drugstore",
+              "all"
+            ],
+            "title": "Type",
+            "description": "`supermarket` (OSM `shop=supermarket` or `convenience`), `drugstore` (`shop=chemist`) or `all`.",
+            "default": "supermarket"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "StoreSearchRequest"
+      },
+      "StoreSearchResponse": {
+        "properties": {
+          "postcode": {
+            "type": "string",
+            "title": "Postcode",
+            "description": "The postcode whose centre the distances are measured from; with `lat`/`lon` the nearest one."
+          },
+          "distance_from": {
+            "type": "string",
+            "const": "postcode_centre",
+            "title": "Distance From",
+            "default": "postcode_centre"
+          },
+          "radius_km": {
+            "type": "number",
+            "title": "Radius Km"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "supermarket",
+              "drugstore",
+              "all"
+            ],
+            "title": "Type"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "Stores within the radius, before the cap."
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "description": "True when more than 200 stores matched; the nearest 200 are returned. Narrow the radius, or use the dataset."
+          },
+          "extract_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extract Date",
+            "description": "The day the OpenStreetMap extract was read."
+          },
+          "stores": {
+            "items": {
+              "$ref": "#/components/schemas/StoreOut"
+            },
+            "type": "array",
+            "title": "Stores"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "default": "© OpenStreetMap-bijdragers"
+          },
+          "license": {
+            "type": "string",
+            "title": "License",
+            "default": "ODbL-1.0"
+          },
+          "license_url": {
+            "type": "string",
+            "title": "License Url",
+            "default": "https://opendatacommons.org/licenses/odbl/1-0/"
+          },
+          "attribution_url": {
+            "type": "string",
+            "title": "Attribution Url",
+            "default": "https://www.openstreetmap.org/copyright"
+          },
+          "dataset_url": {
+            "type": "string",
+            "title": "Dataset Url",
+            "description": "The whole list for this country, as one file under the ODbL."
+          }
+        },
+        "type": "object",
+        "required": [
+          "postcode",
+          "radius_km",
+          "type",
+          "total",
+          "truncated",
+          "stores",
+          "dataset_url"
+        ],
+        "title": "StoreSearchResponse"
       },
       "TopDealsResponse": {
         "properties": {
