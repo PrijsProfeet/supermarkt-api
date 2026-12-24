@@ -22,6 +22,24 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-24 (2) · Uitbreiding
+
+**`/shelf-prices`: filter op categorie, met nieuw veld `unified_category`.**
+
+- `category=zuivel-eieren` geeft de gewone prijzen van één categorie, bij één keten
+  (`retailer=`) of bij alle ketens tegelijk. Het zijn dezelfde categorieën als bij de
+  aanbiedingen; `GET /api/v1/categories` geeft de lijst.
+- `unified_category` staat op elke rij. `overig` betekent dat we het product niet konden
+  plaatsen; dat geldt voor ongeveer 3% van de rijen.
+- Alleen op `www.prijsprofeet.nl`, want alleen daar hebben we de indeling gemeten: 97 van 100
+  willekeurige producten stonden goed. Elders is het veld `null` en geeft het filter een 422.
+- Een onbekende categorie geeft ook een 422, geen lege lijst.
+- Het veld vult zich in de nachtrun van 25 december; tot dan geeft het filter niets terug.
+- `updated_at` beweegt niet door dat eerste vullen. Haal je eigen kopie dus één keer opnieuw op
+  als je het veld wilt bewaren. Verandert een categorie later, dan beweegt `updated_at` wel.
+
+Additief, geen actie nodig.
+
 ## 2026-12-24 · Uitbreiding
 
 **De twee suikerkenmerken in `dietary_tags` komen nu ook via de barcode.**
