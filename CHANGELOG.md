@@ -22,6 +22,21 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-24 · Uitbreiding
+
+**De twee suikerkenmerken in `dietary_tags` komen nu ook via de barcode.**
+
+- Schrijft de ene keten "suikervrij" in de naam en een andere keten niet, dan krijgen
+  beide rijen het kenmerk als ze dezelfde barcode dragen. Het gaat om ongeveer 800 rijen
+  op `.nl` en `.be`.
+- Dit geldt alleen voor `zonder-toegevoegde-suiker` en `minder-suiker`, op `/products`,
+  `/search` en `/shelf-prices`. Spreken de ketens elkaar tegen, dan blijft het kenmerk weg.
+- Ook afgekorte namen ("znd toeg. suiker"), cola light en Pepsi Max krijgen het kenmerk nu.
+- De rijen vullen zich met de eerstvolgende nachtrun. `updated_at` op `/shelf-prices`
+  verschuift dan eenmalig op die rijen.
+
+Geen actie nodig.
+
 ## 2026-12-23 (6) · Alleen documentatie
 
 **`/shelf-prices`: de beschrijving in de spec klopt weer met wat de API geeft.**

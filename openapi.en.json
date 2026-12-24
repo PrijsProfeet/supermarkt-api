@@ -8150,7 +8150,7 @@
             },
             "type": "array",
             "title": "Dietary Tags",
-            "description": "bio | glutenvrij | lactosevrij | vegan | vegetarisch | zonder-toegevoegde-suiker | minder-suiker. Derived from product names and brand rules — indicative, not allergen information. The two sugar tags repeat what the chain writes in the name: no added sugar does not mean sugar free (fruit contains sugar of its own)."
+            "description": "bio | glutenvrij | lactosevrij | vegan | vegetarisch | zonder-toegevoegde-suiker | minder-suiker. Derived from product names and brand rules — indicative, not allergen information. The two sugar tags repeat what the chain writes in the name: no added sugar does not mean sugar free (fruit contains sugar of its own). A row can also get one from the same barcode at another chain that does write it."
           },
           "private_label": {
             "anyOf": [
@@ -9862,7 +9862,7 @@
             },
             "type": "array",
             "title": "Dietary Tags",
-            "description": "Dietary labels (`bio`, `glutenvrij`, `lactosevrij`, `vegan`, `vegetarisch`, `zonder-toegevoegde-suiker`, `minder-suiker`), explicit labels only: what the chain itself states (Albert Heijn publishes them as icons and properties) plus the same words in the product name and brand that the promotion rows use. Never inferred from the category. An empty list means no label was found, not that the product lacks the property. `zonder-toegevoegde-suiker` does not mean sugar free: fruit contains sugar of its own."
+            "description": "Dietary labels (`bio`, `glutenvrij`, `lactosevrij`, `vegan`, `vegetarisch`, `zonder-toegevoegde-suiker`, `minder-suiker`), explicit labels only: what the chain itself states (Albert Heijn publishes them as icons and properties) plus the same words in the product name and brand that the promotion rows use. Never inferred from the category. An empty list means no label was found, not that the product lacks the property. `zonder-toegevoegde-suiker` does not mean sugar free: fruit contains sugar of its own. Only the two sugar tags can also come from the same barcode at another chain that writes them in the name."
           },
           "product_url": {
             "anyOf": [
