@@ -22,6 +22,24 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-25 · Uitbreiding
+
+**Nieuw: `GET /api/v1/recalls`, officiële terugroepacties. En `/search` krijgt `recall_url`.**
+
+- `/recalls` geeft de veiligheidswaarschuwingen van de laatste 90 dagen, elk uur
+  bijgewerkt: op `www.prijsprofeet.nl` die van de NVWA, op `www.prijsprofeet.fr` die van
+  RappelConso. Gratis en zonder key, buiten de SLA.
+- Per melding de titel, reden, barcodes, partij en houdbaarheidsdatum waar we die konden
+  lezen, en de link naar de officiële melding. Filter op `ean` of `food`.
+- `www.prijsprofeet.be` en `www.prijsprofeet.de` geven een 404 en geen lege lijst, want daar
+  hebben we nog geen bron die we mogen gebruiken.
+- De Nederlandse lijst begint op 25 november 2026.
+- `recall_url` op `/search` is de link naar de melding als die precies de barcode van dat
+  product noemt, op dit moment alleen op `www.prijsprofeet.nl`. `null` betekent niet dat een
+  product veilig is: niet elke keten publiceert barcodes.
+
+Zie [Terugroepacties](README.md#terugroepacties). Additief, geen actie nodig.
+
 ## 2026-12-24 (2) · Uitbreiding
 
 **`/shelf-prices`: filter op categorie, met nieuw veld `unified_category`.**

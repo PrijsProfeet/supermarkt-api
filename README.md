@@ -182,6 +182,7 @@ lager plan.
 | Welk huismerk is hetzelfde als dat van een andere keten? | `GET /api/v1/private-label-equivalents` (Business) | Waar geen barcode ze koppelt: zelfde product én zelfde verpakking. |
 | Wat kost dit recept bij elke keten? | `POST /api/v1/match/ingredients` (bèta; Pro en Business) | Zie [Receptregels naar schapproducten](#receptregels-naar-schapproducten). Lees het totaal per keten altijd naast `lines_found` en `lines_total`. |
 | Welke supermarkten en drogisterijen liggen er in de buurt? | `POST /api/v1/stores/search` (gratis, zonder key) | Uit OpenStreetMap, onder de ODbL en niet onder onze voorwaarden. Zie [Winkels in de buurt](#winkels-in-de-buurt-openstreetmap). |
+| Is dit product teruggeroepen? | `GET /api/v1/recalls` (gratis, zonder key) | Nederland en Frankrijk. Geen melding betekent niet dat een product veilig is. Zie [Terugroepacties](#terugroepacties). |
 | Hoeveel van mijn limiet heb ik gebruikt? | `GET /api/v1/partner/usage` (elke key) | Ook per dag, en te zien in je [API-account](https://www.prijsprofeet.nl/api-account/). |
 | Welke velden staan alleen op productdetail? | `GET /api/v1/products/{id}` (alle plannen) | `retailer_category`, `nutriscore` en `discount_percentage` staan niet in de zoekresultaten. `nutriscore` staat sinds 2026-11-18 ook op `/shelf-prices`. |
 
@@ -346,6 +347,34 @@ API-voorwaarden. Je mag hem bewaren en delen, met de vermelding
 "© OpenStreetMap-bijdragers" en onder dezelfde licentie voor wat je ervan afleidt. De
 volledige lijst per land staat in [`winkellocaties/`](winkellocaties/). Prijzen staan nooit
 in dit antwoord.
+
+## Terugroepacties
+
+`GET /api/v1/recalls` geeft de officiële veiligheidswaarschuwingen van de laatste 90
+dagen, elk uur bijgewerkt. Gratis en zonder key, buiten de SLA. De host bepaalt het land:
+`www.prijsprofeet.nl` geeft de meldingen van de NVWA, `www.prijsprofeet.fr` die van
+RappelConso.
+
+```bash
+curl -s 'https://www.prijsprofeet.nl/api/v1/recalls?food=true'
+```
+
+- `ean` geeft alleen meldingen met precies die barcode, `food` alleen voedsel (`true`) of
+  alleen andere producten (`false`).
+- **Koppel alleen op de exacte barcode en toon `affected` erbij**: een terugroepactie geldt
+  meestal voor een paar partijen, niet voor elke verpakking. `eans_complete: false` betekent
+  dat de melding geen barcode noemt, of een die we niet konden gebruiken.
+- **Geen melding betekent niet dat een product veilig is.** De officiële melding achter
+  `url` is leidend.
+- Vervang je kopie in plaats van aan te vullen: een melding die uit de lijst verdwijnt is
+  ingetrokken of ouder dan 90 dagen.
+- België en Duitsland geven een 404, want daar hebben we nog geen bron die we mogen
+  gebruiken. Konden we een bron een dag niet lezen, dan krijg je een 503. Een lege lijst
+  betekent dus altijd dat er geen melding past.
+- De Nederlandse lijst begint op 25 november 2026.
+
+**Licentie.** De meldingen zijn van de overheid en vallen onder de licentie in `source`.
+Noem de bron en `read_at`, en wek niet de indruk dat de overheid je product aanbeveelt.
 
 ## Datasets
 

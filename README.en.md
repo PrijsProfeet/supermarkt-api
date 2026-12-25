@@ -182,6 +182,7 @@ lower plan.
 | Which private label is the same as another chain's? | `GET /api/v1/private-label-equivalents` (Business) | Where no barcode links them: same product and same pack size. |
 | What does this recipe cost at each chain? | `POST /api/v1/match/ingredients` (beta; Pro and Business) | See [Recipe lines to shelf products](#recipe-lines-to-shelf-products). Always read the total per chain next to `lines_found` and `lines_total`. |
 | Which supermarkets and drugstores are nearby? | `POST /api/v1/stores/search` (free, no key) | From OpenStreetMap, under the ODbL and not under our terms. See [Stores nearby](#stores-nearby-openstreetmap). |
+| Has this product been recalled? | `GET /api/v1/recalls` (free, no key) | The Netherlands and France. No notice does not mean a product is safe. See [Product recalls](#product-recalls). |
 | How much of my limit have I used? | `GET /api/v1/partner/usage` (any key) | Also per day, and visible in your [API account](https://www.prijsprofeet.nl/api-account/?lang=en). |
 | Which fields are only on product detail? | `GET /api/v1/products/{id}` (all plans) | `retailer_category`, `nutriscore` and `discount_percentage` are not in the search results. Since 2026-11-18 `nutriscore` is on `/shelf-prices` too. |
 
@@ -342,6 +343,34 @@ curl -s -X POST https://www.prijsprofeet.nl/api/v1/stores/search \
 may store and share it, crediting "© OpenStreetMap contributors" and keeping what you
 derive from it under the same licence. The full list per country is in
 [`winkellocaties/`](winkellocaties/). Prices are never part of this answer.
+
+## Product recalls
+
+`GET /api/v1/recalls` returns the official safety warnings of the last 90 days, updated
+hourly. Free and keyless, outside the SLA. The host decides the country:
+`www.prijsprofeet.nl` gives the notices of the NVWA, `www.prijsprofeet.fr` those of
+RappelConso.
+
+```bash
+curl -s 'https://www.prijsprofeet.nl/api/v1/recalls?food=true'
+```
+
+- `ean` returns only notices with exactly that barcode, `food` only food (`true`) or only
+  other products (`false`).
+- **Match on the exact barcode only, and show `affected` with it**: a recall usually
+  concerns a few batches, not every pack. `eans_complete: false` means the notice names no
+  barcode, or one we could not use.
+- **No notice does not mean a product is safe.** The official notice behind `url` is
+  leading.
+- Replace your copy instead of adding to it: a notice that disappears from the list was
+  withdrawn or is older than 90 days.
+- Belgium and Germany return a 404, because we have no source we may use there yet. If we
+  could not read a source for a day, you get a 503. An empty list therefore always means
+  that no notice matches.
+- The Dutch list starts on 25 November 2026.
+
+**Licence.** The notices belong to the authorities and fall under the licence in `source`.
+Name the source and `read_at`, and do not suggest that the authority endorses your product.
 
 ## Datasets
 
