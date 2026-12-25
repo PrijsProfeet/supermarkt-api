@@ -6015,6 +6015,18 @@
             ],
             "title": "Unified Category",
             "description": "Only on /deals/brand"
+          },
+          "recall_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recall Url",
+            "description": "The official safety warning that names this exact barcode, or null when we know of none (Dutch chains only). Null does not mean the product is safe: not every chain publishes barcodes. A warning often concerns some batches only."
           }
         },
         "type": "object",

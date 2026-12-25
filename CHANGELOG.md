@@ -24,7 +24,8 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-25 · Uitbreiding
 
-**Nieuw: `GET /api/v1/recalls`, officiële terugroepacties. En `/search` krijgt `recall_url`.**
+**Nieuw: `GET /api/v1/recalls`, officiële terugroepacties. En `/search` en `/deals` krijgen
+`recall_url`.**
 
 - `/recalls` geeft de veiligheidswaarschuwingen van de laatste 90 dagen, elk uur
   bijgewerkt: op `www.prijsprofeet.nl` die van de NVWA, op `www.prijsprofeet.fr` die van
@@ -34,8 +35,8 @@ per e-mail aan betalende afnemers én hier.
 - `www.prijsprofeet.be` en `www.prijsprofeet.de` geven een 404 en geen lege lijst, want daar
   hebben we nog geen bron die we mogen gebruiken.
 - De Nederlandse lijst begint op 25 november 2026.
-- `recall_url` op `/search` is de link naar de melding als die precies de barcode van dat
-  product noemt, op dit moment alleen op `www.prijsprofeet.nl`. `null` betekent niet dat een
+- `recall_url` op `/search` en de `/deals`-routes is de link naar de melding als die precies
+  de barcode van dat product noemt, op dit moment alleen op `www.prijsprofeet.nl`. `null` betekent niet dat een
   product veilig is: niet elke keten publiceert barcodes.
 
 Zie [Terugroepacties](README.md#terugroepacties). Additief, geen actie nodig.
