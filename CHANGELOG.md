@@ -39,6 +39,11 @@ per e-mail aan betalende afnemers én hier.
   de barcode van dat product noemt, op dit moment alleen op `www.prijsprofeet.nl`. `null` betekent niet dat een
   product veilig is: niet elke keten publiceert barcodes.
 
+**API-voorwaarden versie 1.22.** Artikel 6 en 7 van de
+[API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden) gelden niet voor de meldingen uit
+`/recalls`: je mag ze bewaren en doorleveren onder de licentie van de bron (artikel 8). De
+voorwaarden noemen nu ook `prijsprofeet.fr`, dat buiten de 99,5% valt (artikel 10).
+
 Zie [Terugroepacties](README.md#terugroepacties). Additief, geen actie nodig.
 
 ## 2026-12-24 (2) · Uitbreiding

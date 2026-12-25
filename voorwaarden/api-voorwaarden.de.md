@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Diese Übersetzung dient nur der Information. Weichen Übersetzung und niederländischer Text voneinander ab, gilt der niederländische Text. Lesen Sie den [maßgeblichen niederländischen Text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.21, 23. Dezember 2026
+Version 1.22, 25. Dezember 2026
 
 > **Zusammenfassung.** Sie dürfen unsere Daten nutzen, um Ihr eigenes Produkt zu bauen. Sie dürfen damit keine Kopie unserer Datenbank aufbauen und die Rohdaten nicht weiterverkaufen, und nach Ende einer Testphase oder eines Abonnements löschen Sie die gespeicherten Daten. Preisdaten sind indikativ; prüfen Sie beim Händler nach.
 
@@ -25,7 +25,7 @@ Wir dürfen diesen Vertrag mit allen Rechten und Pflichten auf eine juristische 
 
 ## 2. Anwendungsbereich dieser Bedingungen
 
-Diese Bedingungen gelten für **jeden** Zugriff auf die API unter `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*` und `prijsprofeet.de/api/v1/*`, mit oder ohne API-Key, kostenpflichtig oder kostenlos. Sie gelten nicht für die gewöhnliche Nutzung der Website; dafür gilt unser [Haftungsausschluss](https://www.prijsprofeet.nl/disclaimer). Weichen diese Bedingungen vom Haftungsausschluss ab, gehen diese Bedingungen vor, soweit es um die API geht.
+Diese Bedingungen gelten für **jeden** Zugriff auf die API unter `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*`, `prijsprofeet.de/api/v1/*` und `prijsprofeet.fr/api/v1/*`, mit oder ohne API-Key, kostenpflichtig oder kostenlos. Sie gelten nicht für die gewöhnliche Nutzung der Website; dafür gilt unser [Haftungsausschluss](https://www.prijsprofeet.nl/disclaimer). Weichen diese Bedingungen vom Haftungsausschluss ab, gehen diese Bedingungen vor, soweit es um die API geht.
 
 Das gilt auch für den MCP-Connector unter `/api/v1/mcp`, mit dem Assistenten und Agenten unsere Daten als Antworttext abfragen. Der Connector funktioniert ohne Key. Senden Sie dennoch einen API-Key mit, gehört die Nutzung zu diesem Key und es gilt ein eigenes Tageslimit.
 
@@ -94,7 +94,7 @@ Was Sie aus normaler Nutzung aufbewahrt haben, dürfen Sie behalten und anzeigen
 
 **Der Connector.** Antworten des Connectors sind dafür gedacht, einem Nutzer angezeigt zu werden. Für das Abfragen und Verwenden gelten dieselben Regeln wie oben: Sie bauen damit nicht systematisch den Datensatz nach und bieten die Antworten nicht als eigenen Datenfeed oder eigene API an. Da der Connector keinen Key hat, gilt die Quellenangabe aus diesem Artikel für jede Nutzung: Nennen Sie PrijsProfeet als Quelle, mit einem Link zur Seite des genannten Produkts oder der genannten Marke. Der Connector hat ein Tageslimit für Aufrufer außerhalb der Plattformen Claude und ChatGPT; brauchen Sie mehr, nutzen Sie die API mit einem Key. Wir dürfen die Nutzung pro Aufrufer begrenzen, und die Höhe der Limits steht nicht in diesen Bedingungen.
 
-**Quellenangabe, nur für Kostenlos und Test.** Nutzen Sie die API ohne Key oder während einer Testphase und sehen Ihre Nutzer die Daten, geben Sie **PrijsProfeet** sichtbar als Quelle an, mit einem Link auf `prijsprofeet.nl`, auf `prijsprofeet.be`, wenn Sie die belgischen Daten nutzen, oder auf `prijsprofeet.de`, wenn Sie die deutschen Daten nutzen, auf jedem Bildschirm und jeder Seite, auf der diese Daten erscheinen. Wer nichts bezahlt, zahlt mit der Quellenangabe.
+**Quellenangabe, nur für Kostenlos und Test.** Nutzen Sie die API ohne Key oder während einer Testphase und sehen Ihre Nutzer die Daten, geben Sie **PrijsProfeet** sichtbar als Quelle an, mit einem Link auf `prijsprofeet.nl`, auf `prijsprofeet.be`, wenn Sie die belgischen Daten nutzen, auf `prijsprofeet.de`, wenn Sie die deutschen Daten nutzen, oder auf `prijsprofeet.fr`, wenn Sie die französischen Daten nutzen, auf jedem Bildschirm und jeder Seite, auf der diese Daten erscheinen. Wer nichts bezahlt, zahlt mit der Quellenangabe.
 
 **Pro und Business sind davon befreit**: Sie dürfen die Daten ohne Quellenangabe in Ihr eigenes Produkt einbauen.
 
@@ -115,6 +115,8 @@ Endet Ihr Tarif, Ihre Testphase oder dieser Vertrag, **löschen Sie die über di
 Produktnamen, -beschreibungen und -bilder sind Eigentum der jeweiligen Supermärkte und Rechteinhaber; wir beanspruchen daran kein Eigentum. An der **Sammlung** (dem normalisierten, angereicherten und historischen Datensatz, den wir zusammenstellen und pflegen) bestehen dagegen unsere Rechte, darunter das Datenbankrecht. Diese Bedingungen geben Ihnen ein Nutzungsrecht, kein Eigentum.
 
 **Filialstandorte aus OpenStreetMap.** Die Filialen und ihre Adressen aus `/api/v1/stores/search` stammen aus OpenStreetMap und unterliegen der Open Database License (ODbL 1.0), nicht unseren Rechten an der Sammlung. Für diese Daten gelten die Artikel 6 und 7 nicht: Sie dürfen sie unter den Bedingungen der ODbL speichern, teilen und weitergeben, mit dem Hinweis „© OpenStreetMap-Mitwirkende“. Die vollständige Liste je Land steht als Datei in unserem öffentlichen Repository [PrijsProfeet/supermarkt-api](https://github.com/PrijsProfeet/supermarkt-api). Preise und Angebote sind nicht Teil dieser Antwort und bleiben diesen Bedingungen unterworfen.
+
+**Amtliche Produktrückrufe.** Die Meldungen aus `/api/v1/recalls` stammen von amtlichen Stellen und unterliegen der Lizenz, die in der Antwort bei der Quelle steht (derzeit CC0 für die NVWA und die Licence Ouverte 2.0 für RappelConso), nicht unseren Rechten an der Sammlung. Für diese Meldungen gelten die Artikel 6 und 7 nicht: Sie dürfen sie unter den Bedingungen dieser Lizenz speichern, teilen und weitergeben. Die Liste ist keine vollständige Sicherheitsprüfung: Dass ein Produkt nicht darin steht, bedeutet nicht, dass es sicher ist, und maßgeblich ist die amtliche Meldung. Der Endpunkt fällt nicht unter das Verfügbarkeitsziel aus Artikel 10. Preise und Angebote sind nicht Teil dieser Antwort und bleiben diesen Bedingungen unterworfen.
 
 ## 9. Herkunft und Zuverlässigkeit der Daten
 
@@ -139,7 +141,7 @@ Bauen Sie darauf einen Dienst für Endnutzer, nehmen Sie selbst einen passenden 
 
 Für Kostenlos, Test und Pro geben wir **keine Verfügbarkeitsgarantie**. Wir geben unser Bestes, aber Wartung, Störungen und Ausfälle können vorkommen.
 
-Für **Business** streben wir eine **Verfügbarkeit von 99,5 % pro Kalendermonat** auf jedem Host an, den Sie nutzen (`prijsprofeet.nl`, `prijsprofeet.be`), gemessen mit unserem eigenen Monitoring. Jeder Host wird separat gemessen; nutzen Sie zwei, gilt das Ziel für jeden von beiden und nicht für einen Durchschnitt. `prijsprofeet.de` fällt noch nicht unter dieses Ziel. Erreichen wir das Ziel auf einem von Ihnen genutzten Host nicht, erhalten Sie auf Anfrage eine Gutschrift im Verhältnis zum Monatspreis. Diese Gutschrift ist Ihr **einziges** Mittel, wenn das Ziel nicht erreicht wird. **Releases und Wartung zählen mit**: Fällt die API bei einem Update oder einer Wartung aus, ist das eine Störung wie jede andere. Nur Folgendes fällt aus der Messung: **höhere Gewalt**, Angriffe auf die Infrastruktur, Störungen bei unserem Hosting- oder CDN-Anbieter sowie Störungen oder Änderungen bei den Supermärkten, von denen wir die Daten beziehen.
+Für **Business** streben wir eine **Verfügbarkeit von 99,5 % pro Kalendermonat** auf jedem Host an, den Sie nutzen (`prijsprofeet.nl`, `prijsprofeet.be`), gemessen mit unserem eigenen Monitoring. Jeder Host wird separat gemessen; nutzen Sie zwei, gilt das Ziel für jeden von beiden und nicht für einen Durchschnitt. `prijsprofeet.de` und `prijsprofeet.fr` fallen noch nicht unter dieses Ziel. Erreichen wir das Ziel auf einem von Ihnen genutzten Host nicht, erhalten Sie auf Anfrage eine Gutschrift im Verhältnis zum Monatspreis. Diese Gutschrift ist Ihr **einziges** Mittel, wenn das Ziel nicht erreicht wird. **Releases und Wartung zählen mit**: Fällt die API bei einem Update oder einer Wartung aus, ist das eine Störung wie jede andere. Nur Folgendes fällt aus der Messung: **höhere Gewalt**, Angriffe auf die Infrastruktur, Störungen bei unserem Hosting- oder CDN-Anbieter sowie Störungen oder Änderungen bei den Supermärkten, von denen wir die Daten beziehen.
 
 **Support** läuft über [info@prijsprofeet.nl](mailto:info@prijsprofeet.nl). Wir sind an **Werktagen von 09:00 bis 17:00 Uhr** (Europe/Amsterdam) erreichbar und antworten auf eine Störungsmeldung, die in diesem Zeitfenster eingeht, **innerhalb eines Werktags**. Business-Kunden haben dabei Vorrang. Das ist der einzige Supportkanal; eine Meldung über einen anderen Kanal setzt die Frist nicht in Gang.
 

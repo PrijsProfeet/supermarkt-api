@@ -9,7 +9,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 # API-voorwaarden
 
-Versie 1.21, 23 december 2026
+Versie 1.22, 25 december 2026
 
 > **Samenvatting.** Je mag onze data gebruiken om je eigen product te bouwen. Je mag er geen kopie van onze database mee opbouwen, de ruwe data niet doorverkopen, en na afloop van een proefperiode of abonnement verwijder je de opgeslagen data. Prijsdata is indicatief; controleer bij de retailer.
 
@@ -21,7 +21,7 @@ We mogen deze overeenkomst, met alle rechten en plichten, overdragen aan een rec
 
 ## 2. Waarop deze voorwaarden van toepassing zijn
 
-Deze voorwaarden gelden voor **alle** toegang tot de API op `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*` en `prijsprofeet.de/api/v1/*`, met of zonder API-key, betaald of gratis. Ze gelden niet voor het gewone gebruik van de website; daarvoor geldt onze [disclaimer](https://www.prijsprofeet.nl/disclaimer). Waar deze voorwaarden afwijken van de disclaimer, gaan deze voorwaarden voor als het om de API gaat.
+Deze voorwaarden gelden voor **alle** toegang tot de API op `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*`, `prijsprofeet.de/api/v1/*` en `prijsprofeet.fr/api/v1/*`, met of zonder API-key, betaald of gratis. Ze gelden niet voor het gewone gebruik van de website; daarvoor geldt onze [disclaimer](https://www.prijsprofeet.nl/disclaimer). Waar deze voorwaarden afwijken van de disclaimer, gaan deze voorwaarden voor als het om de API gaat.
 
 Dat geldt ook voor de MCP-connector op `/api/v1/mcp`, waarmee assistenten en agenten onze data als antwoordtekst opvragen. De connector werkt zonder key. Stuur je wel een API-key mee, dan hoort het gebruik bij die key en geldt er een eigen daglimiet.
 
@@ -90,7 +90,7 @@ Wat je uit normaal gebruik hebt bewaard mag je houden en tonen zolang je plan lo
 
 **De connector.** Antwoorden van de connector zijn bedoeld om aan een gebruiker te tonen. Voor het opvragen en gebruiken ervan gelden dezelfde regels als hierboven: je bouwt er niet systematisch de dataset mee na en je biedt de antwoorden niet aan als eigen datafeed of API. Omdat de connector geen key heeft, geldt de bronvermelding uit dit artikel voor elk gebruik ervan: vermeld PrijsProfeet als bron, met een link naar de pagina van het genoemde product of merk. De connector kent een daggrens voor aanroepers buiten de platforms Claude en ChatGPT; heb je meer nodig, gebruik dan de API met een key. We mogen het gebruik per aanroeper begrenzen en de hoogte van de grenzen staat niet in deze voorwaarden.
 
-**Bronvermelding, alleen voor Gratis en Proef.** Gebruik je de API zonder key of tijdens een proefperiode, en zien jouw gebruikers de data, dan vermeld je zichtbaar **PrijsProfeet** als bron met een link naar `prijsprofeet.nl`, naar `prijsprofeet.be` als je de Belgische data gebruikt of naar `prijsprofeet.de` als je de Duitse data gebruikt, op elk scherm of elke pagina waar die data staat. Wie niets betaalt, betaalt in bronvermelding.
+**Bronvermelding, alleen voor Gratis en Proef.** Gebruik je de API zonder key of tijdens een proefperiode, en zien jouw gebruikers de data, dan vermeld je zichtbaar **PrijsProfeet** als bron met een link naar `prijsprofeet.nl`, naar `prijsprofeet.be` als je de Belgische data gebruikt, naar `prijsprofeet.de` als je de Duitse data gebruikt of naar `prijsprofeet.fr` als je de Franse data gebruikt, op elk scherm of elke pagina waar die data staat. Wie niets betaalt, betaalt in bronvermelding.
 
 **Pro en Business zijn hiervan vrijgesteld**: je mag de data zonder bronvermelding in je eigen product verwerken.
 
@@ -111,6 +111,8 @@ Eindigt je plan, je proefperiode of dit contract, dan **verwijder je de via de A
 Productnamen, -beschrijvingen en -afbeeldingen zijn eigendom van de betreffende supermarkten en rechthebbenden; wij claimen daar geen eigendom op. Op de **verzameling** (de genormaliseerde, verrijkte en historische dataset die wij samenstellen en onderhouden) rusten wél onze rechten, waaronder het databankenrecht. Deze voorwaarden geven je gebruiksrecht, geen eigendom.
 
 **Winkellocaties uit OpenStreetMap.** De winkels en hun adressen uit `/api/v1/stores/search` komen uit OpenStreetMap en vallen onder de Open Database License (ODbL 1.0), niet onder onze rechten op de verzameling. Voor die gegevens gelden de artikelen 6 en 7 niet: je mag ze bewaren, delen en doorleveren onder de voorwaarden van de ODbL, met de vermelding “© OpenStreetMap-bijdragers”. De volledige lijst per land staat als bestand in onze publieke repository [PrijsProfeet/supermarkt-api](https://github.com/PrijsProfeet/supermarkt-api). Prijzen en aanbiedingen staan niet in dat antwoord en blijven onder deze voorwaarden.
+
+**Officiële terugroepacties.** De meldingen uit `/api/v1/recalls` komen van officiële instanties en vallen onder de licentie die in het antwoord bij de bron staat (nu CC0 voor de NVWA en de Licence Ouverte 2.0 voor RappelConso), niet onder onze rechten op de verzameling. Voor die meldingen gelden de artikelen 6 en 7 niet: je mag ze bewaren, delen en doorleveren onder de voorwaarden van die licentie. De lijst is geen volledige veiligheidscontrole: dat een product er niet in staat, betekent niet dat het veilig is, en de officiële melding is leidend. Het endpoint valt buiten de beschikbaarheidsnorm van artikel 10. Prijzen en aanbiedingen staan niet in dat antwoord en blijven onder deze voorwaarden.
 
 ## 9. Herkomst en betrouwbaarheid van de data
 
@@ -135,7 +137,7 @@ Bouw je hierop een dienst voor eindgebruikers, dan neem je zelf een passend voor
 
 Voor Gratis, Proef en Pro geven we **geen beschikbaarheidsgarantie**. We doen ons best, maar onderhoud, storingen en uitval kunnen voorkomen.
 
-Voor **Business** streven we naar **99,5% beschikbaarheid per kalendermaand** op elke host die je gebruikt (`prijsprofeet.nl`, `prijsprofeet.be`), gemeten met onze eigen monitoring. Elke host wordt apart gemeten; gebruik je er twee, dan geldt de norm voor elk van beide en niet voor een gemiddelde. `prijsprofeet.de` valt nog niet onder deze norm. Halen we de norm op een host die je gebruikt niet, dan krijg je op verzoek een creditering naar rato van de maandprijs. Die creditering is het **enige** middel dat je bij het niet halen van de norm hebt. **Releases en onderhoud tellen gewoon mee**: gaat de API tijdens een update of onderhoud onderuit, dan is dat een storing zoals elke andere. Buiten de meting vallen alleen: **overmacht**, aanvallen op de infrastructuur, storingen bij onze hosting- of CDN-leverancier, en storingen of wijzigingen bij de supermarkten waarvan wij de data betrekken.
+Voor **Business** streven we naar **99,5% beschikbaarheid per kalendermaand** op elke host die je gebruikt (`prijsprofeet.nl`, `prijsprofeet.be`), gemeten met onze eigen monitoring. Elke host wordt apart gemeten; gebruik je er twee, dan geldt de norm voor elk van beide en niet voor een gemiddelde. `prijsprofeet.de` en `prijsprofeet.fr` vallen nog niet onder deze norm. Halen we de norm op een host die je gebruikt niet, dan krijg je op verzoek een creditering naar rato van de maandprijs. Die creditering is het **enige** middel dat je bij het niet halen van de norm hebt. **Releases en onderhoud tellen gewoon mee**: gaat de API tijdens een update of onderhoud onderuit, dan is dat een storing zoals elke andere. Buiten de meting vallen alleen: **overmacht**, aanvallen op de infrastructuur, storingen bij onze hosting- of CDN-leverancier, en storingen of wijzigingen bij de supermarkten waarvan wij de data betrekken.
 
 **Support** loopt via [info@prijsprofeet.nl](mailto:info@prijsprofeet.nl). We zijn bereikbaar op **werkdagen van 09:00 tot 17:00** (Europe/Amsterdam) en reageren op een storingsmelding die binnen dat venster binnenkomt **binnen één werkdag**. Business-afnemers krijgen daarbij voorrang. Dit is het enige supportkanaal; een melding via een ander kanaal start de termijn niet.
 

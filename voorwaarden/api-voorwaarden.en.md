@@ -12,7 +12,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > This translation is for information only. If the translation and the Dutch text differ, the Dutch text prevails. Read the [governing Dutch text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.21, 23 December 2026
+Version 1.22, 25 December 2026
 
 > **Summary.** You may use our data to build your own product. You may not use it to build a copy of our database, you may not resell the raw data, and after a trial period or subscription ends you delete the data you stored. Price data is indicative; check with the retailer.
 
@@ -24,7 +24,7 @@ We may transfer this agreement, with all rights and obligations, to a legal enti
 
 ## 2. What these terms apply to
 
-These terms apply to **all** access to the API at `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*` and `prijsprofeet.de/api/v1/*`, with or without an API key, paid or free. They do not apply to ordinary use of the website; our [disclaimer](https://www.prijsprofeet.nl/disclaimer) applies to that. Where these terms differ from the disclaimer, these terms prevail as far as the API is concerned.
+These terms apply to **all** access to the API at `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*`, `prijsprofeet.de/api/v1/*` and `prijsprofeet.fr/api/v1/*`, with or without an API key, paid or free. They do not apply to ordinary use of the website; our [disclaimer](https://www.prijsprofeet.nl/disclaimer) applies to that. Where these terms differ from the disclaimer, these terms prevail as far as the API is concerned.
 
 This also applies to the MCP connector at `/api/v1/mcp`, with which assistants and agents request our data as answer text. The connector works without a key. If you do send an API key, the usage belongs to that key and its own daily limit applies.
 
@@ -93,7 +93,7 @@ What you kept from normal use you may keep and show for as long as your plan run
 
 **The connector.** Answers from the connector are meant to be shown to a user. The same rules as above apply to requesting and using them: you do not systematically rebuild the dataset with them and you do not offer the answers as your own data feed or API. Because the connector has no key, the attribution in this article applies to every use of it: name PrijsProfeet as the source, with a link to the page of the product or brand mentioned. The connector has a daily limit for callers other than the Claude and ChatGPT platforms; if you need more, use the API with a key. We may limit use per caller, and the level of the limits is not set out in these terms.
 
-**Attribution, for Free and Trial only.** If you use the API without a key or during a trial period, and your users see the data, you visibly credit **PrijsProfeet** as the source with a link to `prijsprofeet.nl`, to `prijsprofeet.be` if you use the Belgian data, or to `prijsprofeet.de` if you use the German data, on every screen or page where that data appears. Those who pay nothing pay in attribution.
+**Attribution, for Free and Trial only.** If you use the API without a key or during a trial period, and your users see the data, you visibly credit **PrijsProfeet** as the source with a link to `prijsprofeet.nl`, to `prijsprofeet.be` if you use the Belgian data, to `prijsprofeet.de` if you use the German data, or to `prijsprofeet.fr` if you use the French data, on every screen or page where that data appears. Those who pay nothing pay in attribution.
 
 **Pro and Business are exempt from this**: you may use the data in your own product without attribution.
 
@@ -114,6 +114,8 @@ If your plan, your trial period or this contract ends, you **delete the data obt
 Product names, descriptions and images are the property of the supermarkets and rights holders concerned; we claim no ownership of them. Our rights, including the database right, do apply to the **collection** (the normalised, enriched and historical dataset that we compile and maintain). These terms give you a right of use, not ownership.
 
 **Store locations from OpenStreetMap.** The stores and their addresses from `/api/v1/stores/search` come from OpenStreetMap and fall under the Open Database License (ODbL 1.0), not under our rights in the collection. Articles 6 and 7 do not apply to that data: you may store, share and pass it on under the terms of the ODbL, with the credit “© OpenStreetMap contributors”. The full list per country is available as a file in our public repository [PrijsProfeet/supermarkt-api](https://github.com/PrijsProfeet/supermarkt-api). Prices and promotions are not part of that answer and remain under these terms.
+
+**Official recall notices.** The notices from `/api/v1/recalls` come from official bodies and fall under the licence given with the source in the answer (currently CC0 for the NVWA and the Licence Ouverte 2.0 for RappelConso), not under our rights in the collection. Articles 6 and 7 do not apply to those notices: you may store, share and pass them on under the terms of that licence. The list is not a complete safety check: a product not being listed does not mean it is safe, and the official notice is leading. The endpoint is not covered by the availability target in article 10. Prices and promotions are not part of that answer and remain under these terms.
 
 ## 9. Origin and reliability of the data
 
@@ -138,7 +140,7 @@ If you build a service for end users on this, you include an appropriate disclai
 
 For Free, Trial and Pro we give **no availability guarantee**. We do our best, but maintenance, outages and downtime may occur.
 
-For **Business** we aim for **99.5% availability per calendar month** on every host you use (`prijsprofeet.nl`, `prijsprofeet.be`), measured with our own monitoring. Each host is measured separately; if you use two, the target applies to each of them and not to an average. `prijsprofeet.de` is not yet covered by this target. If we do not meet the target on a host you use, you receive on request a credit in proportion to the monthly price. That credit is your **only** remedy if the target is not met. **Releases and maintenance count**: if the API goes down during an update or maintenance, that is an outage like any other. Only the following fall outside the measurement: **force majeure**, attacks on the infrastructure, outages at our hosting or CDN provider, and outages or changes at the supermarkets from which we obtain the data.
+For **Business** we aim for **99.5% availability per calendar month** on every host you use (`prijsprofeet.nl`, `prijsprofeet.be`), measured with our own monitoring. Each host is measured separately; if you use two, the target applies to each of them and not to an average. `prijsprofeet.de` and `prijsprofeet.fr` are not yet covered by this target. If we do not meet the target on a host you use, you receive on request a credit in proportion to the monthly price. That credit is your **only** remedy if the target is not met. **Releases and maintenance count**: if the API goes down during an update or maintenance, that is an outage like any other. Only the following fall outside the measurement: **force majeure**, attacks on the infrastructure, outages at our hosting or CDN provider, and outages or changes at the supermarkets from which we obtain the data.
 
 **Support** runs through [info@prijsprofeet.nl](mailto:info@prijsprofeet.nl). We are available on **working days from 09:00 to 17:00** (Europe/Amsterdam) and respond to an outage report received within that window **within one working day**. Business customers get priority. This is the only support channel; a report through any other channel does not start the period.
 
