@@ -180,7 +180,7 @@ lager plan.
 | Welke producten vallen in een categorie, ook buiten de actie? | `GET /api/v1/shelf-prices?category=zuivel-eieren` (Pro en Business) | Alleen op `www.prijsprofeet.nl`. De categorieën staan in `GET /api/v1/categories`; combineer met `retailer` voor één keten. Voor alleen aanbiedingen: `GET /api/v1/search?category=…` (alle plannen). |
 | Hoe bewoog de reguliere prijs? | `GET /api/v1/shelf-prices/history` (Business) | Elke prijsbeweging per product, sinds we die keten volgen (de eerste sinds september 2026). |
 | Welk huismerk is hetzelfde als dat van een andere keten? | `GET /api/v1/private-label-equivalents` (Business) | Waar geen barcode ze koppelt: zelfde product én zelfde verpakking. |
-| Wat kost dit recept bij elke keten? | `POST /api/v1/match/ingredients` (bèta; Pro en Business) | Zie [Receptregels naar schapproducten](#receptregels-naar-schapproducten). Lees het totaal per keten altijd naast `lines_found` en `lines_total`. |
+| Wat kost dit recept bij elke keten? | `POST /api/v1/match/ingredients` (Pro en Business) | Zie [Receptregels naar schapproducten](#receptregels-naar-schapproducten). Lees het totaal per keten altijd naast `lines_found` en `lines_total`. |
 | Welke supermarkten en drogisterijen liggen er in de buurt? | `POST /api/v1/stores/search` (gratis, zonder key) | Uit OpenStreetMap, onder de ODbL en niet onder onze voorwaarden. Zie [Winkels in de buurt](#winkels-in-de-buurt-openstreetmap). |
 | Hoeveel van mijn limiet heb ik gebruikt? | `GET /api/v1/partner/usage` (elke key) | Ook per dag, en te zien in je [API-account](https://www.prijsprofeet.nl/api-account/). |
 | Welke velden staan alleen op productdetail? | `GET /api/v1/products/{id}` (alle plannen) | `retailer_category`, `nutriscore` en `discount_percentage` staan niet in de zoekresultaten. `nutriscore` staat sinds 2026-11-18 ook op `/shelf-prices`. |
@@ -299,7 +299,7 @@ naar dezelfde data.
 | `search` | Zoek op product- of merknaam. Geeft merkpagina's en producten, elk met een `id`. Een EAN als zoekterm wordt niet aangenomen. |
 | `fetch` | Haal een resultaat op met zijn `id`. |
 | `show_products` | Dezelfde producten als kaarten met foto, voor clients die een widget tonen. Alleen Nederland en België. |
-| `price_recipe` (bèta) | De ingrediënten van een recept, per supermarkt het totaal met hoeveel ingrediënten gevonden zijn. Hooguit 20 regels per aanroep, alleen Nederland en België. |
+| `price_recipe` | De ingrediënten van een recept, per supermarkt het totaal met hoeveel ingrediënten gevonden zijn. Hooguit 20 regels per aanroep, alleen Nederland en België. |
 
 | Id | Geeft |
 |---|---|
@@ -416,11 +416,14 @@ Ingekort tot één regel en één keten; prijzen van 5 november 2026.
 
 **Nederland en België.** Het werkt op beide winkels: `www.prijsprofeet.nl` geeft de
 Nederlandse ketens, `www.prijsprofeet.be` de Belgische (`"country": "be"`, met onder meer
-Colruyt, Albert Heijn (BE), Delhaize en Aldi (BE)). De matching is gemeten op Nederlandse
-en op Belgische receptregels. Op Belgische regels vond het hoofdproduct het juiste product
-bij 89,7% [84–93%] en 92,4% [88–95%] van de picks (twee blinde sets van 50 regels,
-2 december 2026); geen van beide haalt een ondergrens van 90%. Lees een Belgisch totaal
-daarom met dezelfde voorzichtigheid, naast `lines_found` en `lines_total`.
+Colruyt, Albert Heijn (BE), Delhaize en Aldi (BE)). Op `www.prijsprofeet.be` mogen de
+regels ook Frans zijn: stuur dan `"line_language": "fr"` mee (op `www.prijsprofeet.nl` geeft
+dat een `422`).
+
+**Gemeten.** Op blinde sets receptregels die we vooraf niet zagen, koos de route het juiste
+hoofdproduct voor 94,5% van de Nederlandse, 93,8% van de Vlaamse en 93,4% [90,1–95,6%] van
+de Franse regels (december 2026). Lees een totaal toch altijd naast `lines_found` en
+`lines_total`.
 
 **Een regel** is tekst (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) of een object in de
 vorm van schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optioneel `note`
@@ -479,11 +482,8 @@ verzoeken.
 vanaf je server. We bewaren ze niet en ze staan in geen enkele log. We tellen alleen het
 aantal.
 
-Alleen op `www.prijsprofeet.nl`: de matching is gemeten op Nederlandse regels. Voor Pro en
-Business, en voor een Pro-proef. Aanmelden doe je in je
-[API-account](https://www.prijsprofeet.nl/api-account/), onder *Bèta*. Deze functie vraagt
-toestemming: na je aanmelding zetten we hem voor je aan. Zonder aanmelding geeft de route een
-`403`.
+Voor Pro en Business, en voor een Pro-proef, zonder aanmelding. Met een gratis key geeft de
+route een `403`.
 
 ## Melding na de nachtrun
 

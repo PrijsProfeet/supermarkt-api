@@ -22,6 +22,22 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-25 · Uitbreiding
+
+**`POST /api/v1/match/ingredients` is uit de bèta.**
+
+- Elke Pro-, Business- en proefkey kan de route nu gebruiken, zonder aanmelding in het
+  API-account. Met een gratis key blijft het een `403`.
+- We beloofden vooraf dat de matcher op een blinde set regels die we niet eerder zagen ten
+  minste 90% goed zou kiezen, gemeten als ondergrens van het betrouwbaarheidsinterval, en dat
+  in elke taal. Dat is gehaald: 94,5% op Nederlandse, 93,8% op Vlaamse en 93,4% op Franse
+  receptregels.
+- Op `www.prijsprofeet.be` mogen de regels Frans zijn, met `"line_language": "fr"`.
+- Het contract en de daglimiet blijven hetzelfde. `price_recipe` in de MCP-connector heet
+  niet langer bèta.
+
+Geen actie nodig.
+
 ## 2026-12-24 (2) · Uitbreiding
 
 **`/shelf-prices`: filter op categorie, met nieuw veld `unified_category`.**

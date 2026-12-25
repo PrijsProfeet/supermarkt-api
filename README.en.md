@@ -180,7 +180,7 @@ lower plan.
 | Which products are in a category, promotion or not? | `GET /api/v1/shelf-prices?category=zuivel-eieren` (Pro and Business) | Only on `www.prijsprofeet.nl`. `GET /api/v1/categories` lists the categories; combine with `retailer` for one chain. For promotions only: `GET /api/v1/search?category=…` (all plans). |
 | How did the regular price move? | `GET /api/v1/shelf-prices/history` (Business) | Every price movement per product, since we started tracking that chain (the first since September 2026). |
 | Which private label is the same as another chain's? | `GET /api/v1/private-label-equivalents` (Business) | Where no barcode links them: same product and same pack size. |
-| What does this recipe cost at each chain? | `POST /api/v1/match/ingredients` (beta; Pro and Business) | See [Recipe lines to shelf products](#recipe-lines-to-shelf-products). Always read the total per chain next to `lines_found` and `lines_total`. |
+| What does this recipe cost at each chain? | `POST /api/v1/match/ingredients` (Pro and Business) | See [Recipe lines to shelf products](#recipe-lines-to-shelf-products). Always read the total per chain next to `lines_found` and `lines_total`. |
 | Which supermarkets and drugstores are nearby? | `POST /api/v1/stores/search` (free, no key) | From OpenStreetMap, under the ODbL and not under our terms. See [Stores nearby](#stores-nearby-openstreetmap). |
 | How much of my limit have I used? | `GET /api/v1/partner/usage` (any key) | Also per day, and visible in your [API account](https://www.prijsprofeet.nl/api-account/?lang=en). |
 | Which fields are only on product detail? | `GET /api/v1/products/{id}` (all plans) | `retailer_category`, `nutriscore` and `discount_percentage` are not in the search results. Since 2026-11-18 `nutriscore` is on `/shelf-prices` too. |
@@ -297,7 +297,7 @@ not full price series. **If you are building your own product or app, use the
 | `search` | Search by product or brand name. Returns brand pages and products, each with an `id`. An EAN is not accepted as a query. |
 | `fetch` | Fetch a result by its `id`. |
 | `show_products` | The same products as cards with a photo, for clients that show a widget. Netherlands and Belgium only. |
-| `price_recipe` (beta) | The ingredients of a recipe: per supermarket the total, with how many ingredients were found. At most 20 lines per call, Netherlands and Belgium only. |
+| `price_recipe` | The ingredients of a recipe: per supermarket the total, with how many ingredients were found. At most 20 lines per call, Netherlands and Belgium only. |
 
 | Id | Returns |
 |---|---|
@@ -412,11 +412,13 @@ Shortened to one line and one chain; prices of 5 November 2026.
 
 **The Netherlands and Belgium.** It works on both storefronts: `www.prijsprofeet.nl` returns
 the Dutch chains, `www.prijsprofeet.be` the Belgian ones (`"country": "be"`, including
-Colruyt, Albert Heijn (BE), Delhaize and Aldi (BE)). The matching was measured on Dutch
-and on Belgian recipe lines. On Belgian lines the main product was the right one for
-89.7% [84–93%] and 92.4% [88–95%] of the picks (two blind sets of 50 lines, 2 December
-2026); neither reaches a lower bound of 90%. Read a Belgian total with the same care,
-next to `lines_found` and `lines_total`.
+Colruyt, Albert Heijn (BE), Delhaize and Aldi (BE)). On `www.prijsprofeet.be` the lines
+may also be French: send `"line_language": "fr"` along (on `www.prijsprofeet.nl` that
+returns a `422`).
+
+**Measured.** On blind sets of recipe lines we had not seen beforehand, the route chose the
+right main product for 94.5% of Dutch, 93.8% of Flemish and 93.4% [90.1–95.6%] of French
+lines (December 2026). Still always read a total next to `lines_found` and `lines_total`.
 
 **Lines are Dutch.** A line is text (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) or an
 object shaped like schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optional
@@ -472,11 +474,8 @@ cache it until then, per recipe. That way you pay per recipe, not per visitor.
 **Privacy.** A list can say something about a person. Send the lines only in the body, from
 your server. We do not store them and they appear in no log. We only count how many.
 
-Only on `www.prijsprofeet.nl`: the matching is measured on Dutch lines. For Pro and
-Business, and for a Pro trial. Sign up in your
-[API account](https://www.prijsprofeet.nl/api-account/?lang=en), under *Bèta*. This feature needs
-permission: after you sign up, we switch it on for you. Without sign-up the route returns a
-`403`.
+For Pro and Business, and for a Pro trial, without sign-up. With a free key the route
+returns a `403`.
 
 ## Notification after the nightly run
 
