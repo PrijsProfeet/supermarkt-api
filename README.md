@@ -182,6 +182,7 @@ lager plan.
 | Welk huismerk is hetzelfde als dat van een andere keten? | `GET /api/v1/private-label-equivalents` (Business) | Waar geen barcode ze koppelt: zelfde product én zelfde verpakking. |
 | Wat kost dit recept bij elke keten? | `POST /api/v1/match/ingredients` (Pro en Business) | Zie [Receptregels naar schapproducten](#receptregels-naar-schapproducten). Lees het totaal per keten altijd naast `lines_found` en `lines_total`. |
 | Welke supermarkten en drogisterijen liggen er in de buurt? | `POST /api/v1/stores/search` (gratis, zonder key) | Uit OpenStreetMap, onder de ODbL en niet onder onze voorwaarden. Zie [Winkels in de buurt](#winkels-in-de-buurt-openstreetmap). |
+| Is dit product teruggeroepen? | `GET /api/v1/recalls` (gratis, zonder key) | Nederland en Frankrijk. Geen melding betekent niet dat een product veilig is. Zie [Terugroepacties](#terugroepacties). |
 | Hoeveel van mijn limiet heb ik gebruikt? | `GET /api/v1/partner/usage` (elke key) | Ook per dag, en te zien in je [API-account](https://www.prijsprofeet.nl/api-account/). |
 | Welke velden staan alleen op productdetail? | `GET /api/v1/products/{id}` (alle plannen) | `retailer_category`, `nutriscore` en `discount_percentage` staan niet in de zoekresultaten. `nutriscore` staat sinds 2026-11-18 ook op `/shelf-prices`. |
 
@@ -299,7 +300,7 @@ naar dezelfde data.
 | `search` | Zoek op product- of merknaam. Geeft merkpagina's en producten, elk met een `id`. Een EAN als zoekterm wordt niet aangenomen. |
 | `fetch` | Haal een resultaat op met zijn `id`. |
 | `show_products` | Dezelfde producten als kaarten met foto, voor clients die een widget tonen. Alleen Nederland en België. |
-| `price_recipe` | De ingrediënten van een recept, per supermarkt het totaal met hoeveel ingrediënten gevonden zijn. Hooguit 20 regels per aanroep, alleen Nederland en België. |
+| `price_recipe` | De ingrediënten van een recept, per supermarkt het totaal met hoeveel ingrediënten gevonden zijn. Hooguit 20 regels per aanroep, alleen Nederland en België. Regels in het Nederlands, in België ook in het Frans. |
 
 | Id | Geeft |
 |---|---|
@@ -347,6 +348,34 @@ API-voorwaarden. Je mag hem bewaren en delen, met de vermelding
 volledige lijst per land staat in [`winkellocaties/`](winkellocaties/). Prijzen staan nooit
 in dit antwoord.
 
+## Terugroepacties
+
+`GET /api/v1/recalls` geeft de officiële veiligheidswaarschuwingen van de laatste 90
+dagen, elk uur bijgewerkt. Gratis en zonder key, buiten de SLA. De host bepaalt het land:
+`www.prijsprofeet.nl` geeft de meldingen van de NVWA, `www.prijsprofeet.fr` die van
+RappelConso.
+
+```bash
+curl -s 'https://www.prijsprofeet.nl/api/v1/recalls?food=true'
+```
+
+- `ean` geeft alleen meldingen met precies die barcode, `food` alleen voedsel (`true`) of
+  alleen andere producten (`false`).
+- **Koppel alleen op de exacte barcode en toon `affected` erbij**: een terugroepactie geldt
+  meestal voor een paar partijen, niet voor elke verpakking. `eans_complete: false` betekent
+  dat de melding geen barcode noemt, of een die we niet konden gebruiken.
+- **Geen melding betekent niet dat een product veilig is.** De officiële melding achter
+  `url` is leidend.
+- Vervang je kopie in plaats van aan te vullen: een melding die uit de lijst verdwijnt is
+  ingetrokken of ouder dan 90 dagen.
+- België en Duitsland geven een 404, want daar hebben we nog geen bron die we mogen
+  gebruiken. Konden we een bron een dag niet lezen, dan krijg je een 503. Een lege lijst
+  betekent dus altijd dat er geen melding past.
+- De Nederlandse lijst begint op 25 november 2026.
+
+**Licentie.** De meldingen zijn van de overheid en vallen onder de licentie in `source`.
+Noem de bron en `read_at`, en wek niet de indruk dat de overheid je product aanbeveelt.
+
 ## Datasets
 
 Liever een bestand dan een API? De [PrijsProfeet Datasets](https://www.prijsprofeet.nl/datasets/)
@@ -362,14 +391,12 @@ speciaal tarief voor universiteiten en onderzoeksinstellingen.
 Bètafuncties vallen buiten de SLA en kunnen veranderen zonder de aankondiging van 30
 dagen ([voorwaarden, art. 10](https://www.prijsprofeet.nl/api-voorwaarden#beta)). Je
 vindt ze in je [API-account](https://www.prijsprofeet.nl/api-account/), onder *Bèta*: daar
-zet je ze aan als dat nodig is, en geef je feedback. Nu in bèta:
-
-- [Receptregels naar schapproducten](#receptregels-naar-schapproducten): stuur de regels
-  van een recept of boodschappenlijst en krijg per keten het passende product.
+zet je ze aan als dat nodig is, en geef je feedback. Op dit moment is er geen functie in bèta.
 
 [Melding na de nachtrun](#melding-na-de-nachtrun) zat tot 5 november 2026 in de bèta,
-[Datafouten melden](#datafouten-melden) tot 26 oktober 2026. Beide zijn nu onderdeel van
-de gewone API.
+[Datafouten melden](#datafouten-melden) tot 26 oktober 2026 en
+[Receptregels naar schapproducten](#receptregels-naar-schapproducten) tot 26 december 2026.
+Alle drie zijn nu onderdeel van de gewone API.
 
 ### Receptregels naar schapproducten
 
@@ -425,7 +452,8 @@ hoofdproduct voor 94,5% van de Nederlandse, 93,8% van de Vlaamse en 93,4% [90,1�
 de Franse regels (december 2026). Lees een totaal toch altijd naast `lines_found` en
 `lines_total`.
 
-**Een regel** is tekst (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) of een object in de
+**Regels zijn Nederlands.** Engelse en Duitse regels kan de route nog niet lezen: vertaal ze
+eerst naar het Nederlands, anders krijg je vaak een verkeerd product. Een regel is tekst (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) of een object in de
 vorm van schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optioneel `note`
 (wordt niet doorzocht) en `optional`. Als `unitCode` gebruik je `GRM`, `KGM`, `MLT`, `LTR`
 of `H87` (stuks), of de keukenmaten `el`, `tl` en `snufje`. Een andere maat zet je in de

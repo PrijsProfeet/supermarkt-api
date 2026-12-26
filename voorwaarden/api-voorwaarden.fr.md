@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Cette traduction est fournie à titre informatif. En cas de différence entre la traduction et le texte néerlandais, le texte néerlandais prévaut. Lisez le [texte néerlandais qui fait foi](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.21, 23 décembre 2026
+Version 1.22, 25 décembre 2026
 
 > **Résumé.** Vous pouvez utiliser nos données pour développer votre propre produit. Vous ne pouvez pas les utiliser pour constituer une copie de notre base de données, vous ne pouvez pas revendre les données brutes, et à la fin d’une période d’essai ou d’un abonnement vous supprimez les données stockées. Les prix sont indicatifs ; vérifiez auprès de l’enseigne.
 
@@ -25,7 +25,7 @@ Nous pouvons transférer le présent contrat, avec tous les droits et obligation
 
 ## 2. Champ d’application des présentes conditions
 
-Les présentes conditions s’appliquent à **tout** accès à l’API sur `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*` et `prijsprofeet.de/api/v1/*`, avec ou sans clé API, payant ou gratuit. Elles ne s’appliquent pas à l’usage ordinaire du site web ; notre [avis de non-responsabilité](https://www.prijsprofeet.nl/disclaimer) s’applique à celui-ci. Lorsque les présentes conditions diffèrent de cet avis, elles prévalent pour ce qui concerne l’API.
+Les présentes conditions s’appliquent à **tout** accès à l’API sur `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*`, `prijsprofeet.de/api/v1/*` et `prijsprofeet.fr/api/v1/*`, avec ou sans clé API, payant ou gratuit. Elles ne s’appliquent pas à l’usage ordinaire du site web ; notre [avis de non-responsabilité](https://www.prijsprofeet.nl/disclaimer) s’applique à celui-ci. Lorsque les présentes conditions diffèrent de cet avis, elles prévalent pour ce qui concerne l’API.
 
 Cela s’applique aussi au connecteur MCP sur `/api/v1/mcp`, avec lequel des assistants et des agents demandent nos données sous forme de texte de réponse. Le connecteur fonctionne sans clé. Si vous envoyez une clé API, l’utilisation est rattachée à cette clé et une limite journalière propre s’applique.
 
@@ -94,7 +94,7 @@ Ce que vous avez conservé dans le cadre d’un usage normal, vous pouvez le gar
 
 **Le connecteur.** Les réponses du connecteur sont destinées à être montrées à un utilisateur. Les mêmes règles que ci-dessus s’appliquent à leur demande et à leur utilisation : vous ne reconstruisez pas systématiquement le jeu de données avec elles et vous ne proposez pas les réponses comme flux de données ou API propre. Comme le connecteur n’a pas de clé, la mention de la source prévue par le présent article s’applique à tout usage de celui-ci : indiquez PrijsProfeet comme source, avec un lien vers la page du produit ou de la marque cité. Le connecteur a une limite journalière pour les appelants autres que les plateformes Claude et ChatGPT ; si vous avez besoin de plus, utilisez l’API avec une clé. Nous pouvons limiter l’usage par appelant, et le niveau des limites ne figure pas dans les présentes conditions.
 
-**Mention de la source, uniquement pour Gratuit et Essai.** Si vous utilisez l’API sans clé ou pendant une période d’essai, et que vos utilisateurs voient les données, vous mentionnez de façon visible **PrijsProfeet** comme source, avec un lien vers `prijsprofeet.nl`, vers `prijsprofeet.be` si vous utilisez les données belges ou vers `prijsprofeet.de` si vous utilisez les données allemandes, sur chaque écran ou page où ces données apparaissent. Qui ne paie rien paie en mention de la source.
+**Mention de la source, uniquement pour Gratuit et Essai.** Si vous utilisez l’API sans clé ou pendant une période d’essai, et que vos utilisateurs voient les données, vous mentionnez de façon visible **PrijsProfeet** comme source, avec un lien vers `prijsprofeet.nl`, vers `prijsprofeet.be` si vous utilisez les données belges, vers `prijsprofeet.de` si vous utilisez les données allemandes ou vers `prijsprofeet.fr` si vous utilisez les données françaises, sur chaque écran ou page où ces données apparaissent. Qui ne paie rien paie en mention de la source.
 
 **Pro et Business en sont dispensés** : vous pouvez intégrer les données dans votre propre produit sans mention de la source.
 
@@ -115,6 +115,8 @@ Si votre formule, votre période d’essai ou le présent contrat prend fin, vou
 Les noms, descriptions et images des produits sont la propriété des supermarchés et ayants droit concernés ; nous n’en revendiquons pas la propriété. Nos droits, y compris le droit sur les bases de données, s’appliquent en revanche à la **collection** (le jeu de données normalisé, enrichi et historique que nous constituons et tenons à jour). Les présentes conditions vous donnent un droit d’usage, pas la propriété.
 
 **Emplacements des magasins issus d’OpenStreetMap.** Les magasins et leurs adresses fournis par `/api/v1/stores/search` proviennent d’OpenStreetMap et relèvent de l’Open Database License (ODbL 1.0), et non de nos droits sur la collection. Les articles 6 et 7 ne s’appliquent pas à ces données : vous pouvez les conserver, les partager et les transmettre selon les conditions de l’ODbL, avec la mention « © les contributeurs d’OpenStreetMap ». La liste complète par pays est disponible sous forme de fichier dans notre dépôt public [PrijsProfeet/supermarkt-api](https://github.com/PrijsProfeet/supermarkt-api). Les prix et les promotions ne figurent pas dans cette réponse et restent soumis aux présentes conditions.
+
+**Rappels de produits officiels.** Les avis fournis par `/api/v1/recalls` proviennent d’organismes officiels et relèvent de la licence indiquée avec la source dans la réponse (actuellement CC0 pour la NVWA et la Licence Ouverte 2.0 pour RappelConso), et non de nos droits sur la collection. Les articles 6 et 7 ne s’appliquent pas à ces avis : vous pouvez les conserver, les partager et les transmettre selon les conditions de cette licence. La liste n’est pas un contrôle de sécurité complet : l’absence d’un produit ne signifie pas qu’il est sûr, et l’avis officiel fait foi. Cet endpoint n’est pas couvert par l’objectif de disponibilité de l’article 10. Les prix et les promotions ne figurent pas dans cette réponse et restent soumis aux présentes conditions.
 
 ## 9. Origine et fiabilité des données
 
@@ -139,7 +141,7 @@ Si vous développez sur cette base un service pour des utilisateurs finaux, vous
 
 Pour Gratuit, Essai et Pro, nous ne donnons **aucune garantie de disponibilité**. Nous faisons de notre mieux, mais maintenance, pannes et interruptions peuvent survenir.
 
-Pour **Business**, nous visons une **disponibilité de 99,5 % par mois civil** sur chaque hôte que vous utilisez (`prijsprofeet.nl`, `prijsprofeet.be`), mesurée par notre propre supervision. Chaque hôte est mesuré séparément ; si vous en utilisez deux, l’objectif s’applique à chacun d’eux et non à une moyenne. `prijsprofeet.de` n’est pas encore couvert par cet objectif. Si nous n’atteignons pas l’objectif sur un hôte que vous utilisez, vous recevez sur demande un avoir proportionnel au prix mensuel. Cet avoir est votre **seul** recours si l’objectif n’est pas atteint. **Les mises en production et la maintenance comptent** : si l’API tombe pendant une mise à jour ou une maintenance, c’est une panne comme une autre. Seuls sont exclus de la mesure : la **force majeure**, les attaques contre l’infrastructure, les pannes chez notre hébergeur ou notre fournisseur de CDN, et les pannes ou modifications chez les supermarchés dont nous tirons les données.
+Pour **Business**, nous visons une **disponibilité de 99,5 % par mois civil** sur chaque hôte que vous utilisez (`prijsprofeet.nl`, `prijsprofeet.be`), mesurée par notre propre supervision. Chaque hôte est mesuré séparément ; si vous en utilisez deux, l’objectif s’applique à chacun d’eux et non à une moyenne. `prijsprofeet.de` et `prijsprofeet.fr` ne sont pas encore couverts par cet objectif. Si nous n’atteignons pas l’objectif sur un hôte que vous utilisez, vous recevez sur demande un avoir proportionnel au prix mensuel. Cet avoir est votre **seul** recours si l’objectif n’est pas atteint. **Les mises en production et la maintenance comptent** : si l’API tombe pendant une mise à jour ou une maintenance, c’est une panne comme une autre. Seuls sont exclus de la mesure : la **force majeure**, les attaques contre l’infrastructure, les pannes chez notre hébergeur ou notre fournisseur de CDN, et les pannes ou modifications chez les supermarchés dont nous tirons les données.
 
 **L’assistance** passe par [info@prijsprofeet.nl](mailto:info@prijsprofeet.nl). Nous sommes joignables les **jours ouvrables de 09:00 à 17:00** (Europe/Amsterdam) et répondons à un signalement de panne reçu dans cette plage **dans un jour ouvrable**. Les clients Business sont prioritaires. C’est le seul canal d’assistance ; un signalement par un autre canal ne fait pas courir le délai.
 

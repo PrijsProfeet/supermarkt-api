@@ -182,6 +182,7 @@ lower plan.
 | Which private label is the same as another chain's? | `GET /api/v1/private-label-equivalents` (Business) | Where no barcode links them: same product and same pack size. |
 | What does this recipe cost at each chain? | `POST /api/v1/match/ingredients` (Pro and Business) | See [Recipe lines to shelf products](#recipe-lines-to-shelf-products). Always read the total per chain next to `lines_found` and `lines_total`. |
 | Which supermarkets and drugstores are nearby? | `POST /api/v1/stores/search` (free, no key) | From OpenStreetMap, under the ODbL and not under our terms. See [Stores nearby](#stores-nearby-openstreetmap). |
+| Has this product been recalled? | `GET /api/v1/recalls` (free, no key) | The Netherlands and France. No notice does not mean a product is safe. See [Product recalls](#product-recalls). |
 | How much of my limit have I used? | `GET /api/v1/partner/usage` (any key) | Also per day, and visible in your [API account](https://www.prijsprofeet.nl/api-account/?lang=en). |
 | Which fields are only on product detail? | `GET /api/v1/products/{id}` (all plans) | `retailer_category`, `nutriscore` and `discount_percentage` are not in the search results. Since 2026-11-18 `nutriscore` is on `/shelf-prices` too. |
 
@@ -297,7 +298,7 @@ not full price series. **If you are building your own product or app, use the
 | `search` | Search by product or brand name. Returns brand pages and products, each with an `id`. An EAN is not accepted as a query. |
 | `fetch` | Fetch a result by its `id`. |
 | `show_products` | The same products as cards with a photo, for clients that show a widget. Netherlands and Belgium only. |
-| `price_recipe` | The ingredients of a recipe: per supermarket the total, with how many ingredients were found. At most 20 lines per call, Netherlands and Belgium only. |
+| `price_recipe` | The ingredients of a recipe: per supermarket the total, with how many ingredients were found. At most 20 lines per call, Netherlands and Belgium only. Lines in Dutch, in Belgium also in French. |
 
 | Id | Returns |
 |---|---|
@@ -343,6 +344,34 @@ may store and share it, crediting "© OpenStreetMap contributors" and keeping wh
 derive from it under the same licence. The full list per country is in
 [`winkellocaties/`](winkellocaties/). Prices are never part of this answer.
 
+## Product recalls
+
+`GET /api/v1/recalls` returns the official safety warnings of the last 90 days, updated
+hourly. Free and keyless, outside the SLA. The host decides the country:
+`www.prijsprofeet.nl` gives the notices of the NVWA, `www.prijsprofeet.fr` those of
+RappelConso.
+
+```bash
+curl -s 'https://www.prijsprofeet.nl/api/v1/recalls?food=true'
+```
+
+- `ean` returns only notices with exactly that barcode, `food` only food (`true`) or only
+  other products (`false`).
+- **Match on the exact barcode only, and show `affected` with it**: a recall usually
+  concerns a few batches, not every pack. `eans_complete: false` means the notice names no
+  barcode, or one we could not use.
+- **No notice does not mean a product is safe.** The official notice behind `url` is
+  leading.
+- Replace your copy instead of adding to it: a notice that disappears from the list was
+  withdrawn or is older than 90 days.
+- Belgium and Germany return a 404, because we have no source we may use there yet. If we
+  could not read a source for a day, you get a 503. An empty list therefore always means
+  that no notice matches.
+- The Dutch list starts on 25 November 2026.
+
+**Licence.** The notices belong to the authorities and fall under the licence in `source`.
+Name the source and `read_at`, and do not suggest that the authority endorses your product.
+
 ## Datasets
 
 Prefer a file over an API? The [PrijsProfeet Datasets](https://www.prijsprofeet.nl/en/datasets/)
@@ -358,14 +387,12 @@ universities and research institutions.
 Beta features fall outside the SLA and may change without the 30-day notice
 ([terms, art. 10](https://www.prijsprofeet.nl/en/api-terms#beta)). You switch
 them on in your [API account](https://www.prijsprofeet.nl/api-account/?lang=en), under *Bèta*, and
-give feedback there too. Currently in beta:
-
-- [Recipe lines to shelf products](#recipe-lines-to-shelf-products): send the lines of a
-  recipe or shopping list and get the matching product at each chain.
+give feedback there too. No feature is in beta at the moment.
 
 The [notification after the nightly run](#notification-after-the-nightly-run) was in beta
-until 5 November 2026, and [reporting data errors](#reporting-data-errors) until
-26 October 2026. Both are now part of the regular API.
+until 5 November 2026, [reporting data errors](#reporting-data-errors) until
+26 October 2026, and [recipe lines to shelf products](#recipe-lines-to-shelf-products) until
+26 December 2026. All three are now part of the regular API.
 
 ### Recipe lines to shelf products
 
@@ -420,7 +447,8 @@ returns a `422`).
 right main product for 94.5% of Dutch, 93.8% of Flemish and 93.4% [90.1–95.6%] of French
 lines (December 2026). Still always read a total next to `lines_found` and `lines_total`.
 
-**Lines are Dutch.** A line is text (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) or an
+**Lines are Dutch.** The route cannot read English or German lines yet: translate them to
+Dutch first, otherwise you often get a wrong product. A line is text (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) or an
 object shaped like schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optional
 `note` (not searched) and `optional`. As `unitCode` use `GRM`, `KGM`, `MLT`, `LTR` or `H87`
 (pieces), or the kitchen measures `el`, `tl` and `snufje`. Put any other measure in the name

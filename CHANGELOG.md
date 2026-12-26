@@ -22,21 +22,47 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
-## 2026-12-25 · Uitbreiding
+## 2026-12-26 · Uitbreiding
 
 **`POST /api/v1/match/ingredients` is uit de bèta.**
 
 - Elke Pro-, Business- en proefkey kan de route nu gebruiken, zonder aanmelding in het
   API-account. Met een gratis key blijft het een `403`.
 - We beloofden vooraf dat de matcher op een blinde set regels die we niet eerder zagen ten
-  minste 90% goed zou kiezen, gemeten als ondergrens van het betrouwbaarheidsinterval, en dat
-  in elke taal. Dat is gehaald: 94,5% op Nederlandse, 93,8% op Vlaamse en 93,4% op Franse
-  receptregels.
+  minste 90% goed zou kiezen, gemeten als ondergrens van het betrouwbaarheidsinterval.
+  Dat is gehaald in de talen die de route kent: 94,5% op Nederlandse, 93,8% op Vlaamse en
+  93,4% op Franse receptregels.
 - Op `www.prijsprofeet.be` mogen de regels Frans zijn, met `"line_language": "fr"`.
+- Engelse en Duitse regels kan de route nog niet lezen. Vertaal ze eerst naar het Nederlands,
+  anders krijg je vaak een verkeerd product.
 - Het contract en de daglimiet blijven hetzelfde. `price_recipe` in de MCP-connector heet
   niet langer bèta.
 
 Geen actie nodig.
+
+## 2026-12-25 · Uitbreiding
+
+**Nieuw: `GET /api/v1/recalls`, officiële terugroepacties. En `/search` en `/deals` krijgen
+`recall_url`.**
+
+- `/recalls` geeft de veiligheidswaarschuwingen van de laatste 90 dagen, elk uur
+  bijgewerkt: op `www.prijsprofeet.nl` die van de NVWA, op `www.prijsprofeet.fr` die van
+  RappelConso. Gratis en zonder key, buiten de SLA.
+- Per melding de titel, reden, barcodes, partij en houdbaarheidsdatum waar we die konden
+  lezen, en de link naar de officiële melding. Filter op `ean` of `food`.
+- `www.prijsprofeet.be` en `www.prijsprofeet.de` geven een 404 en geen lege lijst, want daar
+  hebben we nog geen bron die we mogen gebruiken.
+- De Nederlandse lijst begint op 25 november 2026.
+- `recall_url` op `/search` en de `/deals`-routes is de link naar de melding als die precies
+  de barcode van dat product noemt, op dit moment alleen op `www.prijsprofeet.nl`. `null` betekent niet dat een
+  product veilig is: niet elke keten publiceert barcodes.
+
+**API-voorwaarden versie 1.22.** Artikel 6 en 7 van de
+[API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden) gelden niet voor de meldingen uit
+`/recalls`: je mag ze bewaren en doorleveren onder de licentie van de bron (artikel 8). De
+voorwaarden noemen nu ook `prijsprofeet.fr`, dat buiten de 99,5% valt (artikel 10).
+
+Zie [Terugroepacties](README.md#terugroepacties). Additief, geen actie nodig.
 
 ## 2026-12-24 (2) · Uitbreiding
 
