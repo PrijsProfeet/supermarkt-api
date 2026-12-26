@@ -2855,8 +2855,8 @@
         "tags": [
           "matching"
         ],
-        "summary": "Receptregels naar schapproducten per keten (bèta)",
-        "description": "Per receptregel het passende product met de gewone schapprijs bij elke\nketen van de winkel waar je het vraagt, plus per keten een totaal naast het\naantal gevonden regels. Loopt er op dat artikel een actie, dan staat die\nernaast (`promo`) en telt hij in een tweede totaal (`promo_total`); de keuze\nvan het product verandert er niet door. Alleen acties die voor iedereen\ngelden en goedkoper zijn dan de schapprijs; een klantenkaartprijs, een actie\nalleen online en een combinatie over regels heen tellen niet mee. Ketens\nzonder schapprijzen (`retailers_without_shelf_prices`) staan er niet in, ook\nniet met hun acties. Bèta: aanmelden in het API-account. Op\nwww.prijsprofeet.nl en www.prijsprofeet.be, met de Nederlandse ketens\nrespectievelijk de Belgische. De regels worden nergens opgeslagen of gelogd.",
+        "summary": "Receptregels naar schapproducten per keten",
+        "description": "Per receptregel het passende product met de gewone schapprijs bij elke\nketen van de winkel waar je het vraagt, plus per keten een totaal naast het\naantal gevonden regels. Loopt er op dat artikel een actie, dan staat die\nernaast (`promo`) en telt hij in een tweede totaal (`promo_total`); de keuze\nvan het product verandert er niet door. Alleen acties die voor iedereen\ngelden en goedkoper zijn dan de schapprijs; een klantenkaartprijs, een actie\nalleen online en een combinatie over regels heen tellen niet mee. Ketens\nzonder schapprijzen (`retailers_without_shelf_prices`) staan er niet in, ook\nniet met hun acties. Voor Pro, Business en de Pro-proef. Op\nwww.prijsprofeet.nl en www.prijsprofeet.be, met de Nederlandse ketens\nrespectievelijk de Belgische. De regels worden nergens opgeslagen of gelogd.",
         "operationId": "match_ingredients",
         "requestBody": {
           "content": {
@@ -6582,7 +6582,7 @@
               }
             ],
             "title": "Line Language",
-            "description": "De taal van de regels. `fr` (alleen op www.prijsprofeet.be): elke regel wordt eerst naar het Nederlands vertaald, want de producten worden op hun Nederlandse naam gezocht ('2 c. à soupe d'huile d'olive' wordt '2 el olijfolie'). `line` in het antwoord blijft de regel zoals je hem stuurde; `interpreted.terms` toont de vertaling. Zonder dit veld: `nl`"
+            "description": "De taal van de regels. `fr` (alleen op www.prijsprofeet.be): elke regel wordt eerst naar het Nederlands vertaald, want de producten worden op hun Nederlandse naam gezocht ('2 c. à soupe d'huile d'olive' wordt '2 el olijfolie'). `line` in het antwoord blijft de regel zoals je hem stuurde; `interpreted.terms` toont de vertaling. Engels en Duits kunnen nog niet: vertaal die regels eerst zelf naar het Nederlands, anders krijg je vaak een verkeerd product. Zonder dit veld: `nl`"
           }
         },
         "type": "object",

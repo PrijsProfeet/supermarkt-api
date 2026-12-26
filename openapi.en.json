@@ -2855,8 +2855,8 @@
         "tags": [
           "matching"
         ],
-        "summary": "Recipe lines to shelf products per chain (beta)",
-        "description": "For each recipe line the matching product at its regular shelf price at every chain of the storefront you ask, plus a total per chain next to the number of lines found. If a promotion runs on that item, it is shown alongside (`promo`) and counts in a second total (`promo_total`); it never changes which product is picked. Only promotions that apply to everyone and are cheaper than the shelf price; a loyalty-card price, an online-only promotion and a combination across lines do not count. Chains without shelf prices (`retailers_without_shelf_prices`) are not included, not even with their promotions. Beta: enrol in the API account. On www.prijsprofeet.nl and www.prijsprofeet.be, with the Dutch and Belgian chains respectively. The lines are never stored or logged.",
+        "summary": "Recipe lines to shelf products per chain",
+        "description": "For each recipe line the matching product at its regular shelf price at every chain of the storefront you ask, plus a total per chain next to the number of lines found. If a promotion runs on that item, it is shown alongside (`promo`) and counts in a second total (`promo_total`); it never changes which product is picked. Only promotions that apply to everyone and are cheaper than the shelf price; a loyalty-card price, an online-only promotion and a combination across lines do not count. Chains without shelf prices (`retailers_without_shelf_prices`) are not included, not even with their promotions. For Pro, Business and the Pro trial. On www.prijsprofeet.nl and www.prijsprofeet.be, with the Dutch and Belgian chains respectively. The lines are never stored or logged.",
         "operationId": "match_ingredients",
         "requestBody": {
           "content": {
@@ -6582,7 +6582,7 @@
               }
             ],
             "title": "Line Language",
-            "description": "The language of the lines. `fr` (only on www.prijsprofeet.be): each line is first translated to Dutch, because products are searched by their Dutch name ('2 c. à soupe d'huile d'olive' becomes '2 el olijfolie'). `line` in the response stays the line as you sent it; `interpreted.terms` shows the translation. Without this field: `nl`"
+            "description": "The language of the lines. `fr` (only on www.prijsprofeet.be): each line is first translated to Dutch, because products are searched by their Dutch name ('2 c. à soupe d'huile d'olive' becomes '2 el olijfolie'). `line` in the response stays the line as you sent it; `interpreted.terms` shows the translation. English and German are not supported yet: translate those lines to Dutch yourself first, otherwise you often get a wrong product. Without this field: `nl`"
           }
         },
         "type": "object",
