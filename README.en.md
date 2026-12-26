@@ -253,71 +253,7 @@ without a key and without registration.
 | Transport | Streamable HTTP, POST only (a GET answers `405`) |
 | Authentication | not needed; an API key (`X-API-Key`) is accepted |
 
-The host decides the country, as with the API. Building an agent or assistant on it? The
-address, an example call and the line to the API are at
-[prijsprofeet.nl/en/agents](https://www.prijsprofeet.nl/en/agents/). To add it as a user
-in Claude or ChatGPT, see the steps (in Dutch) at
-[prijsprofeet.nl/chatgpt-en-claude](https://www.prijsprofeet.nl/chatgpt-en-claude/); it
-is listed in the directory of Claude (Netherlands, Belgium and Germany) and ChatGPT
-(Netherlands and Belgium).
-
-**How to add it** (Netherlands; swap the address for Belgium or Germany):
-
-```bash
-# Claude Code
-claude mcp add --transport http prijsprofeet https://www.prijsprofeet.nl/api/v1/mcp
-```
-
-```json
-// Cursor: .cursor/mcp.json (or ~/.cursor/mcp.json)
-{ "mcpServers": { "prijsprofeet": { "url": "https://www.prijsprofeet.nl/api/v1/mcp" } } }
-```
-
-If your agent makes many calls, send your [free API key](https://www.prijsprofeet.nl/en/api#gratis-key).
-You get your own daily limit and do not share it with other agents; the usage is in your
-[API account](https://www.prijsprofeet.nl/api-account/?lang=en) under `/mcp`.
-
-```bash
-claude mcp add --transport http prijsprofeet https://www.prijsprofeet.nl/api/v1/mcp \
-  --header "X-API-Key: YOUR_KEY"
-```
-
-In Claude and ChatGPT you add it as a user through the directory. ChatGPT is not a
-one-liner: the app is only used when you pick it in the conversation (@PrijsProfeet).
-
-**What it is for.** The connector answers a user's question: where a product is on
-offer this week, where it is cheapest right now, what it normally costs. The answer is
-short text (in Dutch) with a link to the page it came from, not raw rows, not EANs and
-not full price series. **If you are building your own product or app, use the
-[REST API](#getting-started)**; the connector is not a keyless route to the same data.
-
-**Tools**
-
-| Tool | What |
-|---|---|
-| `search` | Search by product or brand name. Returns brand pages and products, each with an `id`. An EAN is not accepted as a query. |
-| `fetch` | Fetch a result by its `id`. |
-| `show_products` | The same products as cards with a photo, for clients that show a widget. Netherlands and Belgium only. |
-| `price_recipe` | The ingredients of a recipe: per supermarket the total, with how many ingredients were found. At most 20 lines per call, Netherlands and Belgium only. Lines in Dutch, in Belgium also in French. |
-
-| Id | Returns |
-|---|---|
-| `merk:{slug}` | A brand's offers, running ones first, then upcoming ones, each cheapest first |
-| `merk:{slug}:{n}` | Page `n` of those; the answer names the id of the next page as long as there are more |
-| `product:{id}` | Price, validity, lowest promotional price of the past six months, and the price at other supermarkets |
-| `schap:{zoekterm}` | Per supermarket the cheapest regular price, also without a promotion |
-
-Use the ids that `search` returns; building them yourself works, but the format may
-change. An ended promotion returns an answer saying so (with the regular price if the
-chain still charges one), an unknown id returns an error.
-
-**Limits.** Without a key there is a daily limit per sender, within a daily limit that all
-third-party agents share. With a key you have your own daily limit, according to your
-plan. When a limit is used up, the answer says so and what you can do.
-
-**Attribution.** Every answer carries a source line with a link; keep it when you show
-the answer to a user. The [API terms](https://www.prijsprofeet.nl/en/api-terms) apply
-here too.
+**Read on:** [docs/mcp.en.md](docs/mcp.en.md), with every parameter, the examples and the limits.
 
 ## Stores nearby (OpenStreetMap)
 
@@ -325,24 +261,7 @@ here too.
 nearest first, with their OpenStreetMap id and address. Free and keyless, on every
 storefront (`www.prijsprofeet.nl`, `.be`, `.de`, `.fr`).
 
-```bash
-curl -s -X POST https://www.prijsprofeet.nl/api/v1/stores/search \
-  -H 'Content-Type: application/json' \
-  -d '{"postcode": "1012", "radius_km": 2, "type": "supermarket"}'
-```
-
-- `postcode`: digits only. Or send `lat` and `lon`: they become the nearest postcode
-  centre at once and are never stored, so distances are always measured from that centre.
-- `radius_km` 0.5 to 25 (default 5), `type` `supermarket`, `drugstore` or `all`. At most
-  200 stores per answer (`truncated`).
-- `compared` says whether we compare that chain's prices; then `retailer` holds the key
-  for `retailer=`.
-
-**Licence.** The store list comes from OpenStreetMap and is a database under the
-[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), not under our API terms. You
-may store and share it, crediting "© OpenStreetMap contributors" and keeping what you
-derive from it under the same licence. The full list per country is in
-[`winkellocaties/`](winkellocaties/). Prices are never part of this answer.
+**Read on:** [docs/winkels-in-de-buurt.en.md](docs/winkels-in-de-buurt.en.md), with every parameter, the examples and the limits.
 
 ## Product recalls
 
@@ -351,26 +270,7 @@ hourly. Free and keyless, outside the SLA. The host decides the country:
 `www.prijsprofeet.nl` gives the notices of the NVWA, `www.prijsprofeet.fr` those of
 RappelConso.
 
-```bash
-curl -s 'https://www.prijsprofeet.nl/api/v1/recalls?food=true'
-```
-
-- `ean` returns only notices with exactly that barcode, `food` only food (`true`) or only
-  other products (`false`).
-- **Match on the exact barcode only, and show `affected` with it**: a recall usually
-  concerns a few batches, not every pack. `eans_complete: false` means the notice names no
-  barcode, or one we could not use.
-- **No notice does not mean a product is safe.** The official notice behind `url` is
-  leading.
-- Replace your copy instead of adding to it: a notice that disappears from the list was
-  withdrawn or is older than 90 days.
-- Belgium and Germany return a 404, because we have no source we may use there yet. If we
-  could not read a source for a day, you get a 503. An empty list therefore always means
-  that no notice matches.
-- The Dutch list starts on 25 November 2026.
-
-**Licence.** The notices belong to the authorities and fall under the licence in `source`.
-Name the source and `read_at`, and do not suggest that the authority endorses your product.
+**Read on:** [docs/terugroepacties.en.md](docs/terugroepacties.en.md), with every parameter, the examples and the limits.
 
 ## Datasets
 
@@ -400,110 +300,7 @@ Want to know what the ingredients of a recipe or a shopping list cost at each ch
 the lines in one request. For each line and chain you get the product that fits best, at
 its regular shelf price, plus two alternatives:
 
-```bash
-curl -X POST https://www.prijsprofeet.nl/api/v1/match/ingredients \
-  -H "X-API-Key: $PRIJSPROFEET_KEY" -H "Content-Type: application/json" \
-  -d '{"lines": ["2 uien", "500 g spaghetti", {"name": "tenen knoflook", "value": 4, "unitCode": "H87"}]}'
-```
-
-```json
-{
-  "country": "nl",
-  "valid_until": "2026-11-06T04:30:00+01:00",
-  "lines_counted": 3,
-  "lines": [
-    {
-      "index": 0,
-      "line": "2 uien",
-      "status": "found",
-      "optional": false,
-      "interpreted": {"terms": ["uien"], "amount": {"value": 2.0, "unit": "stuk"}, "organic": false},
-      "retailers": {
-        "albert_heijn": [
-          {"name": "AH Gele uien", "brand": "AH", "quantity": "3 stuks",
-           "pack_size": {"value": 3.0, "unit": "stuk"}, "price": 0.89,
-           "unit_price": 0.3, "unit": "stuk", "packs": 1, "line_price": 0.89,
-           "shelf_id": "525847", "ean": "8718907615778", "product_url": "…", "image_url": "…"}
-        ]
-      }
-    }
-  ],
-  "retailers": [
-    {"retailer": "albert_heijn", "name": "Albert Heijn", "lines_found": 3, "lines_total": 3, "total_price": 2.72}
-  ],
-  "retailers_without_shelf_prices": ["lidl"]
-}
-```
-
-Shortened to one line and one chain; prices of 5 November 2026.
-
-**The Netherlands and Belgium.** It works on both storefronts: `www.prijsprofeet.nl` returns
-the Dutch chains, `www.prijsprofeet.be` the Belgian ones (`"country": "be"`, including
-Colruyt, Albert Heijn (BE), Delhaize and Aldi (BE)). On `www.prijsprofeet.be` the lines
-may also be French: send `"line_language": "fr"` along (on `www.prijsprofeet.nl` that
-returns a `422`).
-
-**Measured.** On blind sets of recipe lines we had not seen beforehand, the route chose the
-right main product for 94.5% of Dutch, 93.8% of Flemish and 93.4% [90.1–95.6%] of French
-lines (December 2026). Still always read a total next to `lines_found` and `lines_total`.
-
-**Lines are Dutch.** The route cannot read English or German lines yet: translate them to
-Dutch first, otherwise you often get a wrong product. A line is text (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) or an
-object shaped like schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optional
-`note` (not searched) and `optional`. As `unitCode` use `GRM`, `KGM`, `MLT`, `LTR` or `H87`
-(pieces), or the kitchen measures `el`, `tl` and `snufje`. Put any other measure in the name
-with `H87`: `{"name": "tenen knoflook", "value": 4, "unitCode": "H87"}`. An unknown
-`unitCode` returns a `422` that names the line.
-
-**How we count.** For a weight, volume or number we pick the pack closest to the amount
-asked, rounded up to whole packs (`packs`). A kitchen measure (`el`, `teen`, `takje`,
-`snufje`) says nothing about what you buy: then we take the smallest pack once, and
-`amount` is `null`. So "4 tenen knoflook" is one pack of garlic. Without the word "tenen"
-we read 4 pieces of garlic.
-
-**Running promotions.** If a promotion runs on the picked item, it is shown alongside in a
-`promo` block, and next to `total_price` (always the shelf price) each chain has a second
-total `promo_total`, plus `lines_with_promo`. Which product is picked does not change. Only
-promotions that apply to everyone and are cheaper than the shelf price: a loyalty-card price
-and an online-only promotion do not count. A multi-buy ("1+1 free", "3 for € 5") only counts
-for full bundles; if the line buys fewer, the block is there with `applied: false`, and
-`multi_buy_quantity` and `multi_buy_price` say what it costs at that quantity. A combination
-across lines is not counted (`promo_group_id` is included), and chains without shelf prices
-are not included, not even with their promotions. `valid_until` does not fall after the end
-of the first promotion to expire.
-
-**Is this pack bigger than I need?** That is your call, with `pack_size`: the pack size as
-a number, in the same unit as `interpreted.amount`, and `null` when the chain states no
-readable size. Divide it by the amount asked for and pick your own threshold. We attach no
-flag of our own, and that is a measurement: over 1,643 products reviewed by test partners, a
-pack is at least twice the amount asked for in 55% of cases, and nine times out of ten that
-is simply the normal pack — a litre of sunflower oil for 15 ml is how oil is sold. A warning
-from us would therefore sit on more than half of your lines and be wrong most of the time.
-
-**A form that needs a machine is dropped.** A line asking for coffee or espresso returns no
-capsules, cups or pads, and no ready-to-drink coffee with milk or sugar; ground coffee,
-instant coffee and beans stay, and so does a can without sugar and without milk. If the line
-itself asks for that form ("20 koffiecapsules"), you do get it. The same holds for bread: a
-line asking for bread returns no baguette or roll unless you ask for one.
-
-**The total** per chain is the sum of `line_price` over the lines found. Always read it next
-to `lines_found` out of `lines_total`: a total over 7 of 12 lines is not a basket price.
-Optional lines and what is not for sale (`"status": "not_for_sale"`, such as tap water) do
-not count. Chains without shelf prices are in `retailers_without_shelf_prices`.
-
-**Limits.** At most 50 lines per request and 10,000 distinct lines per key per day. The
-same line twice in one request counts once; it appears twice in the answer and the total.
-Whether you send lines in one request or one by one makes no difference to the daily limit.
-One request is faster, though, and the per-minute limit counts requests.
-
-**Caching.** Prices are refreshed every night. An answer stays valid until `valid_until`:
-cache it until then, per recipe. That way you pay per recipe, not per visitor.
-
-**Privacy.** A list can say something about a person. Send the lines only in the body, from
-your server. We do not store them and they appear in no log. We only count how many.
-
-For Pro and Business, and for a Pro trial, without sign-up. With a free key the route
-returns a `403`.
+**Read on:** [docs/receptregels.en.md](docs/receptregels.en.md), with every parameter, the examples and the limits.
 
 ## Notification after the nightly run
 
@@ -512,50 +309,7 @@ Want to know when last night's data is in, instead of syncing on a guess? Switch
 https URL. Every morning around 07:05, after our freshness measurement, we send one POST
 there:
 
-```json
-{
-  "type": "nachtrun.gemeten",
-  "test": false,
-  "day": "2026-10-10",
-  "chains": [
-    {"retailer": "albert_heijn", "name": "Albert Heijn", "country": "nl", "fresh": true},
-    {"retailer": "jumbo", "name": "Jumbo", "country": "nl", "fresh": false}
-  ]
-}
-```
-
-`fresh` is the same freshness measurement as on [status.prijsprofeet.nl](https://status.prijsprofeet.nl):
-that chain's promotions were refreshed last night and are complete. The notification lists
-every chain of both storefronts; filter on `country` if you only use one.
-
-**Verify the signature.** Every notification carries the headers `webhook-id`,
-`webhook-timestamp` and `webhook-signature`, following
-[Standard Webhooks](https://www.standardwebhooks.com/). The secret (`whsec_…`) is in your
-account. Any Standard Webhooks or Svix library can verify it, or do it yourself:
-
-```python
-import base64, hashlib, hmac
-
-def is_echt(secret: str, headers: dict, body: bytes) -> bool:
-    key = base64.b64decode(secret.removeprefix("whsec_"))
-    signed = f"{headers['webhook-id']}.{headers['webhook-timestamp']}.".encode() + body
-    expected = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
-    return any(
-        hmac.compare_digest(sig.partition(",")[2], expected)
-        for sig in headers["webhook-signature"].split()
-    )
-```
-
-Also check that `webhook-timestamp` is no older than a few minutes.
-
-**What we expect:** a 2xx within 10 seconds. We don't follow redirects. If it fails, we
-retry after 1, 5 and 30 minutes. After 5 consecutive nights without a successful
-notification we switch it off; you'll see that in your account and can switch it back on
-there. *Testmelding sturen* (send test notification) in your account sends you a
-notification with `"test": true` right away.
-
-Available on every plan. Since 5 November 2026 the notification is no longer a beta: we
-announce a breaking change 30 days in advance ([art. 10](https://www.prijsprofeet.nl/en/api-terms)).
+**Read on:** [docs/nachtrun-melding.en.md](docs/nachtrun-melding.en.md), with every parameter, the examples and the limits.
 
 ## Reporting data errors
 
@@ -563,33 +317,7 @@ Does a user of your app see a price, pack size, name or comparison that is wrong
 offer that is no longer running? Let them report it to us: we can fix it at the source,
 and then it is right for everyone. Free, no key and no sign-up.
 
-**A button in your app.** Have a "Something wrong?" button open our form:
-
-```
-https://www.prijsprofeet.nl/melden/?product_id=<product_id>&bron=<your partner id>
-```
-
-(`www.prijsprofeet.be` for Belgian data.) Your user picks what is wrong there; we ask for
-no name and no email address. We use `bron` ("source") for statistics only. That way no
-key sits on the device.
-
-**From your server.** Rather keep everything in your own interface? Send the report to
-`POST /api/v1/reports`. You name one row (a `product_id`, or a shelf row as `retailer` +
-`shelf_id`; with `compared_retailer` the row of another chain in the comparison) and pick
-in `field` what is wrong. The permitted values are in the
-[OpenAPI specification](openapi.json) ([`openapi.en.json`](openapi.en.json) holds the
-same spec with English descriptions). There is deliberately no free-text field, so a
-report contains no personal data. Without a key 10 reports per hour and 30 per day per IP
-address, with a key the limit of your plan.
-
-**Checking the status.** With the `id` from the response, `GET /api/v1/reports/{id}`
-gives the state: `open`, `confirmed` (it is wrong, the fix follows), `resolved` (our data
-is right now) or `rejected` (no error found), with `reported_at` and `resolved_at`. Ask
-it of the storefront you reported to. With a key, `GET /api/v1/reports` gives all your
-own reports, newest first.
-
-Available to everyone, with or without a key. We announce a breaking change to these
-routes the way we do for any other endpoint (see [Changes](#changes)).
+**Read on:** [docs/datafouten-melden.en.md](docs/datafouten-melden.en.md), with every parameter, the examples and the limits.
 
 ## Changes
 

@@ -71,22 +71,24 @@ def koppen(tekst: str) -> list[tuple[int, str]]:
     return uit
 
 
-def controleer_pariteit(nl: list[tuple[int, str]], en: list[tuple[int, str]]) -> list[str]:
+def controleer_pariteit(
+    nl_naam: str, nl: list[tuple[int, str]], en_naam: str, en: list[tuple[int, str]]
+) -> list[str]:
     fouten = []
     for i, (a, b) in enumerate(zip(nl, en)):
         if a[0] != b[0]:
             fouten.append(
                 f"kop {i + 1} staat op een ander niveau: "
-                f"{NL} h{a[0]} {a[1]!r} tegen {EN} h{b[0]} {b[1]!r}"
+                f"{nl_naam} h{a[0]} {a[1]!r} tegen {en_naam} h{b[0]} {b[1]!r}"
             )
     for kop in nl[len(en) :]:
         fouten.append(
-            f"{EN} mist een sectie die {NL} wel heeft: h{kop[0]} {kop[1]!r}. "
+            f"{en_naam} mist een sectie die {nl_naam} wel heeft: h{kop[0]} {kop[1]!r}. "
             f"Schrijf de Engelse versie erbij; ze horen in hetzelfde commit mee."
         )
     for kop in en[len(nl) :]:
         fouten.append(
-            f"{NL} mist een sectie die {EN} wel heeft: h{kop[0]} {kop[1]!r}. "
+            f"{nl_naam} mist een sectie die {en_naam} wel heeft: h{kop[0]} {kop[1]!r}. "
             f"Nederlands is de bron, dus die kant hoort er eerst te staan."
         )
     return fouten
@@ -102,38 +104,48 @@ def controleer_ankers(naam: str, tekst: str, eigen_koppen: list[tuple[int, str]]
     ]
 
 
+def paren(hier: pathlib.Path) -> list[tuple[str, str]]:
+    """De README en elk bestand in `docs/`, steeds Nederlands naast Engels.
+
+    Sinds 2026-12-26 staan zes secties in `docs/` (de README was 643 regels), en
+    daar geldt dezelfde afspraak. De lijst komt uit de map zelf: een nieuw
+    bestand zonder Engelse kopie is een fout, geen bestand dat de controle mist.
+    """
+    uit = [(NL, EN)]
+    for pad in sorted((hier / "docs").glob("*.md")):
+        if not pad.name.endswith(".en.md"):
+            uit.append((f"docs/{pad.name}", f"docs/{pad.stem}.en.md"))
+    return uit
+
+
 def main() -> int:
     hier = pathlib.Path(__file__).resolve().parents[2]
-    teksten = {}
-    for naam in (NL, EN):
-        pad = hier / naam
-        if not pad.is_file():
-            print(f"FOUT: {naam} bestaat niet op {pad}", file=sys.stderr)
-            return 1
-        teksten[naam] = pad.read_text(encoding="utf-8")
-
-    alle_koppen = {naam: koppen(t) for naam, t in teksten.items()}
-
-    # "Niets gevonden" en "niet gekeken" mogen niet hetzelfde antwoord geven.
-    for naam, ks in alle_koppen.items():
-        if not ks:
-            print(f"FOUT: geen enkele kop gevonden in {naam}; de controle keek niet.", file=sys.stderr)
-            return 1
-
-    fouten = controleer_pariteit(alle_koppen[NL], alle_koppen[EN])
-    for naam in (NL, EN):
-        fouten += controleer_ankers(naam, teksten[naam], alle_koppen[naam])
+    fouten: list[str] = []
+    geteld = 0
+    for nl_naam, en_naam in paren(hier):
+        alle_koppen = {}
+        for naam in (nl_naam, en_naam):
+            pad = hier / naam
+            if not pad.is_file():
+                print(f"FOUT: {naam} bestaat niet op {pad}", file=sys.stderr)
+                return 1
+            tekst = pad.read_text(encoding="utf-8")
+            alle_koppen[naam] = koppen(tekst)
+            # "Niets gevonden" en "niet gekeken" mogen niet hetzelfde antwoord geven.
+            if not alle_koppen[naam]:
+                print(f"FOUT: geen enkele kop gevonden in {naam}; de controle keek niet.", file=sys.stderr)
+                return 1
+            fouten += controleer_ankers(naam, tekst, alle_koppen[naam])
+        fouten += controleer_pariteit(nl_naam, alle_koppen[nl_naam], en_naam, alle_koppen[en_naam])
+        geteld += 1
 
     if fouten:
-        print(f"De twee READMEs lopen uiteen ({len(fouten)}):", file=sys.stderr)
+        print(f"Nederlands en Engels lopen uiteen ({len(fouten)}):", file=sys.stderr)
         for f in fouten:
             print(f"  - {f}", file=sys.stderr)
         return 1
 
-    print(
-        f"OK: {len(alle_koppen[NL])} koppen in beide READMEs, zelfde structuur, "
-        f"alle interne ankers bestaan."
-    )
+    print(f"OK: {geteld} paren, zelfde structuur, alle interne ankers bestaan.")
     return 0
 
 

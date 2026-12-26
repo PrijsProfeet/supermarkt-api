@@ -254,72 +254,7 @@ en zonder registratie.
 | Transport | Streamable HTTP, alleen POST (een GET geeft een `405`) |
 | Authenticatie | niet nodig; een API-key (`X-API-Key`) mag |
 
-Het land komt uit de host, net als bij de API. Bouw je een agent of assistent erop? Het
-adres, een voorbeeldaanroep en de grens met de API staan op
-[prijsprofeet.nl/agents](https://www.prijsprofeet.nl/agents/). Wie hem als gebruiker in
-Claude of ChatGPT wil toevoegen: de stappen staan op
-[prijsprofeet.nl/chatgpt-en-claude](https://www.prijsprofeet.nl/chatgpt-en-claude/), en
-hij staat in de directory van Claude (Nederland, België en Duitsland) en ChatGPT
-(Nederland en België).
-
-**Zo voeg je hem toe** (Nederland; vervang het adres voor België of Duitsland):
-
-```bash
-# Claude Code
-claude mcp add --transport http prijsprofeet https://www.prijsprofeet.nl/api/v1/mcp
-```
-
-```json
-// Cursor: .cursor/mcp.json (of ~/.cursor/mcp.json)
-{ "mcpServers": { "prijsprofeet": { "url": "https://www.prijsprofeet.nl/api/v1/mcp" } } }
-```
-
-Doet je agent veel aanroepen, stuur dan je [gratis API-key](https://www.prijsprofeet.nl/api#gratis-key)
-mee. Je krijgt een eigen daglimiet en deelt die niet met andere agents; het gebruik staat
-in je [API-account](https://www.prijsprofeet.nl/api-account/) onder `/mcp`.
-
-```bash
-claude mcp add --transport http prijsprofeet https://www.prijsprofeet.nl/api/v1/mcp \
-  --header "X-API-Key: JOUW_KEY"
-```
-
-In Claude en ChatGPT voeg je hem als gebruiker toe via de directory. Bij ChatGPT is dat
-geen one-liner: de app wordt alleen gebruikt als je hem in het gesprek kiest (@PrijsProfeet).
-
-**Waar hij voor is.** De connector beantwoordt de vraag van een gebruiker: waar een
-product deze week in de aanbieding is, waar het nu het goedkoopst is, wat het normaal
-kost. Het antwoord is korte tekst met een link naar de pagina waar het vandaan komt,
-geen ruwe rijen, geen EAN's en geen volledige prijsreeksen. **Bouw je een eigen product
-of app, gebruik dan de [REST-API](#beginnen)**; de connector is geen sleutelloze weg
-naar dezelfde data.
-
-**Tools**
-
-| Tool | Wat |
-|---|---|
-| `search` | Zoek op product- of merknaam. Geeft merkpagina's en producten, elk met een `id`. Een EAN als zoekterm wordt niet aangenomen. |
-| `fetch` | Haal een resultaat op met zijn `id`. |
-| `show_products` | Dezelfde producten als kaarten met foto, voor clients die een widget tonen. Alleen Nederland en België. |
-| `price_recipe` | De ingrediënten van een recept, per supermarkt het totaal met hoeveel ingrediënten gevonden zijn. Hooguit 20 regels per aanroep, alleen Nederland en België. Regels in het Nederlands, in België ook in het Frans. |
-
-| Id | Geeft |
-|---|---|
-| `merk:{slug}` | De aanbiedingen van een merk, eerst de lopende, dan de komende, elk goedkoopste eerst |
-| `merk:{slug}:{n}` | Pagina `n` daarvan; het antwoord noemt het id van de volgende pagina zolang er meer zijn |
-| `product:{id}` | Prijs, geldigheid, laagste actieprijs van de afgelopen zes maanden, en de prijs bij andere supermarkten |
-| `schap:{zoekterm}` | Per supermarkt de goedkoopste gewone prijs, ook zonder actie |
-
-Gebruik de id's die `search` teruggeeft; zelf samenstellen werkt, maar de vorm kan
-veranderen. Een afgelopen actie geeft een antwoord dat zegt dat ze voorbij is (met de
-gewone prijs als de keten die nog rekent), een onbekend id een foutmelding.
-
-**Limieten.** Zonder key geldt een daglimiet per afzender, binnen een daglimiet die alle
-agents van derden delen. Met een key heb je een eigen daglimiet, naar je plan. Is een
-limiet op, dan zegt het antwoord dat en wat je kunt doen.
-
-**Bronvermelding.** Elk antwoord bevat een bronregel met link; laat die staan als je
-het antwoord aan een gebruiker toont. De
-[API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden) gelden ook hier.
+**Verder lezen:** [docs/mcp.md](docs/mcp.md), met alle parameters, voorbeelden en grenzen.
 
 ## Winkels in de buurt (OpenStreetMap)
 
@@ -327,26 +262,7 @@ het antwoord aan een gebruiker toont. De
 dichtstbijzijnde eerst, met hun OpenStreetMap-id en adres. Gratis en zonder key, op elke
 winkel (`www.prijsprofeet.nl`, `.be`, `.de`, `.fr`).
 
-```bash
-curl -s -X POST https://www.prijsprofeet.nl/api/v1/stores/search \
-  -H 'Content-Type: application/json' \
-  -d '{"postcode": "1012", "radius_km": 2, "type": "supermarket"}'
-```
-
-- `postcode`: alleen de cijfers. Of stuur `lat` en `lon`: die worden meteen het
-  dichtstbijzijnde postcodemiddelpunt en worden nergens bewaard. De afstand is daarom
-  altijd gemeten vanaf dat middelpunt.
-- `radius_km` 0,5 tot 25 (standaard 5), `type` `supermarket`, `drugstore` of `all`.
-  Maximaal 200 winkels per antwoord (`truncated`).
-- `compared` zegt of we de prijzen van die keten vergelijken; dan staat de sleutel voor
-  `retailer=` in `retailer`.
-
-**Licentie.** De winkellijst komt uit OpenStreetMap en is een database onder de
-[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), niet onder onze
-API-voorwaarden. Je mag hem bewaren en delen, met de vermelding
-"© OpenStreetMap-bijdragers" en onder dezelfde licentie voor wat je ervan afleidt. De
-volledige lijst per land staat in [`winkellocaties/`](winkellocaties/). Prijzen staan nooit
-in dit antwoord.
+**Verder lezen:** [docs/winkels-in-de-buurt.md](docs/winkels-in-de-buurt.md), met alle parameters, voorbeelden en grenzen.
 
 ## Terugroepacties
 
@@ -355,26 +271,7 @@ dagen, elk uur bijgewerkt. Gratis en zonder key, buiten de SLA. De host bepaalt 
 `www.prijsprofeet.nl` geeft de meldingen van de NVWA, `www.prijsprofeet.fr` die van
 RappelConso.
 
-```bash
-curl -s 'https://www.prijsprofeet.nl/api/v1/recalls?food=true'
-```
-
-- `ean` geeft alleen meldingen met precies die barcode, `food` alleen voedsel (`true`) of
-  alleen andere producten (`false`).
-- **Koppel alleen op de exacte barcode en toon `affected` erbij**: een terugroepactie geldt
-  meestal voor een paar partijen, niet voor elke verpakking. `eans_complete: false` betekent
-  dat de melding geen barcode noemt, of een die we niet konden gebruiken.
-- **Geen melding betekent niet dat een product veilig is.** De officiële melding achter
-  `url` is leidend.
-- Vervang je kopie in plaats van aan te vullen: een melding die uit de lijst verdwijnt is
-  ingetrokken of ouder dan 90 dagen.
-- België en Duitsland geven een 404, want daar hebben we nog geen bron die we mogen
-  gebruiken. Konden we een bron een dag niet lezen, dan krijg je een 503. Een lege lijst
-  betekent dus altijd dat er geen melding past.
-- De Nederlandse lijst begint op 25 november 2026.
-
-**Licentie.** De meldingen zijn van de overheid en vallen onder de licentie in `source`.
-Noem de bron en `read_at`, en wek niet de indruk dat de overheid je product aanbeveelt.
+**Verder lezen:** [docs/terugroepacties.md](docs/terugroepacties.md), met alle parameters, voorbeelden en grenzen.
 
 ## Datasets
 
@@ -404,114 +301,7 @@ Wil je weten wat de ingrediënten van een recept of een boodschappenlijst per ke
 Stuur de regels in één verzoek. Je krijgt per regel per keten het product
 dat er het best bij past, met de gewone schapprijs, plus twee alternatieven:
 
-```bash
-curl -X POST https://www.prijsprofeet.nl/api/v1/match/ingredients \
-  -H "X-API-Key: $PRIJSPROFEET_KEY" -H "Content-Type: application/json" \
-  -d '{"lines": ["2 uien", "500 g spaghetti", {"name": "tenen knoflook", "value": 4, "unitCode": "H87"}]}'
-```
-
-```json
-{
-  "country": "nl",
-  "valid_until": "2026-11-06T04:30:00+01:00",
-  "lines_counted": 3,
-  "lines": [
-    {
-      "index": 0,
-      "line": "2 uien",
-      "status": "found",
-      "optional": false,
-      "interpreted": {"terms": ["uien"], "amount": {"value": 2.0, "unit": "stuk"}, "organic": false},
-      "retailers": {
-        "albert_heijn": [
-          {"name": "AH Gele uien", "brand": "AH", "quantity": "3 stuks",
-           "pack_size": {"value": 3.0, "unit": "stuk"}, "price": 0.89,
-           "unit_price": 0.3, "unit": "stuk", "packs": 1, "line_price": 0.89,
-           "shelf_id": "525847", "ean": "8718907615778", "product_url": "…", "image_url": "…"}
-        ]
-      }
-    }
-  ],
-  "retailers": [
-    {"retailer": "albert_heijn", "name": "Albert Heijn", "lines_found": 3, "lines_total": 3, "total_price": 2.72}
-  ],
-  "retailers_without_shelf_prices": ["lidl"]
-}
-```
-
-Ingekort tot één regel en één keten; prijzen van 5 november 2026.
-
-**Nederland en België.** Het werkt op beide winkels: `www.prijsprofeet.nl` geeft de
-Nederlandse ketens, `www.prijsprofeet.be` de Belgische (`"country": "be"`, met onder meer
-Colruyt, Albert Heijn (BE), Delhaize en Aldi (BE)). Op `www.prijsprofeet.be` mogen de
-regels ook Frans zijn: stuur dan `"line_language": "fr"` mee (op `www.prijsprofeet.nl` geeft
-dat een `422`).
-
-**Gemeten.** Op blinde sets receptregels die we vooraf niet zagen, koos de route het juiste
-hoofdproduct voor 94,5% van de Nederlandse, 93,8% van de Vlaamse en 93,4% [90,1–95,6%] van
-de Franse regels (december 2026). Lees een totaal toch altijd naast `lines_found` en
-`lines_total`.
-
-**Regels zijn Nederlands.** Engelse en Duitse regels kan de route nog niet lezen: vertaal ze
-eerst naar het Nederlands, anders krijg je vaak een verkeerd product. Een regel is tekst (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) of een object in de
-vorm van schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optioneel `note`
-(wordt niet doorzocht) en `optional`. Als `unitCode` gebruik je `GRM`, `KGM`, `MLT`, `LTR`
-of `H87` (stuks), of de keukenmaten `el`, `tl` en `snufje`. Een andere maat zet je in de
-naam met `H87`: `{"name": "tenen knoflook", "value": 4, "unitCode": "H87"}`. Een onbekende
-`unitCode` geeft een `422` die de regel noemt.
-
-**Hoe we rekenen.** Bij een gewicht, volume of aantal kiezen we de verpakking die het
-dichtst bij de gevraagde hoeveelheid ligt, naar boven afgerond op hele verpakkingen
-(`packs`). Een keukenmaat (`el`, `teen`, `takje`, `snufje`) zegt niets over wat je koopt:
-dan nemen we één keer de kleinste verpakking, en `amount` is `null`. "4 tenen knoflook" is
-dus één verpakking knoflook. Zonder het woord "tenen" lezen we 4 stuks knoflook.
-
-**Lopende acties.** Loopt er op het gekozen artikel een actie, dan staat die ernaast in een
-blok `promo`, en heeft elke keten naast `total_price` (altijd de schapprijs) een tweede
-totaal `promo_total`, plus `lines_with_promo`. De keuze van het product verandert er niet
-door. Alleen acties die voor iedereen gelden en goedkoper zijn dan de schapprijs: een
-klantenkaartprijs en een actie alleen online tellen niet mee. Een meerkoop ("1+1 gratis",
-"3 voor € 5") telt alleen voor volle bundels; koopt de regel er minder, dan staat het blok
-er met `applied: false` en zeggen `multi_buy_quantity` en `multi_buy_price` wat het bij dat
-aantal kost. Een combinatie over regels heen rekenen we niet mee (`promo_group_id` staat
-erbij), en ketens zonder schapprijzen staan er ook met hun acties niet in. `valid_until`
-valt niet na het einde van de eerst aflopende actie.
-
-**Is deze verpakking groter dan ik nodig heb?** Dat beslis je zelf, met `pack_size`: de
-verpakkingsmaat als getal, in dezelfde eenheid als `interpreted.amount`, en `null` als de
-keten geen leesbare maat noemt. Deel hem door de gevraagde hoeveelheid en kies je eigen
-drempel. Wij zetten er geen vlaggetje bij, en dat is een meting: over 1.643 door
-testpartners beoordeelde producten is een verpakking bij 55% minstens twee keer de
-gevraagde hoeveelheid, en negen van de tien keer is dat gewoon de normale verpakking — een
-liter zonnebloemolie voor 15 ml koop je nu eenmaal zo. Een waarschuwing van ons zou dus bij
-meer dan de helft van je regels staan en meestal onterecht zijn.
-
-**Een vorm die een apparaat vraagt valt af.** Een regel om koffie of espresso levert geen
-capsules, cups of pads, en geen kant-en-klare koffie met melk of suiker; gemalen koffie,
-oploskoffie en bonen blijven, en een blikje zonder suiker en zonder melk ook. Vraagt de
-regel zelf om die vorm ("20 koffiecapsules"), dan krijg je hem wel. Zo werkt het ook voor
-brood: een regel om brood levert geen stokbrood of broodje, tenzij je dat vraagt.
-
-**Het totaal** per keten is de som van `line_price` over de gevonden regels. Lees het altijd
-naast `lines_found` van `lines_total`: een totaal over 7 van 12 regels is geen mandjesprijs.
-Optionele regels en wat niet te koop is (`"status": "not_for_sale"`, zoals kraanwater) tellen
-niet mee. Ketens zonder schapprijzen staan in `retailers_without_shelf_prices`.
-
-**Limieten.** Hooguit 50 regels per verzoek en 10.000 verschillende regels per key per
-dag. Staat dezelfde regel twee keer in één verzoek, dan telt hij één keer; in het antwoord
-en het totaal staat hij twee keer. Of je regels in één verzoek stuurt of los, voor de
-daglimiet maakt het niet uit. In één verzoek is wel sneller, en de limiet per minuut telt
-verzoeken.
-
-**Cachen.** De prijzen worden elke nacht ververst. Een antwoord blijft geldig tot
-`valid_until`: cache het tot dan, per recept. Zo betaal je per recept en niet per bezoeker.
-
-**Privacy.** Een lijst kan iets over iemand zeggen. Stuur de regels alleen in de body,
-vanaf je server. We bewaren ze niet en ze staan in geen enkele log. We tellen alleen het
-aantal.
-
-Voor Pro en Business, en voor een Pro-proef, zonder aanmelding. Met een gratis key geeft de
-route een `403`.
+**Verder lezen:** [docs/receptregels.md](docs/receptregels.md), met alle parameters, voorbeelden en grenzen.
 
 ## Melding na de nachtrun
 
@@ -521,50 +311,7 @@ synchroniseren? Zet hem aan in je
 https-URL op. Elke ochtend rond 07:05, na onze versheidsmeting, sturen we daar één
 POST naartoe:
 
-```json
-{
-  "type": "nachtrun.gemeten",
-  "test": false,
-  "day": "2026-10-10",
-  "chains": [
-    {"retailer": "albert_heijn", "name": "Albert Heijn", "country": "nl", "fresh": true},
-    {"retailer": "jumbo", "name": "Jumbo", "country": "nl", "fresh": false}
-  ]
-}
-```
-
-`fresh` is dezelfde versheidsmeting als op [status.prijsprofeet.nl](https://status.prijsprofeet.nl):
-de acties van die keten zijn vannacht ververst en compleet. De melding noemt elke keten van beide
-winkels; filter op `country` als je er maar één gebruikt.
-
-**Controleer de handtekening.** Elke melding draagt de headers `webhook-id`,
-`webhook-timestamp` en `webhook-signature`, volgens
-[Standard Webhooks](https://www.standardwebhooks.com/). Het geheim (`whsec_…`) staat in je
-account. Elke Standard Webhooks- of Svix-bibliotheek kan hem controleren, of zelf:
-
-```python
-import base64, hashlib, hmac
-
-def is_echt(secret: str, headers: dict, body: bytes) -> bool:
-    key = base64.b64decode(secret.removeprefix("whsec_"))
-    signed = f"{headers['webhook-id']}.{headers['webhook-timestamp']}.".encode() + body
-    expected = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
-    return any(
-        hmac.compare_digest(sig.partition(",")[2], expected)
-        for sig in headers["webhook-signature"].split()
-    )
-```
-
-Controleer ook dat `webhook-timestamp` niet ouder is dan een paar minuten.
-
-**Wat we verwachten:** een 2xx binnen 10 seconden. Een doorverwijzing volgen we niet.
-Lukt het niet, dan proberen we het na 1, 5 en 30 minuten opnieuw. Na 5 nachten op rij
-zonder geslaagde melding zetten we hem uit; je ziet dat in je account en zet hem daar
-weer aan. Met *Testmelding sturen* in je account krijg je meteen een melding met
-`"test": true`.
-
-Voor alle plannen. Sinds 5 november 2026 is de melding geen bèta meer: een breaking
-change kondigen we 30 dagen van tevoren aan ([art. 10](https://www.prijsprofeet.nl/api-voorwaarden)).
+**Verder lezen:** [docs/nachtrun-melding.md](docs/nachtrun-melding.md), met alle parameters, voorbeelden en grenzen.
 
 ## Datafouten melden
 
@@ -572,32 +319,7 @@ Ziet een gebruiker van je app een prijs, verpakkingsmaat, naam of vergelijking d
 klopt, of loopt een actie niet meer? Laat hem dat bij ons melden: wij kunnen de bron
 repareren, en dan klopt het voor iedereen. Gratis, zonder key en zonder aanmelding.
 
-**Een knop in je app.** Laat een knop "Klopt er iets niet?" ons formulier openen:
-
-```
-https://www.prijsprofeet.nl/melden/?product_id=<product_id>&bron=<je partner-id>
-```
-
-(`www.prijsprofeet.be` voor Belgische data.) Je gebruiker kiest daar wat er mis is; we
-vragen geen naam of e-mailadres. `bron` gebruiken we alleen voor statistiek. Zo staat er
-geen key op het toestel.
-
-**Vanaf je server.** Liever alles in je eigen interface? Stuur de melding naar
-`POST /api/v1/reports`. Je noemt één rij (een `product_id`, of een schaprij als
-`retailer` + `shelf_id`; met `compared_retailer` de rij van een andere keten op de
-vergelijking) en kiest in `field` wat er mis is. De toegestane waarden staan in de
-[OpenAPI-spec](openapi.json). Er is bewust geen vrij tekstveld, dus een melding bevat
-geen persoonsgegevens. Zonder key 10 meldingen per uur en 30 per dag per IP-adres, met
-een key de limiet van je plan.
-
-**De status opvragen.** Met het `id` uit het antwoord geeft `GET /api/v1/reports/{id}`
-de stand: `open`, `confirmed` (het klopt niet, de reparatie volgt), `resolved` (onze data
-klopt nu) of `rejected` (geen fout gevonden), met `reported_at` en `resolved_at`. Vraag
-het op bij de winkel waar je meldde. Met een key geeft `GET /api/v1/reports` al je eigen
-meldingen, nieuwste eerst.
-
-Voor iedereen, ook zonder key. Een breaking change aan deze routes kondigen we aan zoals
-bij elk ander endpoint (zie [Wijzigingen](#wijzigingen)).
+**Verder lezen:** [docs/datafouten-melden.md](docs/datafouten-melden.md), met alle parameters, voorbeelden en grenzen.
 
 ## Wijzigingen
 
