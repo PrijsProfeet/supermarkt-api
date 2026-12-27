@@ -21,7 +21,7 @@ are on `https://www.prijsprofeet.de/api/v1/…`, for now from Aldi Süd, Aldi No
 
 > **Want to follow changes?** Set this repo to *Watch → Releases* — the button at the top
 > right, then **Custom → Releases**. You get one release a week with every change from the
-> [changelog](CHANGELOG.md), and a release right away when you need to act (**Actie nodig**).
+> [changelog](CHANGELOG.en.md), and a release right away when you need to act (**Action needed**).
 
 **Contents:** [What this is](#what-this-is--and-what-it-isnt) ·
 [Chains](#chains) · [Getting started](#getting-started) ·
@@ -323,7 +323,7 @@ and then it is right for everyone. Free, no key and no sign-up.
 
 New fields, new chains and better coverage are rolled out without announcement.
 **Breaking changes on a paid endpoint are announced at least 30 days in advance** — by
-email to paying customers, and here in [`CHANGELOG.md`](CHANGELOG.md). Set the repo to
+email to paying customers, and here in [`CHANGELOG.en.md`](CHANGELOG.en.md). Set the repo to
 *Watch → Releases* if you want to follow that.
 
 ## Questions and problems

@@ -2,7 +2,7 @@
 
 Wijzigingen aan de publieke API van [PrijsProfeet](https://www.prijsprofeet.nl/api).
 De meest recente staan ook op [/api](https://www.prijsprofeet.nl/api#wat-is-nieuw);
-dit is het volledige archief.
+dit is het volledige archief. English: [CHANGELOG.en.md](CHANGELOG.en.md), from 1 December 2026.
 
 Elke wijziging staat hier op de dag zelf. Een **GitHub Release** komt één keer per week,
 op maandag, met alle wijzigingen sinds de vorige release. Een wijziging waarvoor je iets

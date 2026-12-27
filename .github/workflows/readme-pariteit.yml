@@ -16,6 +16,8 @@ on:
     paths:
       - "README.md"
       - "README.en.md"
+      - "CHANGELOG.md"
+      - "CHANGELOG.en.md"
       - "docs/**"
       - ".github/scripts/readme_pariteit.py"
       - ".github/workflows/readme-pariteit.yml"
@@ -26,6 +28,8 @@ on:
     paths:
       - "README.md"
       - "README.en.md"
+      - "CHANGELOG.md"
+      - "CHANGELOG.en.md"
       - "docs/**"
       - ".github/scripts/readme_pariteit.py"
       - ".github/workflows/readme-pariteit.yml"

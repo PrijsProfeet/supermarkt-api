@@ -3,8 +3,12 @@
 # CHANGELOG.md en openapi.json blijven per wijziging meteen bijgewerkt. Alleen de
 # GitHub Release (en dus de melding aan wie de repo volgt) komt hier één keer per
 # week. Een wijziging met het label "Actie nodig" krijgt daarnaast meteen een eigen
-# release, met de hand; deze workflow neemt die sectie daarna niet opnieuw mee,
+# release, met de hand en in beide talen; deze workflow neemt die sectie daarna niet opnieuw mee,
 # want hij kijkt alleen naar wat sinds de nieuwste release-tag is bijgekomen.
+#
+# De release is tweetalig: onder de Nederlandse secties staan dezelfde secties uit
+# CHANGELOG.en.md. Een ontbrekende vertaling laat de run falen, vóór er iets is
+# gepubliceerd.
 
 name: Wekelijkse release
 
@@ -52,20 +56,36 @@ jobs:
           def heading(section):
               return section.splitlines()[0].strip()
 
+          sys.path.insert(0, ".github/scripts")
+          from readme_pariteit import controleer_changelog
+
           vorige = {heading(s) for s in sections(open("/tmp/vorige.md", encoding="utf-8").read())}
-          nieuw = [s for s in sections(open("CHANGELOG.md", encoding="utf-8").read()) if heading(s) not in vorige]
+          nl_tekst = open("CHANGELOG.md", encoding="utf-8").read()
+          en_tekst = open("CHANGELOG.en.md", encoding="utf-8").read()
+          nl = sections(nl_tekst)
+          plekken = [i for i, s in enumerate(nl) if heading(s) not in vorige]
+          nieuw = [nl[i] for i in plekken]
           if not nieuw:
               print(f"Niets nieuw sinds {sys.argv[1]}; geen release.")
               sys.exit(0)
+          fouten = controleer_changelog(nl_tekst, en_tekst)
+          if fouten:
+              sys.exit("::error::" + " ".join(fouten))
+          # Zelfde plek in beide bestanden: dat controleert controleer_changelog.
+          en = sections(en_tekst)
+          engels = [en[i] for i in plekken]
           with open("/tmp/release.md", "w", encoding="utf-8") as f:
-              f.write("\n\n".join(nieuw) + "\n")
+              f.write("*English version below.*\n\n" + "\n\n".join(nieuw))
+              f.write("\n\n---\n\n# English\n\n" + "\n\n".join(engels) + "\n")
+          with open("/tmp/aantal", "w", encoding="utf-8") as f:
+              f.write(str(len(nieuw)))
           print(f"{len(nieuw)} nieuwe sectie(s) sinds {sys.argv[1]}.")
           PY
           if [ ! -f /tmp/release.md ]; then
             exit 0
           fi
-          # Geteld uit het bestand: $GITHUB_ENV geldt pas in de volgende stap.
-          aantal="$(grep -c '^## ' /tmp/release.md)"
+          # Uit een bestand: $GITHUB_ENV geldt pas in de volgende stap.
+          aantal="$(cat /tmp/aantal)"
           tag="$(date -u +%F)"
           n=1
           while gh release view "$tag" >/dev/null 2>&1; do
@@ -74,6 +94,6 @@ jobs:
           done
           gh release create "$tag" \
             --target "$GITHUB_SHA" \
-            --title "Week tot $(date -u +%F): ${aantal} wijziging(en)" \
+            --title "Week tot/to $(date -u +%F): ${aantal} wijziging(en)/change(s)" \
             --notes-file /tmp/release.md
           echo "Release ${tag} gemaakt."
