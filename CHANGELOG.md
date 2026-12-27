@@ -22,6 +22,21 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-27 · Alleen documentatie
+
+**API-voorwaarden versie 1.23: wat er na een Pro-proef gebeurt.**
+
+- Artikel 5 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden) zegt nu wat
+  de API al deed: na de proef werkt je key door op Gratis. Er stond dat hij op de einddatum
+  stopte.
+- De verwijderplicht is ruimer. Na de proef verwijder je binnen 14 dagen alleen de data die je
+  met de Pro-functies hebt opgehaald. Wat ook bij Gratis hoort, zoals de aanbiedingen, mag je
+  houden zolang je de API op Gratis gebruikt. Sluit je aansluitend Pro of Business af, dan mag
+  je alles houden zolang dat plan loopt.
+- Artikel 15 noemt nu ook onze mails bij het begin en einde van een proef.
+
+De API zelf verandert niet. Geen actie nodig.
+
 ## 2026-12-26 · Uitbreiding
 
 **`POST /api/v1/match/ingredients` is uit de bèta.**

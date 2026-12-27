@@ -9,9 +9,9 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 # API-voorwaarden
 
-Versie 1.22, 25 december 2026
+Versie 1.23, 27 december 2026
 
-> **Samenvatting.** Je mag onze data gebruiken om je eigen product te bouwen. Je mag er geen kopie van onze database mee opbouwen, de ruwe data niet doorverkopen, en na afloop van een proefperiode of abonnement verwijder je de opgeslagen data. Prijsdata is indicatief; controleer bij de retailer.
+> **Samenvatting.** Je mag onze data gebruiken om je eigen product te bouwen. Je mag er geen kopie van onze database mee opbouwen, de ruwe data niet doorverkopen, en na afloop van een proefperiode verwijder je de Pro-data, na afloop van een abonnement alle opgeslagen data. Prijsdata is indicatief; controleer bij de retailer.
 
 ## 1. Wie zijn wij
 
@@ -62,11 +62,13 @@ Een key is persoonlijk voor jou of je organisatie. Daarbij geldt:
 Op verzoek geven we een **proefperiode van 14 dagen** met Pro-functionaliteit, gratis en zonder betaalgegevens. Daarvoor gelden een paar extra regels:
 
 - De proef is bedoeld om te **evalueren**, niet om er een product mee in productie te draaien of om er commercieel voordeel uit te halen.
-- De proef loopt **automatisch af**. De key stopt op de einddatum met werken; wij hoeven niets op te zeggen en jij ook niet.
+- De proef loopt **automatisch af**; wij hoeven niets op te zeggen en jij ook niet. Vanaf de einddatum werkt je key door op het plan Gratis, met de toegang, de limiet en de regels die daarbij horen (artikel 3). De Pro-functies stoppen dan.
 - Eén proefperiode per organisatie. Een proef gaat alleen over in een betaald plan als je daar expliciet mee instemt. Er wordt niets automatisch omgezet of afgeschreven.
 - Tijdens de proef gelden geen beschikbaarheidsgaranties en is onze aansprakelijkheid uitgesloten voor zover de wet dat toestaat.
 
-> **Verwijderplicht na afloop.** Binnen **14 dagen** na het einde van de proefperiode verwijder je alle via de API verkregen data uit je systemen, inclusief caches, kopieën, exports en back-ups voor zover technisch mogelijk. Je mag de data uit een proef dus niet houden of blijven gebruiken nadat de proef is afgelopen. Op ons verzoek bevestig je de verwijdering schriftelijk. Deze plicht geldt ook na beëindiging van een betaald plan (artikel 7).
+> **Verwijderplicht na afloop.** Binnen **14 dagen** na het einde van de proefperiode verwijder je alle data die je met de Pro-functies hebt opgehaald uit je systemen, inclusief caches, kopieën, exports en back-ups voor zover technisch mogelijk. Je mag die data dus niet houden of blijven gebruiken. Op ons verzoek bevestig je de verwijdering schriftelijk.
+>
+> Data die ook bij Gratis hoort, zoals de aanbiedingen, mag je houden zolang je de API op Gratis blijft gebruiken. Sluit je aansluitend Pro of Business af, dan mag je alle data uit de proef houden zolang dat plan loopt. Voor data uit een proef gaat deze regeling voor op artikel 7. Na het einde van een betaald plan geldt artikel 7.
 
 ## 6. Wat je met de data mag en niet mag
 
@@ -185,7 +187,7 @@ De data die de API *teruggeeft* (producten, prijzen, aanbiedingen) bevat **geen 
 
 Bouw je server-side, dan is dat ook voor je limiet de betere keuze: met een key telt die op je key in plaats van op één gedeeld IP-adres (artikel 3).
 
-Van afnemers met een key houden we wel gegevens bij: je partnernaam, het **e-mailadres** waarmee je de key hebt aangevraagd (plus de eventuele site of repo die je daarbij opgaf), je plan en limieten, en per verzoek je partner-id, het tijdstip en het endpoint, voor facturatie, limieten, misbruikdetectie en support. We gebruiken dat e-mailadres om je te bereiken over de API zelf: storingen, breaking changes en releasenotes. Geen reclame, en je zit er niet mee in een nieuwsbrief. Toegangslogs bewaren we 30 dagen. Je API-key bewaren we alleen als hash. Zie [Privacy & Cookiebeleid](https://www.prijsprofeet.nl/privacy), artikel 8.
+Van afnemers met een key houden we wel gegevens bij: je partnernaam, het **e-mailadres** waarmee je de key hebt aangevraagd (plus de eventuele site of repo die je daarbij opgaf), je plan en limieten, en per verzoek je partner-id, het tijdstip en het endpoint, voor facturatie, limieten, misbruikdetectie en support. We gebruiken dat e-mailadres om je te bereiken over de API zelf: storingen, breaking changes, releasenotes en het begin en einde van je proef. Geen reclame, en je zit er niet mee in een nieuwsbrief. Toegangslogs bewaren we 30 dagen. Je API-key bewaren we alleen als hash. Zie [Privacy & Cookiebeleid](https://www.prijsprofeet.nl/privacy), artikel 8.
 
 ## 16. Wijziging van deze voorwaarden
 

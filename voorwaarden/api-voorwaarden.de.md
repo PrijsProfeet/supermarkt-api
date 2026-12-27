@@ -13,9 +13,9 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Diese Übersetzung dient nur der Information. Weichen Übersetzung und niederländischer Text voneinander ab, gilt der niederländische Text. Lesen Sie den [maßgeblichen niederländischen Text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.22, 25. Dezember 2026
+Version 1.23, 27. Dezember 2026
 
-> **Zusammenfassung.** Sie dürfen unsere Daten nutzen, um Ihr eigenes Produkt zu bauen. Sie dürfen damit keine Kopie unserer Datenbank aufbauen und die Rohdaten nicht weiterverkaufen, und nach Ende einer Testphase oder eines Abonnements löschen Sie die gespeicherten Daten. Preisdaten sind indikativ; prüfen Sie beim Händler nach.
+> **Zusammenfassung.** Sie dürfen unsere Daten nutzen, um Ihr eigenes Produkt zu bauen. Sie dürfen damit keine Kopie unserer Datenbank aufbauen und die Rohdaten nicht weiterverkaufen, und nach Ablauf einer Testphase löschen Sie die Pro-Daten, nach Ablauf eines Abonnements alle gespeicherten Daten. Preisdaten sind indikativ; prüfen Sie beim Händler nach.
 
 ## 1. Wer wir sind
 
@@ -66,11 +66,13 @@ Ein Key ist persönlich für Sie oder Ihre Organisation. Dabei gilt:
 Auf Anfrage gewähren wir eine **Testphase von 14 Tagen** mit Pro-Funktionalität, kostenlos und ohne Zahlungsdaten. Dafür gelten einige zusätzliche Regeln:
 
 - Der Test dient dazu, zu **evaluieren**, nicht dazu, ein Produkt damit im Produktivbetrieb zu betreiben oder daraus einen geschäftlichen Vorteil zu ziehen.
-- Der Test **läuft automatisch ab**. Der Key funktioniert am Enddatum nicht mehr; wir müssen nichts kündigen und Sie auch nicht.
+- Der Test **läuft automatisch ab**; wir müssen nichts kündigen und Sie auch nicht. Ab dem Enddatum funktioniert Ihr Key im Tarif Gratis weiter, mit dem Zugang, dem Limit und den Regeln, die dazugehören (Artikel 3). Die Pro-Funktionen enden dann.
 - Eine Testphase pro Organisation. Ein Test geht nur in einen kostenpflichtigen Tarif über, wenn Sie dem ausdrücklich zustimmen. Nichts wird automatisch umgestellt oder abgebucht.
 - Während des Tests gelten keine Verfügbarkeitsgarantien und unsere Haftung ist ausgeschlossen, soweit das Gesetz es zulässt.
 
-> **Löschpflicht nach Ablauf.** Innerhalb von **14 Tagen** nach Ende der Testphase löschen Sie alle über die API erhaltenen Daten aus Ihren Systemen, einschließlich Caches, Kopien, Exporten und Backups, soweit technisch möglich. Sie dürfen die Daten aus einem Test also nicht behalten oder weiter nutzen, nachdem der Test abgelaufen ist. Auf unsere Bitte bestätigen Sie die Löschung schriftlich. Diese Pflicht gilt auch nach Beendigung eines kostenpflichtigen Tarifs (Artikel 7).
+> **Löschpflicht nach Ablauf.** Innerhalb von **14 Tagen** nach Ende der Testphase löschen Sie alle Daten, die Sie mit den Pro-Funktionen abgerufen haben, aus Ihren Systemen, einschließlich Caches, Kopien, Exporten und Backups, soweit technisch möglich. Sie dürfen diese Daten also nicht behalten oder weiter nutzen. Auf unsere Bitte bestätigen Sie die Löschung schriftlich.
+>
+> Daten, die auch zu Gratis gehören, etwa die Angebote, dürfen Sie behalten, solange Sie die API im Tarif Gratis weiter nutzen. Schließen Sie im Anschluss Pro oder Business ab, dürfen Sie alle Daten aus dem Test behalten, solange dieser Tarif läuft. Für Daten aus einem Test hat diese Regelung Vorrang vor Artikel 7. Nach dem Ende eines kostenpflichtigen Tarifs gilt Artikel 7.
 
 ## 6. Was Sie mit den Daten tun dürfen und was nicht
 
@@ -189,7 +191,7 @@ Die Daten, die die API *zurückgibt* (Produkte, Preise, Angebote), enthalten **k
 
 Bauen Sie serverseitig, ist das auch für Ihr Limit die bessere Wahl: Mit einem Key zählt es auf Ihren Key statt auf eine gemeinsame IP-Adresse (Artikel 3).
 
-Von Kunden mit Key speichern wir dagegen Daten: Ihren Partnernamen, die **E-Mail-Adresse**, mit der Sie den Key beantragt haben (plus die gegebenenfalls angegebene Website oder das Repo), Ihren Tarif und Ihre Limits sowie pro Anfrage Ihre Partner-ID, den Zeitpunkt und den Endpoint, für Abrechnung, Limits, Missbrauchserkennung und Support. Diese E-Mail-Adresse nutzen wir, um Sie zur API selbst zu erreichen: Störungen, Breaking Changes und Release Notes. Keine Werbung, und Sie landen dadurch nicht in einem Newsletter. Zugriffsprotokolle bewahren wir 30 Tage auf. Ihren API-Key speichern wir nur als Hash. Siehe [Datenschutz- und Cookie-Richtlinie](https://www.prijsprofeet.nl/privacy), Artikel 8.
+Von Kunden mit Key speichern wir dagegen Daten: Ihren Partnernamen, die **E-Mail-Adresse**, mit der Sie den Key beantragt haben (plus die gegebenenfalls angegebene Website oder das Repo), Ihren Tarif und Ihre Limits sowie pro Anfrage Ihre Partner-ID, den Zeitpunkt und den Endpoint, für Abrechnung, Limits, Missbrauchserkennung und Support. Diese E-Mail-Adresse nutzen wir, um Sie zur API selbst zu erreichen: Störungen, Breaking Changes, Release Notes sowie Beginn und Ende Ihres Tests. Keine Werbung, und Sie landen dadurch nicht in einem Newsletter. Zugriffsprotokolle bewahren wir 30 Tage auf. Ihren API-Key speichern wir nur als Hash. Siehe [Datenschutz- und Cookie-Richtlinie](https://www.prijsprofeet.nl/privacy), Artikel 8.
 
 ## 16. Änderung dieser Bedingungen
 

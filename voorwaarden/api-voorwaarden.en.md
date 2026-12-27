@@ -12,9 +12,9 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > This translation is for information only. If the translation and the Dutch text differ, the Dutch text prevails. Read the [governing Dutch text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.22, 25 December 2026
+Version 1.23, 27 December 2026
 
-> **Summary.** You may use our data to build your own product. You may not use it to build a copy of our database, you may not resell the raw data, and after a trial period or subscription ends you delete the data you stored. Price data is indicative; check with the retailer.
+> **Summary.** You may use our data to build your own product. You may not use it to build a copy of our database, you may not resell the raw data, and after a trial period you delete the Pro data; after a subscription you delete all stored data. Price data is indicative; check with the retailer.
 
 ## 1. Who we are
 
@@ -65,11 +65,13 @@ A key is personal to you or your organisation. The following applies:
 On request we give a **trial period of 14 days** with Pro functionality, free of charge and without payment details. A few extra rules apply:
 
 - The trial is meant to **evaluate**, not to run a product in production with it or to gain a commercial advantage from it.
-- The trial **expires automatically**. The key stops working on the end date; we do not have to cancel anything and neither do you.
+- The trial **expires automatically**; we do not have to cancel anything and neither do you. From the end date your key keeps working on the Free plan, with the access, the limit and the rules that go with it (article 3). The Pro features stop at that point.
 - One trial period per organisation. A trial only turns into a paid plan if you explicitly agree to that. Nothing is converted or charged automatically.
 - During the trial no availability guarantees apply and our liability is excluded to the extent the law allows.
 
-> **Duty to delete afterwards.** Within **14 days** after the end of the trial period you delete all data obtained through the API from your systems, including caches, copies, exports and backups as far as technically possible. So you may not keep or continue to use the data from a trial after the trial has ended. At our request you confirm the deletion in writing. This duty also applies after a paid plan ends (article 7).
+> **Duty to delete afterwards.** Within **14 days** after the end of the trial period you delete all data you retrieved with the Pro features from your systems, including caches, copies, exports and backups as far as technically possible. So you may not keep or continue to use that data. At our request you confirm the deletion in writing.
+>
+> Data that is also part of Free, such as the offers, you may keep for as long as you go on using the API on Free. If you take out Pro or Business directly afterwards, you may keep all data from the trial for as long as that plan runs. For data from a trial, this arrangement takes precedence over article 7. After the end of a paid plan, article 7 applies.
 
 ## 6. What you may and may not do with the data
 
@@ -188,7 +190,7 @@ The data the API *returns* (products, prices, offers) contains **no personal dat
 
 If you build server-side, that is also the better choice for your limit: with a key it counts on your key instead of on one shared IP address (article 3).
 
-We do keep data about customers with a key: your partner name, the **email address** with which you requested the key (plus the site or repo you may have given with it), your plan and limits, and per request your partner id, the time and the endpoint, for invoicing, limits, abuse detection and support. We use that email address to reach you about the API itself: outages, breaking changes and release notes. No advertising, and you are not put on a newsletter. We keep access logs for 30 days. We only store your API key as a hash. See [Privacy & Cookie Policy](https://www.prijsprofeet.nl/privacy), article 8.
+We do keep data about customers with a key: your partner name, the **email address** with which you requested the key (plus the site or repo you may have given with it), your plan and limits, and per request your partner id, the time and the endpoint, for invoicing, limits, abuse detection and support. We use that email address to reach you about the API itself: outages, breaking changes, release notes and the start and end of your trial. No advertising, and you are not put on a newsletter. We keep access logs for 30 days. We only store your API key as a hash. See [Privacy & Cookie Policy](https://www.prijsprofeet.nl/privacy), article 8.
 
 ## 16. Changes to these terms
 

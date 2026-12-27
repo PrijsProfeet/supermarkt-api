@@ -13,9 +13,9 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Cette traduction est fournie à titre informatif. En cas de différence entre la traduction et le texte néerlandais, le texte néerlandais prévaut. Lisez le [texte néerlandais qui fait foi](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.22, 25 décembre 2026
+Version 1.23, 27 décembre 2026
 
-> **Résumé.** Vous pouvez utiliser nos données pour développer votre propre produit. Vous ne pouvez pas les utiliser pour constituer une copie de notre base de données, vous ne pouvez pas revendre les données brutes, et à la fin d’une période d’essai ou d’un abonnement vous supprimez les données stockées. Les prix sont indicatifs ; vérifiez auprès de l’enseigne.
+> **Résumé.** Vous pouvez utiliser nos données pour développer votre propre produit. Vous ne pouvez pas les utiliser pour constituer une copie de notre base de données, vous ne pouvez pas revendre les données brutes, et à la fin d’une période d’essai, vous supprimez les données Pro ; à la fin d’un abonnement, vous supprimez toutes les données stockées. Les prix sont indicatifs ; vérifiez auprès de l’enseigne.
 
 ## 1. Qui nous sommes
 
@@ -66,11 +66,13 @@ Une clé est personnelle, pour vous ou votre organisation. À cet égard :
 Sur demande, nous accordons une **période d’essai de 14 jours** avec les fonctionnalités Pro, gratuite et sans coordonnées de paiement. Quelques règles supplémentaires s’appliquent :
 
 - L’essai est destiné à **évaluer**, pas à faire tourner un produit en production ni à en tirer un avantage commercial.
-- L’essai **expire automatiquement**. La clé cesse de fonctionner à la date de fin ; nous n’avons rien à résilier, et vous non plus.
+- L’essai **expire automatiquement** ; nous n’avons rien à résilier, et vous non plus. À partir de la date de fin, votre clé continue de fonctionner sur la formule Gratuit, avec l’accès, la limite et les règles qui s’y appliquent (article 3). Les fonctions Pro s’arrêtent alors.
 - Une période d’essai par organisation. Un essai ne devient une formule payante que si vous l’acceptez expressément. Rien n’est converti ni prélevé automatiquement.
 - Pendant l’essai, aucune garantie de disponibilité ne s’applique et notre responsabilité est exclue dans la mesure où la loi le permet.
 
-> **Obligation de suppression à la fin.** Dans les **14 jours** suivant la fin de la période d’essai, vous supprimez de vos systèmes toutes les données obtenues via l’API, y compris caches, copies, exports et sauvegardes dans la mesure du techniquement possible. Vous ne pouvez donc pas conserver ni continuer à utiliser les données d’un essai une fois celui-ci terminé. À notre demande, vous confirmez la suppression par écrit. Cette obligation s’applique aussi après la fin d’une formule payante (article 7).
+> **Obligation de suppression à la fin.** Dans les **14 jours** suivant la fin de la période d’essai, vous supprimez de vos systèmes toutes les données récupérées avec les fonctions Pro, y compris caches, copies, exports et sauvegardes dans la mesure du techniquement possible. Vous ne pouvez donc pas conserver ces données ni continuer à les utiliser. À notre demande, vous confirmez la suppression par écrit.
+>
+> Les données qui font aussi partie de Gratuit, comme les promotions, vous pouvez les conserver tant que vous continuez à utiliser l’API sur Gratuit. Si vous souscrivez Pro ou Business dans la foulée, vous pouvez conserver toutes les données de l’essai tant que cette formule est en cours. Pour les données d’un essai, cette règle prévaut sur l’article 7. Après la fin d’une formule payante, l’article 7 s’applique.
 
 ## 6. Ce que vous pouvez et ne pouvez pas faire avec les données
 
@@ -189,7 +191,7 @@ Les données que l’API *renvoie* (produits, prix, promotions) ne contiennent *
 
 Si vous développez côté serveur, c’est aussi le meilleur choix pour votre limite : avec une clé, elle se compte sur votre clé et non sur une adresse IP partagée (article 3).
 
-Nous conservons en revanche des données sur les clients avec une clé : votre nom de partenaire, l’**adresse e-mail** avec laquelle vous avez demandé la clé (plus le site ou le dépôt éventuellement indiqué), votre formule et vos limites, et par requête votre identifiant de partenaire, l’heure et l’endpoint, pour la facturation, les limites, la détection d’abus et l’assistance. Nous utilisons cette adresse e-mail pour vous joindre au sujet de l’API elle-même : pannes, modifications rompant la compatibilité et notes de version. Pas de publicité, et vous n’êtes pas inscrit à une newsletter. Nous conservons les journaux d’accès 30 jours. Nous ne conservons votre clé API que sous forme de hash. Voir la [Politique de confidentialité et de cookies](https://www.prijsprofeet.nl/privacy), article 8.
+Nous conservons en revanche des données sur les clients avec une clé : votre nom de partenaire, l’**adresse e-mail** avec laquelle vous avez demandé la clé (plus le site ou le dépôt éventuellement indiqué), votre formule et vos limites, et par requête votre identifiant de partenaire, l’heure et l’endpoint, pour la facturation, les limites, la détection d’abus et l’assistance. Nous utilisons cette adresse e-mail pour vous joindre au sujet de l’API elle-même : pannes, modifications rompant la compatibilité, notes de version, ainsi que le début et la fin de votre essai. Pas de publicité, et vous n’êtes pas inscrit à une newsletter. Nous conservons les journaux d’accès 30 jours. Nous ne conservons votre clé API que sous forme de hash. Voir la [Politique de confidentialité et de cookies](https://www.prijsprofeet.nl/privacy), article 8.
 
 ## 16. Modification des présentes conditions
 
