@@ -24,6 +24,19 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-28 · Uitbreiding
 
+**`GET /api/v1/recalls`: geen dubbele meldingen meer, en een onvolledige barcode wordt aangevuld.**
+
+- Op 28 december gaf de NVWA haar meldingen een nieuw id, waardoor de Nederlandse lijst
+  dezelfde melding twee keer kon bevatten. Elke melding staat er nu één keer in, onder het
+  `id` dat zij eerst had.
+- Soms ontbreekt in een Nederlandse melding het laatste cijfer van de barcode. We vullen het
+  aan als een keten dat product onder dezelfde naam en inhoud verkoopt. De barcode staat dan
+  in `eans`, en `eans_complete` is `false`.
+
+Geen actie nodig. Meer in [docs/terugroepacties.md](docs/terugroepacties.md).
+
+## 2026-12-28 · Uitbreiding
+
 **Receptregels ook in Duitsland: `POST /api/v1/match/ingredients` op `www.prijsprofeet.de`.**
 
 - De route werkt nu ook op `www.prijsprofeet.de`, voor Pro, Business en de Pro-proef, met

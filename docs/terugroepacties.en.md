@@ -15,7 +15,8 @@ curl -s 'https://www.prijsprofeet.nl/api/v1/recalls?food=true'
   other products (`false`).
 - **Match on the exact barcode only, and show `affected` with it**: a recall usually
   concerns a few batches, not every pack. `eans_complete: false` means the notice names no
-  barcode, or one we could not use.
+  barcode, or one we could not use. If only the last digit is missing, we complete it when a
+  chain sells the product under the same name and size; `eans_complete` is `false` then too.
 - **No notice does not mean a product is safe.** The official notice behind `url` is
   leading.
 - Replace your copy instead of adding to it: a notice that disappears from the list was

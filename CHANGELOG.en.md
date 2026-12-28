@@ -26,6 +26,18 @@ here.
 
 ## 2026-12-28 · Addition
 
+**`GET /api/v1/recalls`: no more duplicate notices, and an incomplete barcode is completed.**
+
+- On 28 December the NVWA gave its notices a new id, so the Dutch list could contain the same
+  notice twice. Every notice is now listed once, under the `id` it had first.
+- Sometimes a Dutch notice leaves out the last digit of the barcode. We complete it when a
+  chain sells that product under the same name and size. The barcode is then in `eans`, and
+  `eans_complete` is `false`.
+
+No action needed. More in [docs/terugroepacties.en.md](docs/terugroepacties.en.md).
+
+## 2026-12-28 · Addition
+
 **Recipe lines in Germany too: `POST /api/v1/match/ingredients` on `www.prijsprofeet.de`.**
 
 - The route now also works on `www.prijsprofeet.de`, for Pro, Business and the Pro trial,

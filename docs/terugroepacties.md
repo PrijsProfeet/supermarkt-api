@@ -15,7 +15,9 @@ curl -s 'https://www.prijsprofeet.nl/api/v1/recalls?food=true'
   alleen andere producten (`false`).
 - **Koppel alleen op de exacte barcode en toon `affected` erbij**: een terugroepactie geldt
   meestal voor een paar partijen, niet voor elke verpakking. `eans_complete: false` betekent
-  dat de melding geen barcode noemt, of een die we niet konden gebruiken.
+  dat de melding geen barcode noemt, of een die we niet konden gebruiken. Ontbreekt alleen
+  het laatste cijfer, dan vullen we dat aan als een keten het product onder dezelfde naam en
+  inhoud verkoopt; ook dan is `eans_complete` `false`.
 - **Geen melding betekent niet dat een product veilig is.** De officiële melding achter
   `url` is leidend.
 - Vervang je kopie in plaats van aan te vullen: een melding die uit de lijst verdwijnt is

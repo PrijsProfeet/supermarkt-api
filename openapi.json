@@ -9179,7 +9179,7 @@
             },
             "type": "array",
             "title": "Eans",
-            "description": "The barcodes in the notice, without leading zeros (8, 12 or 13 digits)."
+            "description": "The barcodes in the notice, without leading zeros (8, 12 or 13 digits). A barcode printed without its last digit is completed when a chain sells that product under the same name and size; `eans_complete` is then false."
           },
           "eans_complete": {
             "type": "boolean",
