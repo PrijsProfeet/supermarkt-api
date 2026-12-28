@@ -9098,6 +9098,27 @@
         ],
         "title": "ProductSearchResult"
       },
+      "PromotionsOnlyNotice": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "The explanation, in English."
+          },
+          "search_url": {
+            "type": "string",
+            "title": "Search Url",
+            "description": "The same search on our site, which also shows regular prices where we have them."
+          }
+        },
+        "type": "object",
+        "required": [
+          "message",
+          "search_url"
+        ],
+        "title": "PromotionsOnlyNotice",
+        "description": "Why an empty result does not mean the product is not sold."
+      },
       "RecallOut": {
         "properties": {
           "id": {
@@ -9849,6 +9870,17 @@
               }
             ],
             "description": "The brand hub page answering this query, or null when the query does not name a brand that has one. Matched on the whole query, case- and punctuation-insensitively."
+          },
+          "promotions_only": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PromotionsOnlyNotice"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set only when a search for a product finds nothing (`total` is 0); null otherwise. Says that this endpoint covers promotions only and links to the same search on our site. Carries no prices."
           }
         },
         "type": "object",

@@ -24,6 +24,19 @@ We roll out new fields, new chains and better coverage without announcement.
 the [API terms](https://www.prijsprofeet.nl/en/api-terms)): by email to paying customers and
 here.
 
+## 2026-12-28 · Addition
+
+**`/api/v1/search` explains an empty result.**
+
+- When a search finds nothing, the response has a new field, `promotions_only`. It says that
+  this endpoint covers promotions only: no result means we found no matching promotion, not
+  that the chain does not sell the product.
+- `search_url` links to the same search on our site, which also shows regular prices where we
+  have them. The field itself contains no prices.
+- When there are results, or when you request everything with `q=*`, the field is `null`.
+
+No action needed.
+
 ## 2026-12-27 · Documentation only
 
 **API terms version 1.23: what happens after a Pro trial.**

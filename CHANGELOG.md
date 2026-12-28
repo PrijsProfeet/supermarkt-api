@@ -22,6 +22,19 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-28 · Uitbreiding
+
+**`/api/v1/search` legt een leeg antwoord uit.**
+
+- Vindt een zoekopdracht niets, dan staat er een nieuw veld `promotions_only` in het antwoord.
+  Het zegt dat dit endpoint alleen aanbiedingen kent: geen resultaat betekent dat we geen
+  passende actie vonden, niet dat de keten het product niet verkoopt.
+- `search_url` is de link naar dezelfde zoekopdracht op onze site, waar ook normale prijzen
+  staan voor zover we die hebben. Er staan geen prijzen in het veld.
+- Zijn er wel resultaten, of vraag je alles op met `q=*`, dan is het veld `null`.
+
+Geen actie nodig.
+
 ## 2026-12-27 · Alleen documentatie
 
 **API-voorwaarden versie 1.23: wat er na een Pro-proef gebeurt.**
