@@ -45,8 +45,10 @@ No action needed. More in [docs/terugroepacties.en.md](docs/terugroepacties.en.m
   the response has the same shape as in the Netherlands and Belgium.
 - The response counts the chains we have shelf prices for: Aldi Nord, Aldi Süd and Globus.
   The other German chains are listed in `retailers_without_shelf_prices`.
-- Measured on a blind set of 209 German recipe lines: 94.3% [90.2–96.7%] got the right main
-  product. Always read a total next to `lines_found` and `lines_total`.
+- Measured on a blind set of 100 German recipe lines: for 85 lines the route found a product
+  at one chain or more, and of the 209 main products it chose, 94.3% [90.2–96.7%] were right.
+  Always read a total next to `lines_found` and `lines_total`.
+  (Corrected: this first said "209 recipe lines".)
 - This is the only paid route on the German storefront. `/shelf-prices`, `/match/ean` and
   `/price-history` stay closed there, and the product routes deliver per chain as before. A
   product photo is only included as a link to the chain itself.

@@ -44,8 +44,10 @@ Geen actie nodig. Meer in [docs/terugroepacties.md](docs/terugroepacties.md).
   het antwoord heeft dezelfde vorm als in Nederland en België.
 - Het antwoord telt de ketens waarvan we schapprijzen hebben: Aldi Nord, Aldi Süd en Globus.
   De andere Duitse ketens staan in `retailers_without_shelf_prices`.
-- Gemeten op een blinde set van 209 Duitse receptregels: 94,3% [90,2–96,7%] kreeg het juiste
-  hoofdproduct. Lees een totaal altijd naast `lines_found` en `lines_total`.
+- Gemeten op een blinde set van 100 Duitse receptregels: voor 85 regels vond de route bij
+  minstens één keten een product, en van de 209 gekozen hoofdproducten was 94,3%
+  [90,2–96,7%] goed. Lees een totaal altijd naast `lines_found` en `lines_total`.
+  (Gecorrigeerd: hier stond eerst "209 receptregels".)
 - Dit is de enige betaalde route op de Duitse winkel. `/shelf-prices`, `/match/ean` en
   `/price-history` blijven daar dicht, en de productroutes leveren er per keten zoals
   voorheen. Een productfoto komt alleen mee als link naar de keten zelf.
