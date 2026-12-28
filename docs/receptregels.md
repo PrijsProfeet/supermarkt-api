@@ -49,13 +49,22 @@ Colruyt, Albert Heijn (BE), Delhaize en Aldi (BE)). Op `www.prijsprofeet.be` mog
 regels ook Frans zijn: stuur dan `"line_language": "fr"` mee (op `www.prijsprofeet.nl` geeft
 dat een `422`).
 
+**Duitsland.** Sinds 28 december 2026 werkt de route ook op `www.prijsprofeet.de`
+(`"country": "de"`), met Aldi Nord, Aldi Süd en Globus. De regels zijn daar Duits
+(`"500 g Mehl"`, `"1 Dose gehackte Tomaten"`); `line_language` hoef je niet mee te sturen.
+Het is de enige betaalde route op de Duitse winkel, en een productfoto komt er alleen mee
+als link naar de keten zelf.
+
 **Gemeten.** Op blinde sets receptregels die we vooraf niet zagen, koos de route het juiste
 hoofdproduct voor 94,5% van de Nederlandse, 93,8% van de Vlaamse en 93,4% [90,1–95,6%] van
-de Franse regels (december 2026). Lees een totaal toch altijd naast `lines_found` en
+de Franse regels, en op `www.prijsprofeet.de` voor 94,3% [90,2–96,7%] van de Duitse
+regels (december 2026). Lees een totaal toch altijd naast `lines_found` en
 `lines_total`.
 
-**Regels zijn Nederlands.** Engelse en Duitse regels kan de route nog niet lezen: vertaal ze
-eerst naar het Nederlands, anders krijg je vaak een verkeerd product. Een regel is tekst (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) of een object in de
+**Regels zijn in de taal van de winkel.** Nederlands op `www.prijsprofeet.nl` en
+`www.prijsprofeet.be`, Duits op `www.prijsprofeet.de`. Engelse regels kan de route nog niet
+lezen, en Duitse alleen op de Duitse winkel: vertaal zulke regels eerst zelf, anders krijg
+je vaak een verkeerd product. Een regel is tekst (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) of een object in de
 vorm van schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optioneel `note`
 (wordt niet doorzocht) en `optional`. Als `unitCode` gebruik je `GRM`, `KGM`, `MLT`, `LTR`
 of `H87` (stuks), of de keukenmaten `el`, `tl` en `snufje`. Een andere maat zet je in de

@@ -26,6 +26,23 @@ here.
 
 ## 2026-12-28 · Addition
 
+**Recipe lines in Germany too: `POST /api/v1/match/ingredients` on `www.prijsprofeet.de`.**
+
+- The route now also works on `www.prijsprofeet.de`, for Pro, Business and the Pro trial,
+  with the same key. Lines are German there (`"500 g Mehl"`, `"1 Dose gehackte Tomaten"`) and
+  the response has the same shape as in the Netherlands and Belgium.
+- The response counts the chains we have shelf prices for: Aldi Nord, Aldi Süd and Globus.
+  The other German chains are listed in `retailers_without_shelf_prices`.
+- Measured on a blind set of 209 German recipe lines: 94.3% [90.2–96.7%] got the right main
+  product. Always read a total next to `lines_found` and `lines_total`.
+- This is the only paid route on the German storefront. `/shelf-prices`, `/match/ean` and
+  `/price-history` stay closed there, and the product routes deliver per chain as before. A
+  product photo is only included as a link to the chain itself.
+
+No action needed. More in [docs/receptregels.en.md](docs/receptregels.en.md).
+
+## 2026-12-28 · Addition
+
 **`/api/v1/search` explains an empty result.**
 
 - When a search finds nothing, the response has a new field, `promotions_only`. It says that

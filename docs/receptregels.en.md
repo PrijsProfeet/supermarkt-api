@@ -49,12 +49,20 @@ Colruyt, Albert Heijn (BE), Delhaize and Aldi (BE)). On `www.prijsprofeet.be` th
 may also be French: send `"line_language": "fr"` along (on `www.prijsprofeet.nl` that
 returns a `422`).
 
+**Germany.** Since 28 December 2026 the route also works on `www.prijsprofeet.de`
+(`"country": "de"`), with Aldi Nord, Aldi Süd and Globus. Lines are German there
+(`"500 g Mehl"`, `"1 Dose gehackte Tomaten"`); you do not need to send `line_language`.
+It is the only paid route on the German storefront, and a product photo is only included
+as a link to the chain itself.
+
 **Measured.** On blind sets of recipe lines we had not seen beforehand, the route chose the
 right main product for 94.5% of Dutch, 93.8% of Flemish and 93.4% [90.1–95.6%] of French
-lines (December 2026). Still always read a total next to `lines_found` and `lines_total`.
+lines, and on `www.prijsprofeet.de` for 94.3% [90.2–96.7%] of German lines (December 2026). Still always read a total next to `lines_found` and `lines_total`.
 
-**Lines are Dutch.** The route cannot read English or German lines yet: translate them to
-Dutch first, otherwise you often get a wrong product. A line is text (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) or an
+**Lines are in the storefront's language.** Dutch on `www.prijsprofeet.nl` and
+`www.prijsprofeet.be`, German on `www.prijsprofeet.de`. The route cannot read English lines
+yet, and German ones only on the German storefront: translate such lines yourself first,
+otherwise you often get a wrong product. A line is text (`"500 g spaghetti"`, `"1 blik tomatenblokjes"`) or an
 object shaped like schema.org `PropertyValue`: `name`, `value`, `unitCode`, plus optional
 `note` (not searched) and `optional`. As `unitCode` use `GRM`, `KGM`, `MLT`, `LTR` or `H87`
 (pieces), or the kitchen measures `el`, `tl` and `snufje`. Put any other measure in the name

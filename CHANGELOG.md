@@ -24,6 +24,23 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-28 · Uitbreiding
 
+**Receptregels ook in Duitsland: `POST /api/v1/match/ingredients` op `www.prijsprofeet.de`.**
+
+- De route werkt nu ook op `www.prijsprofeet.de`, voor Pro, Business en de Pro-proef, met
+  dezelfde key. De regels zijn daar Duits (`"500 g Mehl"`, `"1 Dose gehackte Tomaten"`) en
+  het antwoord heeft dezelfde vorm als in Nederland en België.
+- Het antwoord telt de ketens waarvan we schapprijzen hebben: Aldi Nord, Aldi Süd en Globus.
+  De andere Duitse ketens staan in `retailers_without_shelf_prices`.
+- Gemeten op een blinde set van 209 Duitse receptregels: 94,3% [90,2–96,7%] kreeg het juiste
+  hoofdproduct. Lees een totaal altijd naast `lines_found` en `lines_total`.
+- Dit is de enige betaalde route op de Duitse winkel. `/shelf-prices`, `/match/ean` en
+  `/price-history` blijven daar dicht, en de productroutes leveren er per keten zoals
+  voorheen. Een productfoto komt alleen mee als link naar de keten zelf.
+
+Geen actie nodig. Meer in [docs/receptregels.md](docs/receptregels.md).
+
+## 2026-12-28 · Uitbreiding
+
 **`/api/v1/search` legt een leeg antwoord uit.**
 
 - Vindt een zoekopdracht niets, dan staat er een nieuw veld `promotions_only` in het antwoord.
