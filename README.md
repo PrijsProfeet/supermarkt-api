@@ -58,8 +58,11 @@ Colruyt · Delhaize · Intermarché · Jumbo · Lidl · OKay · Spar
 Duitsland levert per keten: noem precies één keten in `retailer=aldi_sued`, `aldi_nord`,
 `penny`, `netto_de` of `denns` op `/search`, `/products` of `/products/changes`, of gebruik
 `/products/retailer/{keten}`. Aldi Nord, Penny, Netto en Denns vragen een gratis `X-API-Key`, Aldi Süd
-niet. Andere routes en vragen zonder die keten geven een 403. Een productfoto komt alleen mee als link naar de keten zelf. De pagina voor
-ontwikkelaars staat op [prijsprofeet.de/en/api](https://www.prijsprofeet.de/en/api) (Engels).
+niet. Andere routes en vragen zonder die keten geven een 403, behalve
+`POST /api/v1/match/ingredients` (Pro en Business): dat prijst een recept met Duitse regels bij Aldi Nord,
+Aldi Süd en Globus. Een productfoto komt alleen mee als link naar de keten zelf. De pagina voor
+ontwikkelaars staat op [prijsprofeet.de/api](https://www.prijsprofeet.de/api) (Duits) en
+[prijsprofeet.de/en/api](https://www.prijsprofeet.de/en/api) (Engels).
 
 EAN-dekking verschilt per keten en is geen detail als je op product wilt koppelen.
 Bij de meeste ketens staat er vrijwel altijd een EAN op een aanbieding. Bij een paar

@@ -57,8 +57,11 @@ Colruyt · Delhaize · Intermarché · Jumbo · Lidl · OKay · Spar
 is served per retailer: name exactly one retailer in `retailer=aldi_sued`, `aldi_nord`,
 `penny`, `netto_de` or `denns` on `/search`, `/products` or `/products/changes`, or use
 `/products/retailer/{retailer}`. Aldi Nord, Penny, Netto and Denns need a free `X-API-Key`, Aldi Süd does
-not. Other routes and requests without that retailer return a 403. A product photo is only included as a link to the retailer itself. The
-developer page is at [prijsprofeet.de/en/api](https://www.prijsprofeet.de/en/api).
+not. Other routes and requests without that retailer return a 403, except
+`POST /api/v1/match/ingredients` (Pro and Business), which prices a recipe with German lines at Aldi Nord,
+Aldi Süd and Globus. A product photo is only included as a link to the retailer itself. The
+developer page is at [prijsprofeet.de/en/api](https://www.prijsprofeet.de/en/api) (English) and
+[prijsprofeet.de/api](https://www.prijsprofeet.de/api) (German).
 
 EAN coverage differs per chain, and that is no detail if you want to match on product.
 At most chains a promotion almost always carries an EAN. A few chains publish none
