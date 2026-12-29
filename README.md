@@ -246,8 +246,9 @@ de enige kopie die je machinaal kunt ophalen.**
 
 ## MCP-connector
 
-Naast de REST-API is er een **MCP-server** voor AI-assistenten en agents. Hij werkt zonder key
-en zonder registratie.
+Naast de REST-API is er een **MCP-server** voor AI-assistenten en agents. Zoeken werkt
+zonder key en zonder registratie; voor `price_recipe` is buiten Claude en ChatGPT een
+[gratis key](https://www.prijsprofeet.nl/api#gratis-key) nodig.
 
 | | |
 |---|---|
@@ -255,7 +256,7 @@ en zonder registratie.
 | België | `https://www.prijsprofeet.be/api/v1/mcp` |
 | Duitsland | `https://www.prijsprofeet.de/api/v1/mcp` |
 | Transport | Streamable HTTP, alleen POST (een GET geeft een `405`) |
-| Authenticatie | niet nodig; een API-key (`X-API-Key`) mag |
+| Authenticatie | niet nodig om te zoeken; voor `price_recipe` een API-key (`X-API-Key`), behalve in Claude en ChatGPT |
 
 **Verder lezen:** [docs/mcp.md](docs/mcp.md), met alle parameters, voorbeelden en grenzen.
 

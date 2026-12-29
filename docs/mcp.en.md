@@ -2,8 +2,9 @@
 
 [Nederlands](mcp.md) · **English** · Back to the [README](../README.en.md).
 
-Besides the REST API there is an **MCP server** for AI assistants and agents. It works
-without a key and without registration.
+Besides the REST API there is an **MCP server** for AI assistants and agents. Searching
+works without a key and without registration; `price_recipe` needs a
+[free key](https://www.prijsprofeet.nl/en/api#gratis-key) outside Claude and ChatGPT.
 
 | | |
 |---|---|
@@ -11,7 +12,7 @@ without a key and without registration.
 | Belgium | `https://www.prijsprofeet.be/api/v1/mcp` |
 | Germany | `https://www.prijsprofeet.de/api/v1/mcp` |
 | Transport | Streamable HTTP, POST only (a GET answers `405`) |
-| Authentication | not needed; an API key (`X-API-Key`) is accepted |
+| Authentication | not needed to search; an API key (`X-API-Key`) for `price_recipe`, except in Claude and ChatGPT |
 
 The host decides the country, as with the API. Building an agent or assistant on it? The
 address, an example call and the line to the API are at
@@ -58,7 +59,7 @@ not full price series. **If you are building your own product or app, use the
 | `search` | Search by product or brand name. Returns brand pages and products, each with an `id`. An EAN is not accepted as a query. |
 | `fetch` | Fetch a result by its `id`. |
 | `show_products` | The same products as cards with a photo, for clients that show a widget. Netherlands and Belgium only. |
-| `price_recipe` | The ingredients of a recipe: per supermarket the total, with how many ingredients were found. At most 20 lines per call, Netherlands and Belgium only. Lines in Dutch, in Belgium also in French. |
+| `price_recipe` | The ingredients of a recipe: per supermarket the total, with how many ingredients were found. At most 20 lines per call, Netherlands, Belgium and Germany only. Lines in Dutch, in Belgium also in French, in Germany in German. Needs a key outside Claude and ChatGPT. |
 
 | Id | Returns |
 |---|---|

@@ -2,8 +2,9 @@
 
 **Nederlands** · [English](mcp.en.md) · Terug naar de [README](../README.md).
 
-Naast de REST-API is er een **MCP-server** voor AI-assistenten en agents. Hij werkt zonder key
-en zonder registratie.
+Naast de REST-API is er een **MCP-server** voor AI-assistenten en agents. Zoeken werkt
+zonder key en zonder registratie; voor `price_recipe` is buiten Claude en ChatGPT een
+[gratis key](https://www.prijsprofeet.nl/api#gratis-key) nodig.
 
 | | |
 |---|---|
@@ -11,7 +12,7 @@ en zonder registratie.
 | België | `https://www.prijsprofeet.be/api/v1/mcp` |
 | Duitsland | `https://www.prijsprofeet.de/api/v1/mcp` |
 | Transport | Streamable HTTP, alleen POST (een GET geeft een `405`) |
-| Authenticatie | niet nodig; een API-key (`X-API-Key`) mag |
+| Authenticatie | niet nodig om te zoeken; voor `price_recipe` een API-key (`X-API-Key`), behalve in Claude en ChatGPT |
 
 Het land komt uit de host, net als bij de API. Bouw je een agent of assistent erop? Het
 adres, een voorbeeldaanroep en de grens met de API staan op
@@ -59,7 +60,7 @@ naar dezelfde data.
 | `search` | Zoek op product- of merknaam. Geeft merkpagina's en producten, elk met een `id`. Een EAN als zoekterm wordt niet aangenomen. |
 | `fetch` | Haal een resultaat op met zijn `id`. |
 | `show_products` | Dezelfde producten als kaarten met foto, voor clients die een widget tonen. Alleen Nederland en België. |
-| `price_recipe` | De ingrediënten van een recept, per supermarkt het totaal met hoeveel ingrediënten gevonden zijn. Hooguit 20 regels per aanroep, alleen Nederland en België. Regels in het Nederlands, in België ook in het Frans. |
+| `price_recipe` | De ingrediënten van een recept, per supermarkt het totaal met hoeveel ingrediënten gevonden zijn. Hooguit 20 regels per aanroep, alleen Nederland, België en Duitsland. Regels in het Nederlands, in België ook in het Frans, in Duitsland in het Duits. Buiten Claude en ChatGPT is een key nodig. |
 
 | Id | Geeft |
 |---|---|

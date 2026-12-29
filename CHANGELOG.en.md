@@ -24,6 +24,15 @@ We roll out new fields, new chains and better coverage without announcement.
 the [API terms](https://www.prijsprofeet.nl/en/api-terms)): by email to paying customers and
 here.
 
+## 2026-12-29 · Action needed
+
+**The connector tool `price_recipe` needs an API key, except in Claude and ChatGPT.** If you
+use it in your own agent, app or developer tool (such as Claude Code), send your key as the
+header `X-API-Key`. A [free key](https://www.prijsprofeet.nl/en/api#gratis-key) is enough.
+
+- `search`, `fetch` and `show_products` work without a key, as before.
+- The REST API does not change.
+
 ## 2026-12-29 · Addition
 
 **Error messages are now in English.** Some of the texts in `detail` were in Dutch, even if your

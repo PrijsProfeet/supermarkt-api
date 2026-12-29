@@ -245,8 +245,9 @@ fetch programmatically.**
 
 ## MCP connector
 
-Besides the REST API there is an **MCP server** for AI assistants and agents. It works
-without a key and without registration.
+Besides the REST API there is an **MCP server** for AI assistants and agents. Searching
+works without a key and without registration; `price_recipe` needs a
+[free key](https://www.prijsprofeet.nl/en/api#gratis-key) outside Claude and ChatGPT.
 
 | | |
 |---|---|
@@ -254,7 +255,7 @@ without a key and without registration.
 | Belgium | `https://www.prijsprofeet.be/api/v1/mcp` |
 | Germany | `https://www.prijsprofeet.de/api/v1/mcp` |
 | Transport | Streamable HTTP, POST only (a GET answers `405`) |
-| Authentication | not needed; an API key (`X-API-Key`) is accepted |
+| Authentication | not needed to search; an API key (`X-API-Key`) for `price_recipe`, except in Claude and ChatGPT |
 
 **Read on:** [docs/mcp.en.md](docs/mcp.en.md), with every parameter, the examples and the limits.
 

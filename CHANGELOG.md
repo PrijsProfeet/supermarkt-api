@@ -22,6 +22,15 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-29 · Actie nodig
+
+**De connectortool `price_recipe` vraagt een API-key, behalve in Claude en ChatGPT.** Gebruik
+je hem in een eigen agent, app of ontwikkeltool (zoals Claude Code), stuur dan je key mee als
+header `X-API-Key`. Een [gratis key](https://www.prijsprofeet.nl/api#gratis-key) is genoeg.
+
+- `search`, `fetch` en `show_products` werken zonder key, zoals voorheen.
+- De REST API verandert niet.
+
 ## 2026-12-29 · Uitbreiding
 
 **Foutmeldingen zijn voortaan Engels.** Een deel van de teksten in `detail` was Nederlands, ook
