@@ -24,6 +24,21 @@ We roll out new fields, new chains and better coverage without announcement.
 the [API terms](https://www.prijsprofeet.nl/en/api-terms)): by email to paying customers and
 here.
 
+## 2026-12-29 · Documentation only
+
+**The spec lists OKay among the Belgian chains.** OKay has had promotions on
+`www.prijsprofeet.be/api/v1` since 29 December, so `retailer` can now also be `okay`, and you
+can filter on it with `retailer=`.
+
+- The promotions come from OKay's leaflet. It prints no barcodes, so `ean` is `null`. The
+  brand is present on 164 of the 192 current promotions (29 December).
+- OKay has no regular shelf prices, so it is not in `GET /api/v1/shelf-prices`.
+- `card_required` is `Xtra`: OKay ties its leaflet promotions to the Xtra card or app.
+- Leaflet prices can differ per store.
+
+No existing field or endpoint changes. If you do not send `retailer=`, you get the OKay rows
+automatically.
+
 ## 2026-12-28 · Addition
 
 **`GET /api/v1/recalls`: no more duplicate notices, and an incomplete barcode is completed.**

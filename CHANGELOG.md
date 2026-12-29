@@ -22,6 +22,21 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-29 · Alleen documentatie
+
+**De spec noemt OKay bij de Belgische ketens.** OKay levert sinds 29 december aanbiedingen
+op `www.prijsprofeet.be/api/v1`, dus `retailer` kan nu ook `okay` zijn, en je kunt er in
+`retailer=` op filteren.
+
+- De aanbiedingen komen uit de folder van OKay. Die noemt geen barcodes, dus `ean` is `null`.
+  Het merk staat op 164 van de 192 lopende aanbiedingen (29 december).
+- OKay levert geen schapprijzen en staat dus niet in `GET /api/v1/shelf-prices`.
+- `card_required` is `Xtra`: OKay koppelt zijn folderacties aan de Xtra-kaart of -app.
+- De folderprijzen kunnen per winkel verschillen.
+
+Er verandert niets aan een bestaand veld of endpoint. Stuur je geen `retailer=` mee, dan krijg
+je de rijen van OKay vanzelf.
+
 ## 2026-12-28 · Uitbreiding
 
 **`GET /api/v1/recalls`: geen dubbele meldingen meer, en een onvolledige barcode wordt aangevuld.**

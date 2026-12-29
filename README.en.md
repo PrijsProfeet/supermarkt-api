@@ -51,7 +51,7 @@ Boni · Boon's Markt · Coop · Dagwinkel · DekaMarkt · Dirk · Ekoplaza · Ge
 Hoogvliet · Jumbo · Lidl · MCD · Nettorama · PLUS · Poiesz · SPAR · Vomar
 
 **Belgium** (`www.prijsprofeet.be/api/v1`): Albert Heijn · Aldi · Bio-Planet · Carrefour ·
-Colruyt · Delhaize · Intermarché · Jumbo · Lidl · Spar
+Colruyt · Delhaize · Intermarché · Jumbo · Lidl · OKay · Spar
 
 **Germany** (`www.prijsprofeet.de/api/v1`): Aldi Süd, Aldi Nord, Netto (Scottie) and Denns BioMarkt. Germany
 is served per retailer: name exactly one retailer in `retailer=aldi_sued`, `aldi_nord`,
