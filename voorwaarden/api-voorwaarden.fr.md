@@ -13,7 +13,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > Cette traduction est fournie à titre informatif. En cas de différence entre la traduction et le texte néerlandais, le texte néerlandais prévaut. Lisez le [texte néerlandais qui fait foi](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.23, 27 décembre 2026
+Version 1.24, 29 décembre 2026
 
 > **Résumé.** Vous pouvez utiliser nos données pour développer votre propre produit. Vous ne pouvez pas les utiliser pour constituer une copie de notre base de données, vous ne pouvez pas revendre les données brutes, et à la fin d’une période d’essai, vous supprimez les données Pro ; à la fin d’un abonnement, vous supprimez toutes les données stockées. Les prix sont indicatifs ; vérifiez auprès de l’enseigne.
 
@@ -27,7 +27,7 @@ Nous pouvons transférer le présent contrat, avec tous les droits et obligation
 
 Les présentes conditions s’appliquent à **tout** accès à l’API sur `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*`, `prijsprofeet.de/api/v1/*` et `prijsprofeet.fr/api/v1/*`, avec ou sans clé API, payant ou gratuit. Elles ne s’appliquent pas à l’usage ordinaire du site web ; notre [avis de non-responsabilité](https://www.prijsprofeet.nl/disclaimer) s’applique à celui-ci. Lorsque les présentes conditions diffèrent de cet avis, elles prévalent pour ce qui concerne l’API.
 
-Cela s’applique aussi au connecteur MCP sur `/api/v1/mcp`, avec lequel des assistants et des agents demandent nos données sous forme de texte de réponse. Le connecteur fonctionne sans clé. Si vous envoyez une clé API, l’utilisation est rattachée à cette clé et une limite journalière propre s’applique.
+Cela s’applique aussi au connecteur MCP sur `/api/v1/mcp`, avec lequel des assistants et des agents demandent nos données sous forme de texte de réponse. La recherche avec le connecteur fonctionne sans clé. Pour certaines fonctions, comme le calcul du prix d’une recette, nous demandons une clé API, sauf sur les plateformes que nous désignons à cet effet (actuellement, entre autres, Claude et ChatGPT). Si vous envoyez une clé API, l’utilisation est rattachée à cette clé et une limite journalière propre s’applique.
 
 Notre [politique de confidentialité](https://www.prijsprofeet.nl/privacy) s’applique **aux deux** : son article 8 décrit précisément quelles données nous traitons concernant les clients de l’API et combien de temps nous les conservons. Voir aussi l’article 15 ci-dessous.
 
@@ -94,7 +94,7 @@ Ne sont pas autorisés :
 
 Ce que vous avez conservé dans le cadre d’un usage normal, vous pouvez le garder et l’afficher tant que votre formule court ; l’article 7 dit ce qu’il en advient à la fin de votre formule.
 
-**Le connecteur.** Les réponses du connecteur sont destinées à être montrées à un utilisateur. Les mêmes règles que ci-dessus s’appliquent à leur demande et à leur utilisation : vous ne reconstruisez pas systématiquement le jeu de données avec elles et vous ne proposez pas les réponses comme flux de données ou API propre. Comme le connecteur n’a pas de clé, la mention de la source prévue par le présent article s’applique à tout usage de celui-ci : indiquez PrijsProfeet comme source, avec un lien vers la page du produit ou de la marque cité. Le connecteur a une limite journalière pour les appelants autres que les plateformes Claude et ChatGPT ; si vous avez besoin de plus, utilisez l’API avec une clé. Nous pouvons limiter l’usage par appelant, et le niveau des limites ne figure pas dans les présentes conditions.
+**Le connecteur.** Les réponses du connecteur sont destinées à être montrées à un utilisateur. Les mêmes règles que ci-dessus s’appliquent à leur demande et à leur utilisation : vous ne reconstruisez pas systématiquement le jeu de données avec elles et vous ne proposez pas les réponses comme flux de données ou API propre. La mention de la source prévue par le présent article s’applique à tout usage du connecteur, avec ou sans clé : indiquez PrijsProfeet comme source, avec un lien vers la page du produit ou de la marque cité. Le connecteur a une limite journalière pour les appelants autres que les plateformes Claude et ChatGPT ; si vous avez besoin de plus, utilisez l’API avec une clé. Nous pouvons limiter l’usage par appelant, et le niveau des limites ne figure pas dans les présentes conditions.
 
 **Mention de la source, uniquement pour Gratuit et Essai.** Si vous utilisez l’API sans clé ou pendant une période d’essai, et que vos utilisateurs voient les données, vous mentionnez de façon visible **PrijsProfeet** comme source, avec un lien vers `prijsprofeet.nl`, vers `prijsprofeet.be` si vous utilisez les données belges, vers `prijsprofeet.de` si vous utilisez les données allemandes ou vers `prijsprofeet.fr` si vous utilisez les données françaises, sur chaque écran ou page où ces données apparaissent. Qui ne paie rien paie en mention de la source.
 

@@ -22,6 +22,17 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-29 · Alleen documentatie
+
+**API-voorwaarden versie 1.24: de connector en je key.**
+
+- Artikel 2 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden) zegt nu dat
+  zoeken met de connector zonder key werkt, en dat sommige functies, zoals het prijzen van een
+  recept, een key vragen. Dat geldt niet op de platforms die we aanwijzen, nu onder meer
+  Claude en ChatGPT.
+- Artikel 6 zegt dat de bronvermelding geldt voor elk gebruik van de connector, met of zonder
+  key. Dat was al zo; de reden die er stond klopte niet meer.
+
 ## 2026-12-29 · Actie nodig
 
 **De connectortool `price_recipe` vraagt een API-key, behalve in Claude en ChatGPT.** Gebruik

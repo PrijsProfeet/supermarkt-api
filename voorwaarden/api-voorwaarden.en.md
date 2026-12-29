@@ -12,7 +12,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 > This translation is for information only. If the translation and the Dutch text differ, the Dutch text prevails. Read the [governing Dutch text](https://www.prijsprofeet.nl/api-voorwaarden).
 
-Version 1.23, 27 December 2026
+Version 1.24, 29 December 2026
 
 > **Summary.** You may use our data to build your own product. You may not use it to build a copy of our database, you may not resell the raw data, and after a trial period you delete the Pro data; after a subscription you delete all stored data. Price data is indicative; check with the retailer.
 
@@ -26,7 +26,7 @@ We may transfer this agreement, with all rights and obligations, to a legal enti
 
 These terms apply to **all** access to the API at `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*`, `prijsprofeet.de/api/v1/*` and `prijsprofeet.fr/api/v1/*`, with or without an API key, paid or free. They do not apply to ordinary use of the website; our [disclaimer](https://www.prijsprofeet.nl/disclaimer) applies to that. Where these terms differ from the disclaimer, these terms prevail as far as the API is concerned.
 
-This also applies to the MCP connector at `/api/v1/mcp`, with which assistants and agents request our data as answer text. The connector works without a key. If you do send an API key, the usage belongs to that key and its own daily limit applies.
+This also applies to the MCP connector at `/api/v1/mcp`, with which assistants and agents request our data as answer text. Searching with the connector works without a key. For some functions, such as pricing a recipe, we require an API key, except on the platforms we designate for this (currently including Claude and ChatGPT). If you send an API key, the usage belongs to that key and its own daily limit applies.
 
 Our [privacy policy](https://www.prijsprofeet.nl/privacy) **does apply to both**: article 8 of it describes exactly which data we process about API customers and how long we keep it. See also article 15 below.
 
@@ -93,7 +93,7 @@ Not allowed is:
 
 What you kept from normal use you may keep and show for as long as your plan runs; article 7 says what happens to it when your plan ends.
 
-**The connector.** Answers from the connector are meant to be shown to a user. The same rules as above apply to requesting and using them: you do not systematically rebuild the dataset with them and you do not offer the answers as your own data feed or API. Because the connector has no key, the attribution in this article applies to every use of it: name PrijsProfeet as the source, with a link to the page of the product or brand mentioned. The connector has a daily limit for callers other than the Claude and ChatGPT platforms; if you need more, use the API with a key. We may limit use per caller, and the level of the limits is not set out in these terms.
+**The connector.** Answers from the connector are meant to be shown to a user. The same rules as above apply to requesting and using them: you do not systematically rebuild the dataset with them and you do not offer the answers as your own data feed or API. The attribution in this article applies to every use of the connector, with or without a key: name PrijsProfeet as the source, with a link to the page of the product or brand mentioned. The connector has a daily limit for callers other than the Claude and ChatGPT platforms; if you need more, use the API with a key. We may limit use per caller, and the level of the limits is not set out in these terms.
 
 **Attribution, for Free and Trial only.** If you use the API without a key or during a trial period, and your users see the data, you visibly credit **PrijsProfeet** as the source with a link to `prijsprofeet.nl`, to `prijsprofeet.be` if you use the Belgian data, to `prijsprofeet.de` if you use the German data, or to `prijsprofeet.fr` if you use the French data, on every screen or page where that data appears. Those who pay nothing pay in attribution.
 

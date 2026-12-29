@@ -24,6 +24,17 @@ We roll out new fields, new chains and better coverage without announcement.
 the [API terms](https://www.prijsprofeet.nl/en/api-terms)): by email to paying customers and
 here.
 
+## 2026-12-29 · Documentation only
+
+**API terms version 1.24: the connector and your key.**
+
+- Article 2 of the [API terms](https://www.prijsprofeet.nl/en/api-terms) now says that
+  searching with the connector works without a key, and that some functions, such as pricing a
+  recipe, require one. That does not apply on the platforms we designate, currently including
+  Claude and ChatGPT.
+- Article 6 says that attribution applies to every use of the connector, with or without a
+  key. That was already the case; the reason given there no longer held.
+
 ## 2026-12-29 · Action needed
 
 **The connector tool `price_recipe` needs an API key, except in Claude and ChatGPT.** If you

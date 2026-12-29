@@ -9,7 +9,7 @@ scripts/maintenance/export_api_terms.py. Niet met de hand bewerken.
 
 # API-voorwaarden
 
-Versie 1.23, 27 december 2026
+Versie 1.24, 29 december 2026
 
 > **Samenvatting.** Je mag onze data gebruiken om je eigen product te bouwen. Je mag er geen kopie van onze database mee opbouwen, de ruwe data niet doorverkopen, en na afloop van een proefperiode verwijder je de Pro-data, na afloop van een abonnement alle opgeslagen data. Prijsdata is indicatief; controleer bij de retailer.
 
@@ -23,7 +23,7 @@ We mogen deze overeenkomst, met alle rechten en plichten, overdragen aan een rec
 
 Deze voorwaarden gelden voor **alle** toegang tot de API op `prijsprofeet.nl/api/v1/*`, `prijsprofeet.be/api/v1/*`, `prijsprofeet.de/api/v1/*` en `prijsprofeet.fr/api/v1/*`, met of zonder API-key, betaald of gratis. Ze gelden niet voor het gewone gebruik van de website; daarvoor geldt onze [disclaimer](https://www.prijsprofeet.nl/disclaimer). Waar deze voorwaarden afwijken van de disclaimer, gaan deze voorwaarden voor als het om de API gaat.
 
-Dat geldt ook voor de MCP-connector op `/api/v1/mcp`, waarmee assistenten en agenten onze data als antwoordtekst opvragen. De connector werkt zonder key. Stuur je wel een API-key mee, dan hoort het gebruik bij die key en geldt er een eigen daglimiet.
+Dat geldt ook voor de MCP-connector op `/api/v1/mcp`, waarmee assistenten en agenten onze data als antwoordtekst opvragen. Zoeken met de connector werkt zonder key. Voor sommige functies, zoals het prijzen van een recept, vragen we een API-key, behalve op de platforms die we daarvoor aanwijzen (nu onder meer Claude en ChatGPT). Stuur je een API-key mee, dan hoort het gebruik bij die key en geldt er een eigen daglimiet.
 
 Ons [privacybeleid](https://www.prijsprofeet.nl/privacy) geldt **wél voor allebei**: artikel 8 daarvan beschrijft precies welke gegevens we van API-afnemers verwerken en hoe lang we ze bewaren. Zie ook artikel 15 hieronder.
 
@@ -90,7 +90,7 @@ Niet toegestaan is:
 
 Wat je uit normaal gebruik hebt bewaard mag je houden en tonen zolang je plan loopt; artikel 7 zegt wat er bij het einde van je plan mee gebeurt.
 
-**De connector.** Antwoorden van de connector zijn bedoeld om aan een gebruiker te tonen. Voor het opvragen en gebruiken ervan gelden dezelfde regels als hierboven: je bouwt er niet systematisch de dataset mee na en je biedt de antwoorden niet aan als eigen datafeed of API. Omdat de connector geen key heeft, geldt de bronvermelding uit dit artikel voor elk gebruik ervan: vermeld PrijsProfeet als bron, met een link naar de pagina van het genoemde product of merk. De connector kent een daggrens voor aanroepers buiten de platforms Claude en ChatGPT; heb je meer nodig, gebruik dan de API met een key. We mogen het gebruik per aanroeper begrenzen en de hoogte van de grenzen staat niet in deze voorwaarden.
+**De connector.** Antwoorden van de connector zijn bedoeld om aan een gebruiker te tonen. Voor het opvragen en gebruiken ervan gelden dezelfde regels als hierboven: je bouwt er niet systematisch de dataset mee na en je biedt de antwoorden niet aan als eigen datafeed of API. De bronvermelding uit dit artikel geldt voor elk gebruik van de connector, met of zonder key: vermeld PrijsProfeet als bron, met een link naar de pagina van het genoemde product of merk. De connector kent een daggrens voor aanroepers buiten de platforms Claude en ChatGPT; heb je meer nodig, gebruik dan de API met een key. We mogen het gebruik per aanroeper begrenzen en de hoogte van de grenzen staat niet in deze voorwaarden.
 
 **Bronvermelding, alleen voor Gratis en Proef.** Gebruik je de API zonder key of tijdens een proefperiode, en zien jouw gebruikers de data, dan vermeld je zichtbaar **PrijsProfeet** als bron met een link naar `prijsprofeet.nl`, naar `prijsprofeet.be` als je de Belgische data gebruikt, naar `prijsprofeet.de` als je de Duitse data gebruikt of naar `prijsprofeet.fr` als je de Franse data gebruikt, op elk scherm of elke pagina waar die data staat. Wie niets betaalt, betaalt in bronvermelding.
 
