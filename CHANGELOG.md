@@ -24,6 +24,15 @@ per e-mail aan betalende afnemers én hier.
 
 ## 2026-12-29 · Alleen documentatie
 
+**De inleiding van de spec noemt Duitsland meteen.** De eerste zin noemde alleen Nederland en
+België. Nu staat per land wat de API er levert: voor Duitsland de aanbiedingen van Aldi Nord,
+Penny, Aldi Süd, Denns BioMarkt en Netto (Scottie), per keten op te vragen, en de prijs van een
+recept bij Aldi Nord, Aldi Süd en Globus (Pro en Business). Er staat nu ook dat één key in alle
+drie de landen werkt. De README noemt Penny bij de Duitse ketens; die ontbrak daar. De API zelf
+verandert niet.
+
+## 2026-12-29 · Alleen documentatie
+
 **De spec noemt OKay bij de Belgische ketens.** OKay levert sinds 29 december aanbiedingen
 op `www.prijsprofeet.be/api/v1`, dus `retailer` kan nu ook `okay` zijn, en je kunt er in
 `retailer=` op filteren.

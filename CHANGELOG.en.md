@@ -26,6 +26,15 @@ here.
 
 ## 2026-12-29 · Documentation only
 
+**The introduction of the spec now mentions Germany straight away.** The first sentence only named
+the Netherlands and Belgium. It now says what the API offers per country: for Germany the
+promotions of Aldi Nord, Penny, Aldi Süd, Denns BioMarkt and Netto (Scottie), requested per
+chain, and the price of a recipe at Aldi Nord, Aldi Süd and Globus (Pro and Business). It also
+says that one key works in all three countries. The README now lists Penny among the German
+chains; it was missing there. The API itself does not change.
+
+## 2026-12-29 · Documentation only
+
 **The spec lists OKay among the Belgian chains.** OKay has had promotions on
 `www.prijsprofeet.be/api/v1` since 29 December, so `retailer` can now also be `okay`, and you
 can filter on it with `retailer=`.
