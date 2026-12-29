@@ -24,6 +24,16 @@ We roll out new fields, new chains and better coverage without announcement.
 the [API terms](https://www.prijsprofeet.nl/en/api-terms)): by email to paying customers and
 here.
 
+## 2026-12-29 · Addition
+
+**Error messages are now in English.** Some of the texts in `detail` were in Dutch, even if your
+key is set to English, German or French. They are now in English on every host.
+
+- Status codes and the structure of the response do not change.
+- Messages about your plan (key expired, Pro or Business required) stay in the language of your
+  key.
+- If your code compares the literal text of `detail`, use the status code instead.
+
 ## 2026-12-29 · Documentation only
 
 **The introduction of the spec now mentions Germany straight away.** The first sentence only named

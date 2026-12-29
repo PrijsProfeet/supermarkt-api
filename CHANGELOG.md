@@ -22,6 +22,15 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-29 · Uitbreiding
+
+**Foutmeldingen zijn voortaan Engels.** Een deel van de teksten in `detail` was Nederlands, ook
+voor wie een Engelse, Duitse of Franse key heeft. Nu zijn ze op elke host Engels.
+
+- Statuscodes en de opbouw van het antwoord veranderen niet.
+- Meldingen over je plan (key verlopen, Pro of Business nodig) blijven in de taal van je key.
+- Vergelijk je in je code de letterlijke tekst van `detail`, gebruik dan de statuscode.
+
 ## 2026-12-29 · Alleen documentatie
 
 **De inleiding van de spec noemt Duitsland meteen.** De eerste zin noemde alleen Nederland en
