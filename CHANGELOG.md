@@ -22,6 +22,18 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-30 · Alleen documentatie
+
+**Duitsland: een voorbeeld, en de receptroute staat er nu bij.**
+
+- Nieuw voorbeeld [`offers_germany.py`](examples/offers_germany.py): zoek de lopende
+  aanbiedingen van de Duitse ketens op `www.prijsprofeet.de`, met één verzoek per keten.
+  Aldi Süd werkt zonder key, voor de andere vier is een gratis key nodig.
+- De beschrijving van de Duitse server in `openapi.json` zei dat daar alleen de
+  aanbiedingenroutes werken. `POST /api/v1/match/ingredients` (Pro en Business) werkt daar
+  ook, en staat er nu bij. Hetzelfde geldt voor de tekst van de 403 bij een route die in
+  Duitsland dicht is. Statuscodes en velden veranderen niet.
+
 ## 2026-12-29 · Alleen documentatie
 
 **API-voorwaarden versie 1.24: de connector en je key.**

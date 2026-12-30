@@ -11133,7 +11133,7 @@
     },
     {
       "url": "https://www.prijsprofeet.de",
-      "description": "Duitse ketens; alleen `aldi_nord`, `penny`, `aldi_sued`, `denns`, `netto_de`, met precies één `retailer=` op `/api/v1/products`, `/api/v1/products/changes`, `/api/v1/search`, of `/api/v1/products/retailer/{keten}`"
+      "description": "Duitse ketens; alleen `aldi_nord`, `penny`, `aldi_sued`, `denns`, `netto_de`, met precies één `retailer=` op `/api/v1/products`, `/api/v1/products/changes`, `/api/v1/search`, of `/api/v1/products/retailer/{keten}`, en `/api/v1/match/ingredients` (Pro en Business) met de ketens die een schapprijs hebben"
     }
   ]
 }

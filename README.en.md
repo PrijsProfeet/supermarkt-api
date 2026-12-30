@@ -97,6 +97,8 @@ holds the same spec with English descriptions); working examples in
 | [`aanbiedingen_per_keten.py`](examples/aanbiedingen_per_keten.py) | `/deals/top` for one chain |
 | [`product_detail.py`](examples/product_detail.py) | `/products/{id}` and why you match on EAN |
 | [`matching.py`](examples/matching.py) | `/match/*` (Pro and Business), with the field names and the `min(price)` pitfall |
+| [`offers_germany.py`](examples/offers_germany.py) | `/search` on `www.prijsprofeet.de`, one request per German chain |
+
 Call the API from your server. From a browser on another domain it does not work: the
 API sends no CORS headers for other sites, and a key does not belong in a browser anyway.
 

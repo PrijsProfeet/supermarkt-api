@@ -24,6 +24,18 @@ We roll out new fields, new chains and better coverage without announcement.
 the [API terms](https://www.prijsprofeet.nl/en/api-terms)): by email to paying customers and
 here.
 
+## 2026-12-30 · Documentation only
+
+**Germany: an example, and the recipe route is now listed.**
+
+- New example [`offers_germany.py`](examples/offers_germany.py): search the current offers
+  of the German chains on `www.prijsprofeet.de`, with one request per chain. Aldi Süd works
+  without a key, the other four need a free one.
+- The description of the German server in `openapi.json` said that only the offer routes
+  work there. `POST /api/v1/match/ingredients` (Pro and Business) works there too, and is now
+  listed. The same goes for the text of the 403 on a route that is closed in Germany. Status
+  codes and fields do not change.
+
 ## 2026-12-29 · Documentation only
 
 **API terms version 1.24: the connector and your key.**

@@ -97,6 +97,8 @@ De volledige lijst staat in [`openapi.json`](openapi.json); werkende voorbeelden
 | [`aanbiedingen_per_keten.py`](examples/aanbiedingen_per_keten.py) | `/deals/top` voor één keten |
 | [`product_detail.py`](examples/product_detail.py) | `/products/{id}` en waarom je op EAN koppelt |
 | [`matching.py`](examples/matching.py) | `/match/*` (Pro en Business), met de veldnamen en de `min(price)`-valkuil |
+| [`offers_germany.py`](examples/offers_germany.py) | `/search` op `www.prijsprofeet.de`, één verzoek per Duitse keten (in het Engels) |
+
 Roep de API aan vanaf je server. Vanuit de browser op een ander domein lukt het niet:
 de API stuurt geen CORS-headers voor andere sites, en een key hoort ook niet in de browser.
 

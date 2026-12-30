@@ -11133,7 +11133,7 @@
     },
     {
       "url": "https://www.prijsprofeet.de",
-      "description": "German chains; only `aldi_nord`, `penny`, `aldi_sued`, `denns`, `netto_de`, with exactly one `retailer=` on `/api/v1/products`, `/api/v1/products/changes`, `/api/v1/search`, or `/api/v1/products/retailer/{retailer}`"
+      "description": "German chains; only `aldi_nord`, `penny`, `aldi_sued`, `denns`, `netto_de`, with exactly one `retailer=` on `/api/v1/products`, `/api/v1/products/changes`, `/api/v1/search`, or `/api/v1/products/retailer/{retailer}`, and `/api/v1/match/ingredients` (Pro and Business) with the chains that have a shelf price"
     }
   ]
 }
