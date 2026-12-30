@@ -72,6 +72,12 @@ Use the ids that `search` returns; building them yourself works, but the format 
 change. An ended promotion returns an answer saying so (with the regular price if the
 chain still charges one), an unknown id returns an error.
 
+**Choosing supermarkets.** With `price_recipe`, or with `fetch` and a `schap:` id, you can
+pass `retailers`: up to six names, for example `["Albert Heijn", "Jumbo"]`. Without it,
+`schap:` shows the six cheapest supermarkets and `price_recipe` the products of the three
+cheapest. A name we do not know, and a chosen supermarket without a regular price, are
+mentioned in the answer.
+
 **Limits.** Without a key there is a daily limit per sender, within a daily limit that all
 third-party agents share. With a key you have your own daily limit, according to your
 plan. When a limit is used up, the answer says so and what you can do.

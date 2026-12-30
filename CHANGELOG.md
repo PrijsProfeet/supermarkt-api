@@ -22,6 +22,18 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-30 · Uitbreiding
+
+**Kies je supermarkten in de MCP-connector.** `price_recipe` en `fetch` met een `schap:`-id
+nemen nu `retailers` aan: hooguit zes namen, bijvoorbeeld `["Albert Heijn", "Jumbo", "Dirk"]`.
+
+- `price_recipe` geeft dan de producten van elke gekozen supermarkt, in plaats van alleen de
+  drie goedkoopste.
+- `schap:` toont alleen de gekozen supermarkten, ook als ze niet bij de zes goedkoopste horen.
+- Vinden we bij een gekozen supermarkt geen gewone prijs, dan zegt het antwoord dat. Van Lidl
+  hebben we alleen aanbiedingen.
+- Zonder `retailers` verandert er niets. De REST API verandert ook niet.
+
 ## 2026-12-30 · Alleen documentatie
 
 **Duitsland: een voorbeeld, en de receptroute staat er nu bij.**

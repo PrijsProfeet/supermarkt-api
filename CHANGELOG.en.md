@@ -24,6 +24,18 @@ We roll out new fields, new chains and better coverage without announcement.
 the [API terms](https://www.prijsprofeet.nl/en/api-terms)): by email to paying customers and
 here.
 
+## 2026-12-30 · Addition
+
+**Choose your supermarkets in the MCP connector.** `price_recipe` and `fetch` with a `schap:`
+id now accept `retailers`: up to six names, for example `["Albert Heijn", "Jumbo", "Dirk"]`.
+
+- `price_recipe` then returns the products of every chosen supermarket, instead of only the
+  three cheapest.
+- `schap:` shows only the chosen supermarkets, even if they are not among the six cheapest.
+- If we find no regular price at a chosen supermarket, the answer says so. For Lidl we only
+  have offers.
+- Without `retailers` nothing changes. The REST API does not change either.
+
 ## 2026-12-30 · Documentation only
 
 **Germany: an example, and the recipe route is now listed.**

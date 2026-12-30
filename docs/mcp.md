@@ -73,6 +73,12 @@ Gebruik de id's die `search` teruggeeft; zelf samenstellen werkt, maar de vorm k
 veranderen. Een afgelopen actie geeft een antwoord dat zegt dat ze voorbij is (met de
 gewone prijs als de keten die nog rekent), een onbekend id een foutmelding.
 
+**Supermarkten kiezen.** Geef bij `price_recipe`, of bij `fetch` met een `schap:`-id, het
+argument `retailers` mee: hooguit zes namen, bijvoorbeeld `["Albert Heijn", "Jumbo"]`. Zonder
+dit argument toont `schap:` de zes goedkoopste supermarkten, en `price_recipe` de producten
+van de drie goedkoopste. Een naam die we niet kennen, en een gekozen supermarkt zonder gewone
+prijs, staan als zin in het antwoord.
+
 **Limieten.** Zonder key geldt een daglimiet per afzender, binnen een daglimiet die alle
 agents van derden delen. Met een key heb je een eigen daglimiet, naar je plan. Is een
 limiet op, dan zegt het antwoord dat en wat je kunt doen.
