@@ -24,6 +24,24 @@ We roll out new fields, new chains and better coverage without announcement.
 the [API terms](https://www.prijsprofeet.nl/en/api-terms)): by email to paying customers and
 here.
 
+## 2026-12-31 · Addition
+
+**`/match` says how many items a promotion price asks for.** Every row of
+`/api/v1/match/ean/{ean}`, `/api/v1/match/product/{id}` and `/api/v1/match/compare/{ean}` has two new
+fields:
+
+- `multi_buy_quantity`: how many items you have to buy for the price, for example 2 for
+  "1+1 gratis" (buy one, get one free).
+- `multi_buy_price`: what those items cost together.
+
+`price` does not change: at most chains it is still the price per item within the promotion. If
+your user buys one item, compare `original_price` instead. If `multi_buy_quantity` is empty, we
+do not know a number; read `promotion` as well. The order of the rows, and `best_deal` on
+`/match/compare/{ean}`, still use `price`.
+
+The MCP connector now also states the condition next to the prices at other supermarkets: "per
+stuk bij 2 stuks" (per item when you buy 2). No action needed.
+
 ## 2026-12-30 · Addition
 
 **Choose your supermarkets in the MCP connector.** `price_recipe` and `fetch` with a `schap:`

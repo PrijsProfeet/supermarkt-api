@@ -5704,6 +5704,30 @@
             ],
             "title": "Promotion"
           },
+          "multi_buy_quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multi Buy Quantity",
+            "description": "How many items the promotion price asks for: 2 for '1+1 gratis' and for '-25% vanaf 2 stuks'. Null means no such number is known, not that one item is enough: read `promotion` too. For one item, compare `original_price`."
+          },
+          "multi_buy_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multi Buy Price",
+            "description": "What those items cost together. Equal to `price` where the chain publishes the bundle total as its price (Aldi)."
+          },
           "promotion_status": {
             "anyOf": [
               {
@@ -7205,6 +7229,30 @@
             ],
             "title": "Promotion",
             "description": "The retailer's promotion label, e.g. '1+1 gratis'"
+          },
+          "multi_buy_quantity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multi Buy Quantity",
+            "description": "How many items the promotion price asks for: 2 for '1+1 gratis' and for '-25% vanaf 2 stuks'. Null means no such number is known, not that one item is enough: read `promotion` too. For one item, compare `original_price`."
+          },
+          "multi_buy_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multi Buy Price",
+            "description": "What those items cost together. Equal to `price` where the chain publishes the bundle total as its price (Aldi)."
           },
           "promotion_status": {
             "anyOf": [

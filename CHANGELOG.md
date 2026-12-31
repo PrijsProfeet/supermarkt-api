@@ -22,6 +22,24 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2026-12-31 · Uitbreiding
+
+**`/match` zegt vanaf hoeveel stuks een actieprijs geldt.** Elke rij van
+`/api/v1/match/ean/{ean}`, `/api/v1/match/product/{id}` en `/api/v1/match/compare/{ean}` heeft twee
+nieuwe velden:
+
+- `multi_buy_quantity`: hoeveel stuks je voor de prijs moet kopen, bijvoorbeeld 2 bij
+  "1+1 gratis".
+- `multi_buy_price`: wat die stuks samen kosten.
+
+`price` verandert niet: dat blijft bij de meeste ketens de prijs per stuk binnen de actie. Koopt
+je gebruiker één stuk, vergelijk dan met `original_price`. Is `multi_buy_quantity` leeg, dan
+kennen we geen aantal; lees dan ook `promotion`. De volgorde van de rijen, en `best_deal` op
+`/match/compare/{ean}`, rekenen nog met `price`.
+
+De MCP-connector noemt de voorwaarde nu ook bij de prijzen van andere supermarkten: "per stuk
+bij 2 stuks". Geen actie nodig.
+
 ## 2026-12-30 · Uitbreiding
 
 **Kies je supermarkten in de MCP-connector.** `price_recipe` en `fetch` met een `schap:`-id
