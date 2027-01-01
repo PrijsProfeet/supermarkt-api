@@ -22,6 +22,18 @@ Nieuwe velden, nieuwe ketens en betere dekking rollen we zonder aankondiging uit
 aan** (art. 10 van de [API-voorwaarden](https://www.prijsprofeet.nl/api-voorwaarden)):
 per e-mail aan betalende afnemers én hier.
 
+## 2027-01-01 · Uitbreiding
+
+**Zoeken op naam in `/api/v1/shelf-prices` let niet meer op accenten.** `q=creme fraiche` en
+`q=crème fraîche` geven nu dezelfde rijen, ook als een keten het anders schrijft. Je kunt daardoor
+meer resultaten krijgen dan eerst. Een korte term met een leesteken, zoals `50%`, vindt nu ook iets.
+De volgorde van de resultaten en de velden blijven gelijk.
+
+We stappen voor `q` over op een snellere zoekindex, die we elke nacht rond 04:15 opnieuw opbouwen.
+Een artikel dat daarna voor het eerst in het assortiment verschijnt, vind je op naam pas de volgende
+dag; met `ean` of `shelf_id` vind je het meteen. Prijzen komen nog steeds uit de actuele gegevens.
+Geen actie nodig.
+
 ## 2026-12-31 · Uitbreiding
 
 **`/match` zegt vanaf hoeveel stuks een actieprijs geldt.** Elke rij van

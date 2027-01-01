@@ -24,6 +24,17 @@ We roll out new fields, new chains and better coverage without announcement.
 the [API terms](https://www.prijsprofeet.nl/en/api-terms)): by email to paying customers and
 here.
 
+## 2027-01-01 · Addition
+
+**Searching by name in `/api/v1/shelf-prices` now ignores accents.** `q=creme fraiche` and
+`q=crème fraîche` return the same rows, even when a chain spells it differently. You may therefore
+get more results than before. A short term with a punctuation mark, such as `50%`, now finds rows
+too. The order of the results and the fields stay the same.
+
+We are moving `q` to a faster search index, which we rebuild every night around 04:15 (Dutch time).
+An item that first appears in the range after that can be found by name the next day; with `ean` or
+`shelf_id` you find it right away. Prices still come from the current data. No action needed.
+
 ## 2026-12-31 · Addition
 
 **`/match` says how many items a promotion price asks for.** Every row of
