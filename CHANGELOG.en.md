@@ -35,6 +35,18 @@ We are moving `q` to a faster search index, which we rebuild every night around 
 An item that first appears in the range after that can be found by name the next day; with `ean` or
 `shelf_id` you find it right away. Prices still come from the current data. No action needed.
 
+## 2027-01-01 · Documentation only
+
+**The limit per second is now in the spec, the guide and the README.** This limit already existed but
+was not described anywhere. The limits themselves do not change.
+
+- `/api/v1/search`: 10 requests per second, with room for a short burst of 20 extra.
+- The other endpoints: 30 requests per second, with a short burst of 50 extra.
+- We count per IP address, also when you send a key. The limit per minute of your plan applies
+  as well.
+- Above that you get a `429` with `Retry-After: 1`. If you request a list of barcodes, spread
+  the requests out.
+
 ## 2026-12-31 · Addition
 
 **`/match` says how many items a promotion price asks for.** Every row of

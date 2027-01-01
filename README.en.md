@@ -203,6 +203,16 @@ lower plan.
 So a free key is always more generous than no key at all. That is deliberate: identifying
 yourself should never leave you worse off. A `429` carries `Retry-After`.
 
+There is also a limit per second. It counts per IP address, also when you send a key:
+
+| | Per second | Short burst |
+|---|---|---|
+| `/api/v1/search` | 10 | 20 extra |
+| Other endpoints | 30 | 50 extra |
+
+If you request a list of barcodes, spread the requests out. Above that you get a `429` with
+`Retry-After: 1`.
+
 If your key is wrong (unknown or revoked), a request to a free endpoint is served as if it
 had no key, at the lower limits, and the response carries the header
 `X-PrijsProfeet-Notice`. If you suddenly see 429s, check that first. An endpoint that

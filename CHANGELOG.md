@@ -34,6 +34,18 @@ Een artikel dat daarna voor het eerst in het assortiment verschijnt, vind je op 
 dag; met `ean` of `shelf_id` vind je het meteen. Prijzen komen nog steeds uit de actuele gegevens.
 Geen actie nodig.
 
+## 2027-01-01 · Alleen documentatie
+
+**De limiet per seconde staat nu in de spec, de gids en de README.** Die limiet bestond al, maar stond
+nergens beschreven. De limieten zelf veranderen niet.
+
+- `/api/v1/search`: 10 verzoeken per seconde, met ruimte voor een korte piek van 20 extra.
+- De andere endpoints: 30 verzoeken per seconde, met een korte piek van 50 extra.
+- We tellen per IP-adres, ook als je een key meestuurt. De limiet per minuut van je plan geldt
+  daarnaast.
+- Daarboven krijg je een `429` met `Retry-After: 1`. Vraag je een lijst barcodes op, spreid de
+  verzoeken dan.
+
 ## 2026-12-31 · Uitbreiding
 
 **`/match` zegt vanaf hoeveel stuks een actieprijs geldt.** Elke rij van

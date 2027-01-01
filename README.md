@@ -203,6 +203,16 @@ lager plan.
 Een gratis key is dus altijd ruimer dan helemaal geen key. Dat is bewust: wie zich
 identificeert hoort er niet op achteruit te gaan. Een `429` draagt `Retry-After`.
 
+Daarnaast geldt een limiet per seconde. Die telt per IP-adres, ook als je een key meestuurt:
+
+| | Per seconde | Korte piek |
+|---|---|---|
+| `/api/v1/search` | 10 | 20 extra |
+| Andere endpoints | 30 | 50 extra |
+
+Vraag je een lijst barcodes op, spreid de verzoeken dan. Daarboven krijg je een `429` met
+`Retry-After: 1`.
+
 Klopt je key niet (onbekend of ingetrokken), dan behandelen we een verzoek op een gratis
 endpoint als een verzoek zonder key, met de lagere limieten, en het antwoord draagt de
 header `X-PrijsProfeet-Notice`. Zie je ineens 429's, kijk dan eerst daarnaar. Een endpoint
